@@ -31,7 +31,7 @@ public class EtherealFruitBlocks {
 			.mapColor(MapColor.COLOR_PURPLE)
 			.noCollision()
 			.instabreak()
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.offsetType(BlockBehaviour.OffsetType.XYZ)
 		)
 	);
@@ -49,7 +49,7 @@ public class EtherealFruitBlocks {
 			.mapColor(MapColor.COLOR_LIGHT_GRAY)
 			.noCollision()
 			.instabreak()
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.offsetType(BlockBehaviour.OffsetType.XYZ)
 		)
 	);
@@ -67,7 +67,7 @@ public class EtherealFruitBlocks {
 			.mapColor(MapColor.COLOR_CYAN)
 			.noCollision()
 			.instabreak()
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.offsetType(BlockBehaviour.OffsetType.XYZ)
 		)
 	);
@@ -85,7 +85,7 @@ public class EtherealFruitBlocks {
 			.mapColor(MapColor.COLOR_RED)
 			.noCollision()
 			.instabreak()
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.offsetType(BlockBehaviour.OffsetType.XYZ)
 		)
 	);
@@ -103,7 +103,7 @@ public class EtherealFruitBlocks {
 			.mapColor(MapColor.COLOR_PINK)
 			.noCollision()
 			.instabreak()
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.offsetType(BlockBehaviour.OffsetType.XYZ)
 		)
 	);
