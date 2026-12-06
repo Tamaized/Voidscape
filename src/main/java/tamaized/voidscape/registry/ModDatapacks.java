@@ -18,10 +18,10 @@ import tamaized.voidscape.Voidscape;
 
 import java.util.Optional;
 
-@Component
-public class ModDatapacks {
+//@Component
+public class ModDatapacks { // TODO: Move this into an addon mod
 
-	public final Lazy<Pack> AETHER_INTEGRATION = Lazy.of(() -> {
+	/*public final Lazy<Pack> AETHER_INTEGRATION = Lazy.of(() -> {
 		PackLocationInfo info = new PackLocationInfo(
 			"voidscape_aether_compat",
 			net.minecraft.network.chat.Component.literal("Voidscape Aether Integration"),
@@ -59,6 +59,6 @@ public class ModDatapacks {
 				event.addRepositorySource(packConsumer -> packConsumer.accept(AETHER_INTEGRATION.get()));
 			}
 		});
-	}
+	}*/
 
 }
