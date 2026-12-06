@@ -8,6 +8,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
 import net.minecraft.tags.ItemTags;
 import net.minecraft.util.ARGB;
+import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -153,7 +154,7 @@ public class QuiverItem extends Item {
 		if (contents != null && !contents.isEmpty()) {
 			stack.set(components.QUIVER_CONTENTS, QuiverContents.EMPTY);
 			if (player instanceof ServerPlayer) {
-				contents.view().forEach(itemstack -> player.drop(itemstack, true));
+				contents.view().forEach(itemstack -> player.drop(itemstack, true, Prediction.PREDICTED));
 			}
 			return true;
 		} else {
