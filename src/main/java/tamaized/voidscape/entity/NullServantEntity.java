@@ -139,8 +139,6 @@ public class NullServantEntity extends Monster implements IEthereal {
 		this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
 	}
 
-	@SuppressWarnings("deprecation")
-	@Deprecated
 	@Nullable
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @Nullable SpawnGroupData spawnGroupData) {
@@ -418,7 +416,7 @@ public class NullServantEntity extends Monster implements IEthereal {
 	}
 
 	@Override
-	public void knockback(double pStrength, double pX, double pZ) {
+	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 
 	}
 
