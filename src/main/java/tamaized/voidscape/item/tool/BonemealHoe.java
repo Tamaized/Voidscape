@@ -13,13 +13,13 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
 import tamaized.regutil.ExtraTooltipContext;
 import tamaized.regutil.item.BreakableHelper;
-import tamaized.regutil.item.BreakableHoe;
+import tamaized.regutil.item.BreakableTool;
 import tamaized.voidscape.registry.ModAdvancementTriggers;
 
 import java.util.function.Consumer;
 
 @Configurable
-public class BonemealHoe extends BreakableHoe {
+public class BonemealHoe extends BreakableTool {
 
 	@Autowired
 	private ModAdvancementTriggers advancementTriggers;
@@ -28,7 +28,7 @@ public class BonemealHoe extends BreakableHoe {
 	private BreakableHelper breakableHelper;
 
 	public BonemealHoe(ToolMaterial material, Item.Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		super(material, properties, tooltipConsumer);
+		super(properties.hoe(material, -3.0F, 0.0F), tooltipConsumer);
 	}
 
 	@Override

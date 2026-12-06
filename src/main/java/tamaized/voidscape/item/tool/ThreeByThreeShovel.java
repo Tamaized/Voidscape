@@ -10,19 +10,19 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
 import tamaized.regutil.ExtraTooltipContext;
 import tamaized.regutil.RegUtil;
-import tamaized.regutil.item.BreakableShovel;
+import tamaized.regutil.item.BreakableTool;
 import tamaized.voidscape.util.tool.MultiBlockBreak;
 
 import java.util.function.Consumer;
 
 @Configurable
-public class ThreeByThreeShovel extends BreakableShovel {
+public class ThreeByThreeShovel extends BreakableTool {
 
 	@Autowired
 	private MultiBlockBreak multiBlockBreak;
 
 	public ThreeByThreeShovel(ToolMaterial material, Item.Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		super(material, properties, tooltipConsumer);
+		super(properties.shovel(material, 1.5F, -3.0F), tooltipConsumer);
 	}
 
 	@Override
