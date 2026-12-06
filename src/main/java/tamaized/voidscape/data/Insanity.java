@@ -268,8 +268,8 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 				.forEach(e -> potion.ifPresentOrElse(p -> p.forEachEffect(effect -> {
 					if (e == entity && !effect.getEffect().value().isBeneficial())
 						return;
-					if (effect.getEffect().value().isInstantenous())
-						effect.getEffect().value().applyInstantenousEffect(serverLevel, entity, entity, e, effect.getAmplifier(), 1F);
+					if (effect.getEffect().value().isInstantaneous())
+						effect.getEffect().value().applyInstantaneousEffect(serverLevel, entity, entity, e, effect.getAmplifier(), 1D);
 					else
 						e.addEffect(new MobEffectInstance(
 							effect.getEffect(),
