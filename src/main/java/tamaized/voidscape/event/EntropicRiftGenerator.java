@@ -9,6 +9,7 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import tamaized.beanification.Autowired;
@@ -52,11 +53,11 @@ public class EntropicRiftGenerator {
 							level.getBlockState(dest.above(3)).isAir() &&
 							level.getEntitiesOfClass(
 								EntropicRiftEntity.class,
-								new AABB(dest.getBottomCenter(), dest.above().getCenter()).inflate(8.0D)
+								new AABB(Vec3.atBottomCenterOf(dest), Vec3.atCenterOf(dest.above())).inflate(8.0D)
 							).isEmpty()
 					) {
 						EntropicRiftEntity rift = new EntropicRiftEntity(entities.ENTROPIC_RIFT.get(), level, player).markForDissipation();
-						rift.snapTo(dest.above().getBottomCenter());
+						rift.snapTo(Vec3.atBottomCenterOf(dest.above()));
 						level.addFreshEntity(rift);
 						if (player instanceof ServerPlayer serverPlayer)
 							serverPlayer.connection.send(new ClientboundSoundPacket(
