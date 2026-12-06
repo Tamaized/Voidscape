@@ -11,6 +11,8 @@ import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.util.ColorHelper;
 
+import java.util.HexFormat;
+
 @Component
 @RequiresDist(Dist.CLIENT)
 public class HexColorEditBoxFactory {
@@ -25,22 +27,19 @@ public class HexColorEditBoxFactory {
 			Button.DEFAULT_WIDTH,
 			Button.DEFAULT_HEIGHT,
 			net.minecraft.network.chat.Component.literal("Test")
-		);
+		) {
 
+			@Override
+			public void insertText(String newChars) {
+				if (newChars.chars().allMatch(HexFormat::isHexDigit))
+					super.insertText(newChars);
+			}
+
+		};
+
+		input.setMaxLength(6);
 		input.setValue(Integer.toHexString(configOption.getAsInt()));
 		input.setTextColor(resolveColor(input.getValue()));
-
-		input.setFilter(newChars -> {
-			String combinedValue = input.getValue().concat(newChars);
-			if (combinedValue.length() > 6)
-				return false;
-			try {
-				Long.parseLong(combinedValue, 16);
-				return true;
-			} catch (NumberFormatException ex) {
-				return false;
-			}
-		});
 
 		input.setResponder(newValue -> {
 			int decValue;

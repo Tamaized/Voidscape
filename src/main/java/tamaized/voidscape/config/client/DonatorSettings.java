@@ -73,7 +73,7 @@ public class DonatorSettings {
 			color = builder
 				.translation(configUtil.translationKey("color"))
 				.comment("Changes the Donator Wing Render Color, Format: RRGGBB Hex")
-				.defineInRange("color", 0xFFA4EA, Integer.MIN_VALUE, Integer.MAX_VALUE);
+				.defineInRange("color", 0xFFA4EA, 0, 0xFFFFFF);
 
 		}
 		builder.pop();
