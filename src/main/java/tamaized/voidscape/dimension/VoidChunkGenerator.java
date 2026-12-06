@@ -10,59 +10,40 @@ import net.minecraft.ReportedException;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.QuartPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerChunkCache;
-import net.minecraft.util.Mth;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
-import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.FeatureSorter;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
-import net.minecraft.world.level.levelgen.Beardifier;
-import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
-import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
-import net.minecraft.world.level.levelgen.NoiseSettings;
 import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
-import net.minecraft.world.level.levelgen.blending.Blender;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
-import net.neoforged.fml.util.ObfuscationReflectionHelper;
-import org.apache.commons.lang3.mutable.MutableObject;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.biome.LayeredBiomeProvider;
 import tamaized.voidscape.util.LevelUtil;
 
-import javax.annotation.Nullable;
-import java.lang.invoke.MethodHandle;
-import java.lang.invoke.MethodHandles;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
-import java.util.OptionalInt;
-import java.util.function.Predicate;
 import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
@@ -81,37 +62,6 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 			.forGetter(VoidChunkGenerator::generatorSettings)
 	).apply(p_236091_0_, p_236091_0_.stable(VoidChunkGenerator::new)));
 
-	private static final MethodHandles.Lookup LOOKUP = MethodHandles.lookup();
-	private static final Object object_BeardifierMarker_INSTANCE;
-	@Nullable
-	private static final MethodHandle handle_setter_NoiseChunk_cellWidth;
-	@Nullable
-	private static final MethodHandle handle_setter_NoiseChunk_noiseSizeXZ;
-
-	static {
-		Method tmp_BeardifierMarker_values;
-		MethodHandle tmp_handle_BeardifierMarker_values;
-		Object[] tmp_object_BeardifierMarker_values = null;
-		Field tmp_NoiseChunk_cellWidth;
-		MethodHandle tmp_handle_setter_NoiseChunk_cellWidth = null;
-		Field tmp_NoiseChunk_noiseSizeXZ;
-		MethodHandle tmp_handle_setter_NoiseChunk_noiseSizeXZ = null;
-		try {
-			tmp_BeardifierMarker_values = ObfuscationReflectionHelper.findMethod(Class.forName("net.minecraft.world.level.levelgen.DensityFunctions$BeardifierMarker"), "values");
-			tmp_handle_BeardifierMarker_values = LOOKUP.unreflect(tmp_BeardifierMarker_values);
-			tmp_object_BeardifierMarker_values = (Object[]) tmp_handle_BeardifierMarker_values.invoke();
-			tmp_NoiseChunk_cellWidth = ObfuscationReflectionHelper.findField(NoiseChunk.class, "cellWidth");
-			tmp_handle_setter_NoiseChunk_cellWidth = LOOKUP.unreflectSetter(tmp_NoiseChunk_cellWidth);
-			tmp_NoiseChunk_noiseSizeXZ = ObfuscationReflectionHelper.findField(NoiseChunk.class, "noiseSizeXZ");
-			tmp_handle_setter_NoiseChunk_noiseSizeXZ = LOOKUP.unreflectSetter(tmp_NoiseChunk_noiseSizeXZ);
-		} catch (Throwable e) {
-			Voidscape.LOGGER.error("Exception", e);
-		}
-		object_BeardifierMarker_INSTANCE = Objects.requireNonNull(tmp_object_BeardifierMarker_values)[0];
-		handle_setter_NoiseChunk_cellWidth = tmp_handle_setter_NoiseChunk_cellWidth;
-		handle_setter_NoiseChunk_noiseSizeXZ = tmp_handle_setter_NoiseChunk_noiseSizeXZ;
-	}
-
 	public VoidChunkGenerator(BiomeSource biomeProvider1, Holder<NoiseGeneratorSettings> dimensionSettings) {
 		super(biomeProvider1, dimensionSettings);
 	}
@@ -119,107 +69,6 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 	@Override
 	protected MapCodec<? extends ChunkGenerator> codec() {
 		return CODEC;
-	}
-
-	private void setupNoiseChunk(NoiseChunk noisechunk, int i, int cellWidth, ChunkPos chunkpos, Blender blender) {
-		try {
-			if (handle_setter_NoiseChunk_cellWidth == null || handle_setter_NoiseChunk_noiseSizeXZ == null) {
-				return;
-			}
-			handle_setter_NoiseChunk_cellWidth.invokeExact(noisechunk, cellWidth);
-			noisechunk.firstCellX = Math.floorDiv(chunkpos.getMinBlockX(), cellWidth);
-			noisechunk.firstCellZ = Math.floorDiv(chunkpos.getMinBlockZ(), cellWidth);
-			int noiseSizeXZ = QuartPos.fromBlock(i * cellWidth);
-			handle_setter_NoiseChunk_noiseSizeXZ.invokeExact(noisechunk, noiseSizeXZ);
-			int firstNoiseX = QuartPos.fromBlock(chunkpos.getMinBlockX());
-			int firstNoiseZ = QuartPos.fromBlock(chunkpos.getMinBlockZ());
-			int sizeXZ = noiseSizeXZ + 1;
-			for(int x = 0; x <= noiseSizeXZ; ++x) {
-				int quartX = firstNoiseX + x;
-				int blockX = QuartPos.toBlock(quartX);
-
-				for(int z = 0; z <= noiseSizeXZ; ++z) {
-					int quartZ = firstNoiseZ + z;
-					int blockZ = QuartPos.toBlock(quartZ);
-					Blender.BlendingOutput blender$blendingoutput = blender.blendOffsetAndFactor(blockX, blockZ);
-					noisechunk.blendAlpha.values[x + z * sizeXZ] = blender$blendingoutput.alpha();
-					noisechunk.blendOffset.values[x + z * sizeXZ] = blender$blendingoutput.blendingOffset();
-				}
-			}
-		} catch (Throwable e) {
-			Voidscape.LOGGER.error("Exception", e);
-		}
-	}
-
-	@Override
-	public NoiseChunk createNoiseChunk(ChunkAccess chunkAccess, StructureManager structureManager, Blender blender, RandomState randomState) {
-		NoiseSettings noisesettings = generatorSettings().value().noiseSettings().clampToHeightAccessor(chunkAccess);
-		ChunkPos chunkpos = chunkAccess.getPos();
-		int cellWidth = noisesettings.getCellWidth() >> 1;
-		int i = 16 / cellWidth;
-		NoiseChunk noisechunk =  new NoiseChunk(i, randomState, chunkpos.getMinBlockX(), chunkpos.getMinBlockZ(), noisesettings, Beardifier.forStructuresInChunk(structureManager, chunkAccess.getPos()), generatorSettings().value(), globalFluidPicker.get(), blender);
-		setupNoiseChunk(noisechunk, i, cellWidth, chunkpos, blender);
-		return noisechunk;
-	}
-
-	@Override
-	protected OptionalInt iterateNoiseColumn(LevelHeightAccessor levelHeightAccessor, RandomState random, int x, int z, @Nullable MutableObject<NoiseColumn> noiseColumnMutableObject, @Nullable Predicate<BlockState> blockStatePredicate) {
-		NoiseSettings noisesettings = this.generatorSettings().value().noiseSettings().clampToHeightAccessor(levelHeightAccessor);
-		int i = noisesettings.getCellHeight();
-		int j = noisesettings.minY();
-		int k = Mth.floorDiv(j, i);
-		int l = Mth.floorDiv(noisesettings.height(), i);
-		if (l <= 0) {
-			return OptionalInt.empty();
-		} else {
-			BlockState[] ablockstate;
-			if (noiseColumnMutableObject == null) {
-				ablockstate = null;
-			} else {
-				ablockstate = new BlockState[noisesettings.height()];
-				noiseColumnMutableObject.setValue(new NoiseColumn(j, ablockstate));
-			}
-
-			int i1 = noisesettings.getCellWidth() >> 1;
-			int j1 = Math.floorDiv(x, i1);
-			int k1 = Math.floorDiv(z, i1);
-			int l1 = Math.floorMod(x, i1);
-			int i2 = Math.floorMod(z, i1);
-			int j2 = j1 * i1;
-			int k2 = k1 * i1;
-			double d0 = (double) l1 / (double) i1;
-			double d1 = (double) i2 / (double) i1;
-			NoiseChunk noisechunk = new NoiseChunk(1, random, j2, k2, noisesettings, (DensityFunctions.BeardifierOrMarker) object_BeardifierMarker_INSTANCE, this.generatorSettings().value(), this.globalFluidPicker.get(), Blender.empty());
-			setupNoiseChunk(noisechunk, 1, i1, new ChunkPos(x, z), Blender.empty());
-			noisechunk.initializeForFirstCellX();
-			noisechunk.advanceCellX(0);
-
-			for (int l2 = l - 1; l2 >= 0; --l2) {
-				noisechunk.selectCellYZ(l2, 0);
-
-				for (int i3 = i - 1; i3 >= 0; --i3) {
-					int j3 = (k + l2) * i + i3;
-					double d2 = (double) i3 / (double) i;
-					noisechunk.updateForY(j3, d2);
-					noisechunk.updateForX(x, d0);
-					noisechunk.updateForZ(z, d1);
-					BlockState blockstate = noisechunk.blockStateRule.calculate(noisechunk);
-					BlockState blockstate1 = blockstate == null ? this.generatorSettings().value().defaultBlock() : blockstate;
-					if (ablockstate != null) {
-						int k3 = l2 * i + i3;
-						ablockstate[k3] = blockstate1;
-					}
-
-					if (blockStatePredicate != null && blockStatePredicate.test(blockstate1)) {
-						noisechunk.stopInterpolation();
-						return OptionalInt.of(j3 + 1);
-					}
-				}
-			}
-
-			noisechunk.stopInterpolation();
-			return OptionalInt.empty();
-		}
 	}
 
 	/**
