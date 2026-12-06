@@ -7,13 +7,10 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import tamaized.beanification.Autowired;
-import tamaized.voidscape.registry.feature.ModFeaturePlacements;
 
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 
-public class UnderBlockPlacementMod extends PlacementModifier {
+public record UnderBlockPlacementMod(BlockState state) implements PlacementModifier {
 
 	public static final MapCodec<UnderBlockPlacementMod> CODEC = RecordCodecBuilder.mapCodec(
 		schema -> schema.group(
@@ -21,30 +18,22 @@ public class UnderBlockPlacementMod extends PlacementModifier {
 		).apply(schema, UnderBlockPlacementMod::new)
 	);
 
-	@Autowired
-	private static ModFeaturePlacements featurePlacements;
-
-	private final BlockState state;
-
-	public UnderBlockPlacementMod(BlockState state) {
-		this.state = state;
+	@Override
+	public MapCodec<UnderBlockPlacementMod> codec() {
+		return CODEC;
 	}
 
 	@Override
-	public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+	public void modify(PlacementContext context, RandomSource random, BlockPos pos, Consumer<BlockPos> output) {
 		for (int i = 1; i < 14; i++) {
 			BlockPos check = pos.above(i);
 			if (check.getY() > context.getLevel().getMaxY())
 				break;
-			if (context.getBlockState(check).is(state.getBlock()))
-				return Stream.of(pos);
+			if (context.getBlockState(check).is(state.getBlock())) {
+				output.accept(pos);
+				return;
+			}
 		}
-		return Stream.empty();
-	}
-
-	@Override
-	public PlacementModifierType<?> type() {
-		return featurePlacements.UNDER_BLOCK.get();
 	}
 
 }

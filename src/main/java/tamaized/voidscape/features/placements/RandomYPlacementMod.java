@@ -7,13 +7,10 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import tamaized.beanification.Autowired;
-import tamaized.voidscape.registry.feature.ModFeaturePlacements;
 
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 
-public class RandomYPlacementMod extends PlacementModifier {
+public record RandomYPlacementMod(int y) implements PlacementModifier {
 
 	public static final MapCodec<RandomYPlacementMod> CODEC = RecordCodecBuilder.mapCodec(
 		schema -> schema.group(
@@ -21,23 +18,14 @@ public class RandomYPlacementMod extends PlacementModifier {
 		).apply(schema, RandomYPlacementMod::new)
 	);
 
-	@Autowired
-	private static ModFeaturePlacements featurePlacements;
-
-	private final int y;
-
-	public RandomYPlacementMod(int y) {
-		this.y = y;
+	@Override
+	public MapCodec<RandomYPlacementMod> codec() {
+		return CODEC;
 	}
 
 	@Override
-	public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
-		return Stream.of(pos.above(random.nextInt(y) - y / 2));
-	}
-
-	@Override
-	public PlacementModifierType<?> type() {
-		return featurePlacements.RANDOM_Y.get();
+	public void modify(PlacementContext context, RandomSource random, BlockPos pos, Consumer<BlockPos> output) {
+		output.accept(pos.above(random.nextInt(y) - y / 2));
 	}
 
 }

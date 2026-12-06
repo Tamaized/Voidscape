@@ -7,15 +7,12 @@ import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
-import net.minecraft.world.level.levelgen.placement.PlacementModifierType;
-import tamaized.beanification.Autowired;
-import tamaized.voidscape.registry.feature.ModFeaturePlacements;
 
-import java.util.stream.Stream;
+import java.util.function.Consumer;
 
 import static com.mojang.serialization.Codec.BOOL;
 
-public class SeekDownPlacementMod extends PlacementModifier {
+public record SeekDownPlacementMod(boolean check_below) implements PlacementModifier {
 
 	public static final MapCodec<SeekDownPlacementMod> CODEC = RecordCodecBuilder.mapCodec(
 		schema -> schema.group(
@@ -23,17 +20,13 @@ public class SeekDownPlacementMod extends PlacementModifier {
 		).apply(schema, SeekDownPlacementMod::new)
 	);
 
-	@Autowired
-	private static ModFeaturePlacements featurePlacements;
-
-	private final boolean check_below;
-
-	public SeekDownPlacementMod(boolean val) {
-		check_below = val;
+	@Override
+	public MapCodec<SeekDownPlacementMod> codec() {
+		return CODEC;
 	}
 
 	@Override
-	public Stream<BlockPos> getPositions(PlacementContext context, RandomSource random, BlockPos pos) {
+	public void modify(PlacementContext context, RandomSource random, BlockPos pos, Consumer<BlockPos> output) {
 		final int y = pos.getY();
 		BlockPos.MutableBlockPos seek = pos.mutable().move(Direction.UP, random.nextInt(15));
 		BlockPos.MutableBlockPos check = seek.mutable().move(Direction.DOWN, 1);
@@ -41,12 +34,7 @@ public class SeekDownPlacementMod extends PlacementModifier {
 			seek.move(Direction.DOWN, 1);
 			check.move(Direction.DOWN, 1);
 		}
-		return Stream.of(seek);
-	}
-
-	@Override
-	public PlacementModifierType<?> type() {
-		return featurePlacements.SEEK_DOWN.get();
+		output.accept(seek);
 	}
 
 }
