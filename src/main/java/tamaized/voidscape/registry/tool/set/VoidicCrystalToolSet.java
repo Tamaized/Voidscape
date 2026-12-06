@@ -75,7 +75,7 @@ public class VoidicCrystalToolSet {
 			ExtraTooltipContext.EMPTY
 		);
 
-		VOIDIC_CRYSTAL_AXE = toolAndArmorHelper.axe(
+		VOIDIC_CRYSTAL_AXE = toolAndArmorHelper.axeHighTier(
 			MATERIAL_NAME,
 			toolTiers.VOIDIC_CRYSTAL,
 			itemProperties.LAVA_IMMUNE,

@@ -45,7 +45,7 @@ public class AstralToolSet {
 			ExtraTooltipContext.EMPTY
 		);
 
-		ASTRAL_AXE = toolAndArmorHelper.axe(
+		ASTRAL_AXE = toolAndArmorHelper.axeHighTier(
 			MATERIAL_NAME,
 			toolTiers.ASTRAL,
 			itemProperties.LAVA_IMMUNE,

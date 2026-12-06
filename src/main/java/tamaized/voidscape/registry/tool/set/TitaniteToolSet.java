@@ -67,7 +67,7 @@ public class TitaniteToolSet {
 			ExtraTooltipContext.EMPTY
 		);
 
-		TITANITE_AXE = toolAndArmorHelper.axe(
+		TITANITE_AXE = toolAndArmorHelper.axeHighTier(
 			MATERIAL_NAME,
 			toolTiers.TITANITE,
 			itemProperties.LAVA_IMMUNE,

@@ -23,8 +23,8 @@ import tamaized.regutil.AttributeFactoryProvider;
 import tamaized.regutil.ExtraTooltipContext;
 import tamaized.regutil.ToolAndArmorHelper;
 import tamaized.regutil.item.BreakableHelper;
-import tamaized.regutil.item.BreakableLootingAxe;
 import tamaized.regutil.item.BreakableShield;
+import tamaized.regutil.item.BreakableSwordLikeAxe;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.registry.ModAttributes;
 import tamaized.voidscape.registry.ModEffects;
@@ -54,18 +54,16 @@ public class EntropicToolSet {
 		) {
 		final String MATERIAL_NAME = "entropic";
 
-		ENTROPIC_AXE = toolAndArmorHelper.gear(
-			"axe",
+		ENTROPIC_AXE = toolAndArmorHelper.axeHighTier(
 			MATERIAL_NAME,
+			toolTiers.ENTROPIC,
+			itemProperties.LAVA_IMMUNE,
 			attributeFactoryProvider.make(
 				() -> AttributeData.make(attributes.VOIDIC_DMG, AttributeModifier.Operation.ADD_VALUE, 9D, EquipmentSlotGroup.MAINHAND),
 				() -> AttributeData.make(stack -> stack.getOrDefault(itemComponents.FANG, false), attributes.VOIDIC_INFUSION, AttributeModifier.Operation.ADD_VALUE, 0.15D, EquipmentSlotGroup.MAINHAND)
 			),
-			(id) -> new BreakableLootingAxe(
-				toolTiers.ENTROPIC.get(),
-				itemProperties.LAVA_IMMUNE.apply(id),
-				ExtraTooltipContext.EMPTY
-			) {
+			ExtraTooltipContext.EMPTY,
+			(properties, tooltipConsumer) -> new BreakableSwordLikeAxe(properties, tooltipConsumer) {
 				@Override
 				public void postHurtEnemy(ItemStack stack, LivingEntity target, LivingEntity attacker) {
 					super.postHurtEnemy(stack, target, attacker);

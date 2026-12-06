@@ -64,7 +64,7 @@ public class IchorToolSet {
 			ExtraTooltipContext.EMPTY
 		);
 
-		ICHOR_AXE = toolAndArmorHelper.axe(
+		ICHOR_AXE = toolAndArmorHelper.axeHighTier(
 			MATERIAL_NAME,
 			toolTiers.ICHOR,
 			itemProperties.LAVA_IMMUNE,

@@ -43,7 +43,7 @@ public class ExtraToolTypes {
 		AttributeFactory factory,
 		Consumer<ExtraTooltipContext> tooltipConsumer
 	) {
-		return toolAndArmorHelper.gear("hoe", baseName, factory, (id) -> new BonemealHoe(material.get(), properties.apply(id), tooltipConsumer));
+		return toolAndArmorHelper.hoe(baseName, material, properties, factory, tooltipConsumer, BonemealHoe::new);
 	}
 
 	public DeferredHolder<Item, Item> shovelThreeByThree(

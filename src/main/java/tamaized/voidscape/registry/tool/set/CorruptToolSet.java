@@ -63,7 +63,7 @@ public class CorruptToolSet {
 			ExtraTooltipContext.EMPTY
 		);
 
-		CORRUPT_AXE = toolAndArmorHelper.axe(
+		CORRUPT_AXE = toolAndArmorHelper.axeHighTier(
 			MATERIAL_NAME,
 			toolTiers.CORRUPT,
 			itemProperties.LAVA_IMMUNE,

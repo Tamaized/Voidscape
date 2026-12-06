@@ -6,7 +6,6 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
-import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.phys.BlockHitResult;
 import tamaized.beanification.Autowired;
@@ -27,8 +26,8 @@ public class BonemealHoe extends BreakableTool {
 	@Autowired
 	private BreakableHelper breakableHelper;
 
-	public BonemealHoe(ToolMaterial material, Item.Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
-		super(properties.hoe(material, -3.0F, 0.0F), tooltipConsumer);
+	public BonemealHoe(Item.Properties properties, Consumer<ExtraTooltipContext> tooltipConsumer) {
+		super(properties, tooltipConsumer);
 	}
 
 	@Override
