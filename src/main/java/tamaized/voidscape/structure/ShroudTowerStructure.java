@@ -68,8 +68,8 @@ public class ShroudTowerStructure extends AnchoredStructure {
 
 	public static class Pieces {
 
-		public static void addPieces(StructureTemplateManager manager, BlockPos pos, Rotation rotation, Identifier location, StructurePieceAccessor accessor) {
-			accessor.addPiece(new Piece(manager, location, pos, rotation));
+		public static void addPieces(StructureTemplateManager manager, BlockPos pos, Rotation rotation, Identifier location, StructurePiecesBuilder piecesBuilder) {
+			piecesBuilder.addPiece(new Piece(manager, location, pos, rotation));
 		}
 
 		public static class Piece extends TemplateStructurePiece {
