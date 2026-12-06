@@ -197,7 +197,7 @@ public class NullServantAugmentBlockEntity extends LivingEntity implements IEnti
 	}
 
 	@Override
-	public void knockback(double pStrength, double pX, double pZ) {
+	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 
 	}
 
