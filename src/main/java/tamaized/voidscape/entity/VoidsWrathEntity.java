@@ -75,7 +75,6 @@ public class VoidsWrathEntity extends Monster implements IEthereal {
 	}
 
 
-	@SuppressWarnings("deprecation")
 	@org.jetbrains.annotations.Nullable
 	@Override
 	public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason spawnType, @org.jetbrains.annotations.Nullable SpawnGroupData spawnGroupData) {
@@ -126,9 +125,9 @@ public class VoidsWrathEntity extends Monster implements IEthereal {
 	}
 
 	@Override
-	public void knockback(double p_147241_, double p_147242_, double p_147243_) {
+	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 		if (!isPowered())
-			super.knockback(p_147241_, p_147242_, p_147243_);
+			super.knockback(power, xd, zd, source, damage, comesFromEffect);
 	}
 
 	@Override
