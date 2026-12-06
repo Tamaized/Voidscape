@@ -1,5 +1,6 @@
 package tamaized.voidscape.features;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
@@ -8,114 +9,112 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 import tamaized.beanification.Autowired;
-import tamaized.beanification.Configurable;
 import tamaized.voidscape.registry.block.ThunderForestBiomeBlocks;
 import tamaized.voidscape.util.DirectionUtil;
 
-@Configurable
-public class ThunderVinesFeature extends Feature<NoneFeatureConfiguration> {
+public record ThunderVinesFeature() implements Feature {
 
 	@Autowired
-	private DirectionUtil directionUtil;
+	private static DirectionUtil directionUtil;
 
 	@Autowired
-	private ThunderForestBiomeBlocks thunderForestBiomeBlocks;
+	private static ThunderForestBiomeBlocks thunderForestBiomeBlocks;
 
-    public ThunderVinesFeature() {
-        super(NoneFeatureConfiguration.CODEC);
-    }
+	public static final MapCodec<ThunderVinesFeature> CODEC = MapCodec.unit(ThunderVinesFeature::new);
 
-    @Override
-    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> pContext) {
-        WorldGenLevel worldgenlevel = pContext.level();
-        BlockPos blockpos = pContext.origin();
-        RandomSource randomsource = pContext.random();
-        if (!worldgenlevel.isEmptyBlock(blockpos)) {
-            return false;
-        } else {
-            BlockState blockstate = worldgenlevel.getBlockState(blockpos.above());
-            if (!blockstate.is(thunderForestBiomeBlocks.THUNDER_WART.get())) {
-                return false;
-            } else {
-                this.placeRoofWart(worldgenlevel, randomsource, blockpos);
-                this.placeRoofVines(worldgenlevel, randomsource, blockpos);
-                return true;
-            }
-        }
-    }
+	@Override
+	public MapCodec<ThunderVinesFeature> codec() {
+		return CODEC;
+	}
 
-    private void placeRoofWart(LevelAccessor pLevel, RandomSource pRandom, BlockPos pPos) {
-        pLevel.setBlock(pPos, thunderForestBiomeBlocks.THUNDER_WART.get().defaultBlockState(), 2);
-        BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
-        BlockPos.MutableBlockPos blockpos$mutableblockpos1 = new BlockPos.MutableBlockPos();
+	@Override
+	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+		if (!level.isEmptyBlock(origin)) {
+			return false;
+		} else {
+			BlockState blockstate = level.getBlockState(origin.above());
+			if (!blockstate.is(thunderForestBiomeBlocks.THUNDER_WART.get())) {
+				return false;
+			} else {
+				placeRoofWart(level, random, origin);
+				placeRoofVines(level, random, origin);
+				return true;
+			}
+		}
+	}
 
-        for(int i = 0; i < 200; ++i) {
-            blockpos$mutableblockpos.setWithOffset(pPos, pRandom.nextInt(6) - pRandom.nextInt(6), pRandom.nextInt(2) - pRandom.nextInt(5), pRandom.nextInt(6) - pRandom.nextInt(6));
-            if (pLevel.isEmptyBlock(blockpos$mutableblockpos)) {
-                int j = 0;
+	private void placeRoofWart(LevelAccessor pLevel, RandomSource pRandom, BlockPos pPos) {
+		pLevel.setBlock(pPos, thunderForestBiomeBlocks.THUNDER_WART.get().defaultBlockState(), 2);
+		BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
+		BlockPos.MutableBlockPos blockpos$mutableblockpos1 = new BlockPos.MutableBlockPos();
 
-                for(Direction direction : directionUtil.getAllDirections()) {
-                    BlockState blockstate = pLevel.getBlockState(blockpos$mutableblockpos1.setWithOffset(blockpos$mutableblockpos, direction));
-                    if (blockstate.is(thunderForestBiomeBlocks.THUNDER_WART.get())) {
-                        ++j;
-                    }
+		for(int i = 0; i < 200; ++i) {
+			blockpos$mutableblockpos.setWithOffset(pPos, pRandom.nextInt(6) - pRandom.nextInt(6), pRandom.nextInt(2) - pRandom.nextInt(5), pRandom.nextInt(6) - pRandom.nextInt(6));
+			if (pLevel.isEmptyBlock(blockpos$mutableblockpos)) {
+				int j = 0;
 
-                    if (j > 1) {
-                        break;
-                    }
-                }
+				for(Direction direction : directionUtil.getAllDirections()) {
+					BlockState blockstate = pLevel.getBlockState(blockpos$mutableblockpos1.setWithOffset(blockpos$mutableblockpos, direction));
+					if (blockstate.is(thunderForestBiomeBlocks.THUNDER_WART.get())) {
+						++j;
+					}
 
-                if (j == 1) {
-                    pLevel.setBlock(blockpos$mutableblockpos, thunderForestBiomeBlocks.THUNDER_WART.get().defaultBlockState(), 2);
-                }
-            }
-        }
+					if (j > 1) {
+						break;
+					}
+				}
 
-    }
+				if (j == 1) {
+					pLevel.setBlock(blockpos$mutableblockpos, thunderForestBiomeBlocks.THUNDER_WART.get().defaultBlockState(), 2);
+				}
+			}
+		}
 
-    private void placeRoofVines(LevelAccessor pLevel, RandomSource pRandom, BlockPos pPos) {
-        BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
+	}
 
-        for(int i = 0; i < 100; ++i) {
-            blockpos$mutableblockpos.setWithOffset(pPos, pRandom.nextInt(8) - pRandom.nextInt(8), pRandom.nextInt(2) - pRandom.nextInt(7), pRandom.nextInt(8) - pRandom.nextInt(8));
-            if (pLevel.isEmptyBlock(blockpos$mutableblockpos)) {
-                BlockState blockstate = pLevel.getBlockState(blockpos$mutableblockpos.above());
-                if (blockstate.is(thunderForestBiomeBlocks.THUNDER_WART.get())) {
-                    int j = Mth.nextInt(pRandom, 1, 8);
-                    if (pRandom.nextInt(6) == 0) {
-                        j *= 2;
-                    }
+	private void placeRoofVines(LevelAccessor pLevel, RandomSource pRandom, BlockPos pPos) {
+		BlockPos.MutableBlockPos blockpos$mutableblockpos = new BlockPos.MutableBlockPos();
 
-                    if (pRandom.nextInt(5) == 0) {
-                        j = 1;
-                    }
+		for(int i = 0; i < 100; ++i) {
+			blockpos$mutableblockpos.setWithOffset(pPos, pRandom.nextInt(8) - pRandom.nextInt(8), pRandom.nextInt(2) - pRandom.nextInt(7), pRandom.nextInt(8) - pRandom.nextInt(8));
+			if (pLevel.isEmptyBlock(blockpos$mutableblockpos)) {
+				BlockState blockstate = pLevel.getBlockState(blockpos$mutableblockpos.above());
+				if (blockstate.is(thunderForestBiomeBlocks.THUNDER_WART.get())) {
+					int j = Mth.nextInt(pRandom, 1, 8);
+					if (pRandom.nextInt(6) == 0) {
+						j *= 2;
+					}
 
-                    int k = 17;
-                    int l = 25;
-                    placeWeepingVinesColumn(pLevel, pRandom, blockpos$mutableblockpos, j, 17, 25);
-                }
-            }
-        }
+					if (pRandom.nextInt(5) == 0) {
+						j = 1;
+					}
 
-    }
+					int k = 17;
+					int l = 25;
+					placeWeepingVinesColumn(pLevel, pRandom, blockpos$mutableblockpos, j, 17, 25);
+				}
+			}
+		}
 
-    private void placeWeepingVinesColumn(LevelAccessor pLevel, RandomSource pRandom, BlockPos.MutableBlockPos pPos, int pHeight, int pMinAge, int pMaxAge) {
-        for(int i = 0; i <= pHeight; ++i) {
-            if (pLevel.isEmptyBlock(pPos)) {
-                if (i == pHeight || !pLevel.isEmptyBlock(pPos.below())) {
-                    pLevel.setBlock(pPos, thunderForestBiomeBlocks.THUNDER_VINES.get().defaultBlockState().setValue(GrowingPlantHeadBlock.AGE, Mth.nextInt(pRandom, pMinAge, pMaxAge)), 2);
-                    break;
-                }
+	}
 
-                pLevel.setBlock(pPos, thunderForestBiomeBlocks.THUNDER_VINES_PLANT.get().defaultBlockState(), 2);
-            }
+	private void placeWeepingVinesColumn(LevelAccessor pLevel, RandomSource pRandom, BlockPos.MutableBlockPos pPos, int pHeight, int pMinAge, int pMaxAge) {
+		for(int i = 0; i <= pHeight; ++i) {
+			if (pLevel.isEmptyBlock(pPos)) {
+				if (i == pHeight || !pLevel.isEmptyBlock(pPos.below())) {
+					pLevel.setBlock(pPos, thunderForestBiomeBlocks.THUNDER_VINES.get().defaultBlockState().setValue(GrowingPlantHeadBlock.AGE, Mth.nextInt(pRandom, pMinAge, pMaxAge)), 2);
+					break;
+				}
 
-            pPos.move(Direction.DOWN);
-        }
+				pLevel.setBlock(pPos, thunderForestBiomeBlocks.THUNDER_VINES_PLANT.get().defaultBlockState(), 2);
+			}
 
-    }
+			pPos.move(Direction.DOWN);
+		}
+
+	}
+
 }

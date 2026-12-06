@@ -1,43 +1,52 @@
 package tamaized.voidscape.features;
 
+import com.mojang.serialization.MapCodec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.Feature;
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import tamaized.beanification.Autowired;
-import tamaized.beanification.Configurable;
 import tamaized.voidscape.biome.LayeredBiomeProvider;
-import tamaized.voidscape.features.config.BooleanFeatureConfig;
 import tamaized.voidscape.registry.block.SpireBlocks;
 
-@Configurable
-public class SpireFeature extends Feature<BooleanFeatureConfig> {
+import static com.mojang.serialization.Codec.BOOL;
+
+public record SpireFeature(boolean invert) implements Feature {
 
 	@Autowired
-	private SpireBlocks spireBlocks;
+	private static SpireBlocks spireBlocks;
 
-	public SpireFeature() {
-		super(BooleanFeatureConfig.CODEC);
+	public static final MapCodec<SpireFeature> CODEC = RecordCodecBuilder.mapCodec(
+		schema -> schema.group(
+			BOOL.fieldOf("invert").orElse(false).forGetter(SpireFeature::invert)
+		).apply(schema, SpireFeature::new)
+	);
+
+	@Override
+	public MapCodec<SpireFeature> codec() {
+		return CODEC;
 	}
 
 	@Override
-	public boolean place(FeaturePlaceContext<BooleanFeatureConfig> context) {
-		BlockPos.MutableBlockPos pos = context.origin().mutable();
+	public boolean place(WorldGenLevel level, ChunkGenerator chunkGenerator, RandomSource random, BlockPos origin) {
+		BlockPos.MutableBlockPos pos = origin.mutable();
 		if (pos.getX() <= 48 && pos.getX() >= -48 && pos.getZ() <= 48 && pos.getZ() >= -48)
 			return false;
 		int base = pos.getY();
-		int length = context.random().nextInt(25) + 5;
+		int length = random.nextInt(25) + 5;
 		boolean canGen = false;
-		int antiYLimit = context.chunkGenerator().getBiomeSource() instanceof LayeredBiomeProvider provider ? provider.getLayerY(0) : context.level().getMinY() + 32;
-		while ((context.config().get() ? base + length < antiYLimit : base < context.level().getMaxY() - length) &&
-				!(canGen = checkForRoom(context.level(), pos.set(pos.getX(), context.config().get() ? base + length : base, pos.getZ()), length, context.config().get())))
+		int antiYLimit = chunkGenerator.getBiomeSource() instanceof LayeredBiomeProvider provider ? provider.getLayerY(0) : level.getMinY() + 32;
+		while ((invert ? base + length < antiYLimit : base < level.getMaxY() - length) &&
+				!(canGen = checkForRoom(level, pos.set(pos.getX(), invert ? base + length : base, pos.getZ()), length, invert)))
 			base++;
 		if (canGen) {
-			genSpire(context.level(), pos.set(pos.getX(), base + length * (context.config().get() ? 0 : 1), pos.getZ()), length, context.random(), 5, context.config().get());
-			context.level().setBlock(pos, (context.config().get() ? spireBlocks.ANTIROCK : spireBlocks.THUNDERROCK).get().defaultBlockState(), 16 | 2);
+			genSpire(level, pos.set(pos.getX(), base + length * (invert ? 0 : 1), pos.getZ()), length, random, 5, invert);
+			level.setBlock(pos, (invert ? spireBlocks.ANTIROCK : spireBlocks.THUNDERROCK).get().defaultBlockState(), Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_CLIENTS);
 			return true;
 		}
 		return false;
