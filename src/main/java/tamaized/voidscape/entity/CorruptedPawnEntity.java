@@ -202,7 +202,7 @@ public class CorruptedPawnEntity extends Mob implements IEntityWithComplexSpawn,
 	}
 
 	@Override
-	public void knockback(double p_147241_, double p_147242_, double p_147243_) {
+	public void knockback(double power, double xd, double zd, DamageSource source, float damage, boolean comesFromEffect) {
 
 	}
 
