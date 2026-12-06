@@ -14,9 +14,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Component
-public class CommonConfig {
+public class LocalConfig {
 
-	@Autowired("common")
+	@Autowired("local")
 	private ConfigUtil configUtil;
 
 	@Nullable
@@ -27,10 +27,10 @@ public class CommonConfig {
 	@EventBusPostConstruct
 	private void postConstruct(IEventBus modBus) {
 		ModConfigSpec spec = new ModConfigSpec.Builder().configure(this::setup).getRight();
-		ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.COMMON, spec);
+		ModLoadingContext.get().getActiveContainer().registerConfig(ModConfig.Type.LOCAL, spec);
 	}
 
-	private CommonConfig setup(ModConfigSpec.Builder builder) {
+	private LocalConfig setup(ModConfigSpec.Builder builder) {
 		bedrockTeleportationDimensionBlacklist = builder
 			.translation(configUtil.translationKey("bedrock_teleportation_dimension_blacklist"))
 			.comment("""

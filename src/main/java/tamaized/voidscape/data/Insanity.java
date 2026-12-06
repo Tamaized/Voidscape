@@ -31,7 +31,7 @@ import org.jetbrains.annotations.Nullable;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
 import tamaized.voidscape.Voidscape;
-import tamaized.voidscape.config.common.CommonConfig;
+import tamaized.voidscape.config.common.LocalConfig;
 import tamaized.voidscape.dimension.DirectTeleporter;
 import tamaized.voidscape.entity.CorruptedPawnEntity;
 import tamaized.voidscape.entity.IEthereal;
@@ -52,7 +52,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 	private LevelUtil levelUtil;
 
 	@Autowired
-	private CommonConfig commonConfig;
+	private LocalConfig localConfig;
 
 	@Autowired
 	private VoidPortalTeleporter voidPortalTeleporter;
@@ -138,7 +138,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 	private boolean canTeleport(Entity parent) {
 		return parent.getY() <= parent.level().getMinY() + 15 &&
 			parent.level().getBlockState(parent.getOnPos()).is(Blocks.BEDROCK) &&
-			commonConfig.bedrockTeleportationDimensionBlacklist.get().contains(parent.level().dimension().identifier().toString()) == commonConfig.bedrockTeleportationDimensionWhitelist.get();
+			localConfig.bedrockTeleportationDimensionBlacklist.get().contains(parent.level().dimension().identifier().toString()) == localConfig.bedrockTeleportationDimensionWhitelist.get();
 	}
 
 	private boolean shouldTeleport(Entity parent) {

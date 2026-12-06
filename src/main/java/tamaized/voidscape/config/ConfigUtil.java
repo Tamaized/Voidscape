@@ -24,9 +24,9 @@ public class ConfigUtil {
 		return Voidscape.MODID + ".config." + (suffix == null ? "" : (suffix + ".")) + key;
 	}
 
-	@Bean("common")
+	@Bean("local")
 	private static ConfigUtil commonSuffix() {
-		return new ConfigUtil("common");
+		return new ConfigUtil("local");
 	}
 
 	@Bean("client")
