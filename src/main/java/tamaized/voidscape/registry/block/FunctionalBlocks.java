@@ -50,7 +50,7 @@ public class FunctionalBlocks {
 			.strength(1.5F, 3.0F)
 			.dynamicShape()
 			.offsetType(BlockBehaviour.OffsetType.XZ)
-			.pushReaction(PushReaction.DESTROY)
+			.pushReaction(PushReaction.POPPED)
 			.isRedstoneConductor((_, _, _) -> false)
 			.isValidSpawn((_, _, _, _) -> false)
 		)
