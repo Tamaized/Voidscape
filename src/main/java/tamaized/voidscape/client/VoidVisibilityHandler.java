@@ -37,7 +37,7 @@ public class VoidVisibilityHandler {
 			if (visibility <= 0F)
 				return;
 
-			LightmapRenderState lightmap = Minecraft.getInstance().gameRenderer.getGameRenderState().lightmapRenderState;
+			LightmapRenderState lightmap = Minecraft.getInstance().gameRenderer.gameRenderState().lightmapRenderState;
 			lightmap.ambientColor = new Vector3f(visibility, visibility, visibility);
 		});
 	}
