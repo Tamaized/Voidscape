@@ -12,11 +12,9 @@ import tamaized.voidscape.entity.NullServantEntity;
 import tamaized.voidscape.entity.NullServantIchorBoltEntity;
 import tamaized.voidscape.entity.PhantomNullServantEntity;
 
-import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.Function;
 import java.util.stream.Stream;
 
 public class IchorAugmentGoal extends Goal {

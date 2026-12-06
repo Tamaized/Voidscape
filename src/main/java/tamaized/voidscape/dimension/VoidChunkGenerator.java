@@ -11,16 +11,13 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.core.Registry;
-import net.minecraft.core.SectionPos;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.Identifier;
-import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.FeatureSorter;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -29,14 +26,13 @@ import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.LegacyRandomSource;
 import net.minecraft.world.level.levelgen.NoiseBasedChunkGenerator;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
-import net.minecraft.world.level.levelgen.RandomState;
 import net.minecraft.world.level.levelgen.WorldgenRandom;
+import net.minecraft.world.level.levelgen.placement.FeaturePlacer;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.level.levelgen.structure.Structure;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
-import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.biome.LayeredBiomeProvider;
 import tamaized.voidscape.util.LevelUtil;
 
@@ -75,25 +71,27 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 	 * Basically a copy of super with changes for Y sensitivity for our 3D biome system
 	 */
 	@Override
-	public void applyBiomeDecoration(WorldGenLevel worldGenRegion_, ChunkAccess chunk, StructureManager structureManager_) {
+	public void applyBiomeDecoration(WorldGenLevel level, ChunkAccess chunk, StructureManager structureManager) {
 		int centerX = chunk.getPos().x();
 		int centerZ = chunk.getPos().z();
 		int x = centerX * 16;
 		int z = centerZ * 16;
 		WorldgenRandom rand = new WorldgenRandom(new LegacyRandomSource(levelUtil.getServerSideLevelSeed()));
-		long seed = rand.setDecorationSeed(worldGenRegion_.getSeed(), x, z);
-		Registry<Structure> structureRegistry = worldGenRegion_.registryAccess().lookupOrThrow(Registries.STRUCTURE);
+		long seed = rand.setDecorationSeed(level.getSeed(), x, z);
+		Registry<Structure> structureRegistry = level.registryAccess().lookupOrThrow(Registries.STRUCTURE);
 		try {
 			Map<Integer, List<Structure>> map = structureRegistry.stream().collect(Collectors.groupingBy(structure -> structure.step().ordinal()));
 			List<FeatureSorter.StepFeatureData> list = this.featuresPerStep.get();
 			int j = list.size();
-			Registry<PlacedFeature> featureRegistry = worldGenRegion_.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
+			Registry<PlacedFeature> featureRegistry = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
+			FeaturePlacer placer = new FeaturePlacer(level, this);
+			BiomeResolver biomeResolver = biomeSource.createCachingResolver(level.getLevel().getChunkSource().randomState());
 			int k = Math.max(GenerationStep.Decoration.values().length, j);
 
 			for (int l = 0; l < k; ++l) {
 
 				int i1 = 0;
-				if (structureManager_.shouldGenerateStructures()) {
+				if (structureManager.shouldGenerateStructures()) {
 					for (Structure structurefeature : map.getOrDefault(l, Collections.emptyList())) {
 						rand.setFeatureSeed(seed, i1, l);
 						Supplier<String> supplier = () -> {
@@ -101,9 +99,9 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 						};
 
 						try {
-							worldGenRegion_.setCurrentlyGenerating(supplier);
-							structureManager_.startsForStructure(SectionPos.of(chunk.getPos(), chunk.getMinSectionY()), structurefeature).forEach((p_196726_) -> {
-								p_196726_.placeInChunk(worldGenRegion_, structureManager_, this, rand, writableArea(chunk), chunk.getPos());
+							level.setCurrentlyGenerating(supplier);
+							structureManager.startsForStructure(centerX, centerZ, structurefeature).forEach((p_196726_) -> {
+								p_196726_.placeInChunk(level, structureManager, this, rand, writableArea(chunk), chunk.getPos());
 							});
 						} catch (Exception exception) {
 							CrashReport crashreport1 = CrashReport.forThrowable(exception, "Feature placement");
@@ -143,28 +141,14 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 						rand.setFeatureSeed(seed, l1, l);
 
 						try {
-							worldGenRegion_.setCurrentlyGenerating(supplier1);
-							for (int y = worldGenRegion_.getMinY(); y < worldGenRegion_.getMaxY() - 15; y += 15) {
+							level.setCurrentlyGenerating(supplier1);
+							for (int y = level.getMinY(); y < level.getMaxY() - 15; y += 15) {
 								Holder<Biome> biome = biomeSource instanceof LayeredBiomeProvider voidscapeLayeredBiomeProvider ?
 									voidscapeLayeredBiomeProvider.getRealNoiseBiome((centerX << 2) + 2, y, (centerZ << 2) + 2) :
-									this.biomeSource.getNoiseBiome(
-										(centerX << 2) + 2,
-										(y >> 2),
-										(centerZ << 2) + 2,
-										worldGenRegion_.getChunkSource() instanceof ServerChunkCache serverChunkCache ?
-											serverChunkCache.randomState().sampler() :
-											RandomState.create(
-												worldGenRegion_.registryAccess(),
-												generatorSettings().unwrapKey().orElse(ResourceKey.create(
-													Registries.NOISE_SETTINGS,
-													Identifier.fromNamespaceAndPath(Voidscape.MODID, "void")
-												)),
-												seed
-											).sampler()
-									);
+									biomeResolver.getNoiseBiome((centerX << 2) + 2, y >> 2, (centerZ << 2) + 2);
 								if (biome.value().getGenerationSettings().hasFeature(placedfeature)) {
 									BlockPos pos = new BlockPos(x, y, z);
-									placedfeature.placeWithBiomeCheck(worldGenRegion_, this, rand, pos);
+									placer.placeWithBiomeCheck(placedfeature, rand, pos);
 								}
 							}
 						} catch (Exception exception1) {
@@ -178,7 +162,7 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 		} catch (Exception var14) {
 			CrashReport lvt_13_1_ = CrashReport.forThrowable(var14, "Biome decoration");
 			lvt_13_1_.addCategory("Generation").setDetail("CenterX", centerX).setDetail("CenterZ", centerZ).setDetail("Seed", seed);
-			new ReportedException(lvt_13_1_).printStackTrace();
+			throw new ReportedException(lvt_13_1_);
 		}
 	}
 
