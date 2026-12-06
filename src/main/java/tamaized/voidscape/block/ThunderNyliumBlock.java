@@ -14,13 +14,13 @@ import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
-import tamaized.voidscape.registry.feature.ModConfiguredFeatures;
+import tamaized.voidscape.registry.feature.ModFeatures;
 
 @Configurable
 public class ThunderNyliumBlock extends Block implements BonemealableBlock {
 
 	@Autowired
-	private ModConfiguredFeatures configuredFeatures;
+	private ModFeatures features;
 
     public ThunderNyliumBlock(Properties pProperties) {
         super(pProperties);
@@ -40,7 +40,7 @@ public class ThunderNyliumBlock extends Block implements BonemealableBlock {
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
         BlockPos blockpos = pos.above();
         ChunkGenerator chunkgenerator = level.getChunkSource().getGenerator();
-        this.place(level.registryAccess(), configuredFeatures.THUNDER_FOREST_VEGETATION_BONEMEAL, level, chunkgenerator, random, blockpos);
+        place(level.registryAccess(), features.THUNDER_FOREST_VEGETATION_BONEMEAL, level, chunkgenerator, random, blockpos);
 
     }
 

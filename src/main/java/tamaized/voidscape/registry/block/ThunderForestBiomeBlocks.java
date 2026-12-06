@@ -28,7 +28,7 @@ import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.regutil.RegUtil;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.block.ThunderNyliumBlock;
-import tamaized.voidscape.registry.feature.ModConfiguredFeatures;
+import tamaized.voidscape.registry.feature.ModFeatures;
 import tamaized.voidscape.registry.ModItemProperties;
 
 import java.util.function.Supplier;
@@ -40,7 +40,7 @@ public class ThunderForestBiomeBlocks {
 	private ModItemProperties itemProperties;
 
 	@Autowired
-	private ModConfiguredFeatures configuredFeatures;
+	private ModFeatures features;
 
 	public final DeferredHolder<Block, Block> THUNDER_NYLIUM = RegUtil.register(Registries.BLOCK, "thunder_nylium",
 		(id) -> new ThunderNyliumBlock(BlockBehaviour.Properties.of()
@@ -93,7 +93,7 @@ public class ThunderForestBiomeBlocks {
 	);
 	public final DeferredHolder<Block, Block> THUNDER_FUNGUS = RegUtil.register(Registries.BLOCK, "thunder_fungus",
 		(id) -> new NetherFungusBlock(
-			configuredFeatures.THUNDER_FUNGUS,
+			features.THUNDER_FUNGUS,
 			THUNDER_NYLIUM.get(),
 			TAG_THUNDER_FUNGUS_SUPPORTS,
 			BlockBehaviour.Properties.of()

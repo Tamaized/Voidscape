@@ -1,25 +1,21 @@
 package tamaized.voidscape.registry.feature;
 
-import com.mojang.serialization.MapCodec;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.levelgen.feature.Feature;
 import tamaized.beanification.Component;
-import tamaized.regutil.RegUtil;
-import tamaized.voidscape.features.ClusterFeature;
-import tamaized.voidscape.features.FluidFeature;
-import tamaized.voidscape.features.SpireFeature;
-import tamaized.voidscape.features.ThunderVinesFeature;
-
-import java.util.function.Supplier;
+import tamaized.voidscape.Voidscape;
 
 @Component
 public class ModFeatures {
 
-	public final Supplier<MapCodec<SpireFeature>> SPIRE = RegUtil.register(Registries.FEATURE_TYPE, "spire", () -> SpireFeature.CODEC);
+	public final ResourceKey<Feature> THUNDER_FUNGUS = create("thunder_fungus");
 
-	public final Supplier<MapCodec<FluidFeature>> FLUID = RegUtil.register(Registries.FEATURE_TYPE, "fluid", () -> FluidFeature.CODEC);
+	public final ResourceKey<Feature> THUNDER_FOREST_VEGETATION_BONEMEAL = create("thunder_forest_vegetation_bonemeal");
 
-	public final Supplier<MapCodec<ClusterFeature>> CLUSTER = RegUtil.register(Registries.FEATURE_TYPE, "cluster", () -> ClusterFeature.CODEC);
-
-	public final Supplier<MapCodec<ThunderVinesFeature>> THUNDER_VINES = RegUtil.register(Registries.FEATURE_TYPE, "thunder_vines", () -> ThunderVinesFeature.CODEC);
+	private ResourceKey<Feature> create(String name) {
+		return ResourceKey.create(Registries.FEATURE, Identifier.fromNamespaceAndPath(Voidscape.MODID, name));
+	}
 
 }
