@@ -2,7 +2,7 @@ package tamaized.voidscape.registry.block;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -31,18 +31,16 @@ public class SpireBlocks {
 	private ModItemProperties itemProperties;
 
 	public final DeferredHolder<Block, Block> THUNDERROCK = RegUtil.register(Registries.BLOCK, "thunderrock",
-		(id) -> new LightningAttractorBlock
-			.Builder<>(() -> EntityType.LIGHTNING_BOLT)
-			.build(Block.Properties.of()
+		(id) -> new LightningAttractorBlock.Builder<>(() -> EntityTypes.LIGHTNING_BOLT).build(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-				.randomTicks()
-				.sound(SoundType.STONE)
-				.mapColor(MapColor.COLOR_BLACK)
-				.strength(-1.0F, 3600000.0F)
-				.noLootTable()
-				.lightLevel(_ -> 15)
-				.isValidSpawn((_, _, _, _) -> false)
-			)
+			.randomTicks()
+			.sound(SoundType.STONE)
+			.mapColor(MapColor.COLOR_BLACK)
+			.strength(-1.0F, 3600000.0F)
+			.noLootTable()
+			.lightLevel(_ -> 15)
+			.isValidSpawn((_, _, _, _) -> false)
+		)
 	);
 	public final Supplier<Item> THUNDERROCK_ITEM = RegUtil.register(Registries.ITEM, THUNDERROCK.getId().getPath(),
 		(id) -> new BlockItem(
