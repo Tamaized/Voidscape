@@ -6,7 +6,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.datagen.data.loot.sub.EntityLootTableSubProvider;
@@ -30,8 +31,8 @@ public class VoidsWrathEntityLootTable implements IEntityLootTable {
 			entities.VOIDS_WRATH.get(),
 			LootTable.lootTable().withPool(LootPool.lootPool()
 				.add(LootItem.lootTableItem(items.materialItems().CHARRED_BONE.get())
-					.apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 1)))
-					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(provider.registries(), UniformGenerator.between(0, 1)))
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
+					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(provider.enchantments(), ContextFloatProviders.between(0F, 1F)))
 				)
 			));
 	}

@@ -6,7 +6,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.EnchantedCountIncreaseFunction;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.datagen.data.loot.sub.EntityLootTableSubProvider;
@@ -31,12 +32,12 @@ public class VoidlingEntityLootTable implements IEntityLootTable {
 			LootTable.lootTable().withPool(LootPool.lootPool()
 				.add(LootItem.lootTableItem(items.miscItems().ETHEREAL_SPIDER_EGGS.get())
 					.setWeight(75)
-					.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
-					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(provider.registries(), UniformGenerator.between(1, 2)))
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
+					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(provider.enchantments(), ContextFloatProviders.between(1F, 2F)))
 				)
 				.add(LootItem.lootTableItem(items.augmentItems().ETHEREAL_SPIDER_FANG.get())
 					.setWeight(10)
-					.apply(SetItemCountFunction.setCount(UniformGenerator.between(0, 1))))
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1))))
 			));
 	}
 
