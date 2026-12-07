@@ -1,18 +1,22 @@
 package tamaized.voidscape.client.shader;
 
 import com.google.common.base.Suppliers;
-import com.mojang.blaze3d.buffers.GpuBuffer;
-import com.mojang.blaze3d.buffers.GpuBufferSlice;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
-import com.mojang.blaze3d.systems.GpuDevice;
-import com.mojang.blaze3d.systems.RenderPass;
+import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
-import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.renderpearl.api.buffers.GpuBuffer;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.commands.RenderPass;
+import com.mojang.renderpearl.api.device.GpuDevice;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.DynamicUniformStorage;
+import net.minecraft.client.renderer.DynamicGpuData;
+import net.minecraft.client.renderer.DynamicGpuDataStorage;
+import net.minecraft.client.renderer.DynamicGpuDataStorageMapped;
 import net.minecraft.client.renderer.texture.AbstractTexture;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
@@ -23,17 +27,17 @@ import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.joml.Vector4f;
 import org.joml.Vector4fc;
+import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
 
-import javax.annotation.Nullable;
 import java.nio.ByteBuffer;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.Optional;
 import java.util.OptionalDouble;
-import java.util.OptionalInt;
 import java.util.function.Supplier;
 
 @Component
@@ -46,11 +50,19 @@ public class ShaderRenderer {
 
 	private final Vector4fc noColorModulation = new Vector4f(1F, 1F, 1F, 1F);
 
-	private final Supplier<DynamicUniformStorage<AlphaUniform>> alphaStorage = Suppliers.memoize(() ->
-		new DynamicUniformStorage<>("Voidscape Alpha UBO", AlphaUniform.SIZE, 2));
+	private final Supplier<DynamicGpuDataStorage<AlphaUniform>> alphaStorage = Suppliers.memoize(() ->
+		new DynamicGpuDataStorageMapped<>("Voidscape Alpha UBO", AlphaUniform.SIZE, GpuBuffer.USAGE_UNIFORM, 2));
 
-	private final Supplier<DynamicUniformStorage<AuroraUniform>> auroraStorage = Suppliers.memoize(() ->
-		new DynamicUniformStorage<>("Voidscape Aurora UBO", AuroraUniform.SIZE, 2));
+	private final Supplier<DynamicGpuDataStorage<AuroraUniform>> auroraStorage = Suppliers.memoize(() ->
+		new DynamicGpuDataStorageMapped<>("Voidscape Aurora UBO", AuroraUniform.SIZE, GpuBuffer.USAGE_UNIFORM, 2));
+
+	@Nullable
+	private GpuBuffer auroraVertexBuffer;
+
+	@Nullable
+	private PrimitiveTopology auroraTopology;
+
+	private int auroraIndexCount;
 
 	@EventBusPostConstruct(EventBusPostConstruct.Bus.GAME)
 	private void init(IEventBus gameBus) {
@@ -73,22 +85,46 @@ public class ShaderRenderer {
 	}
 
 	public void drawOptimalAlpha(RenderPipeline pipeline, MeshData mesh, Vector4fc colorModulator, Map<String, Identifier> textures, float alpha) {
-		draw(pipeline, mesh, colorModulator, textures, shaders.ALPHA_UNIFORM, alphaStorage.get().writeUniform(new AlphaUniform(alpha)));
+		draw(pipeline, mesh, colorModulator, textures, shaders.ALPHA_UNIFORM, alphaStorage.get().writeData(new AlphaUniform(alpha)));
 	}
 
-	public void drawAurora(MeshData mesh, Vector4fc colorModulator, int seed, float x, float y, float z) {
-		draw(shaders.THUNDER_AURORA, mesh, colorModulator, Map.of(), shaders.AURORA_UNIFORM,
-			auroraStorage.get().writeUniform(new AuroraUniform(seed, x, y, z)));
+	public void prepareAurora(MeshData mesh) {
+		GpuDevice device = RenderSystem.getDevice();
+		try (mesh) {
+			ByteBuffer vertices = mesh.vertexBuffer();
+			if (auroraVertexBuffer == null || auroraVertexBuffer.size() < vertices.remaining()) {
+				if (auroraVertexBuffer != null)
+					auroraVertexBuffer.close();
+				auroraVertexBuffer = device.createBuffer(() -> "Voidscape aurora vertices", GpuBuffer.USAGE_VERTEX | GpuBuffer.USAGE_COPY_DST, vertices.remaining());
+			}
+			device.createCommandEncoder().writeToBuffer(auroraVertexBuffer.slice(), vertices);
+			auroraTopology = mesh.drawState().primitiveTopology();
+			auroraIndexCount = mesh.drawState().indexCount();
+		}
+		RenderSystem.getSequentialBuffer(auroraTopology).requestIndexCount(auroraIndexCount);
+	}
+
+	public void drawAurora(RenderPass pass, Vector4fc colorModulator, int seed, float x, float y, float z) {
+		if (auroraVertexBuffer == null || auroraTopology == null)
+			return;
+		RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(auroraTopology);
+		pass.setPipeline(RenderSystem.getCompiledPipeline(shaders.THUNDER_AURORA));
+		RenderSystem.bindDefaultUniforms(pass);
+		pass.setUniform("DynamicTransforms", writeTransform(colorModulator));
+		pass.setUniform(shaders.AURORA_UNIFORM, auroraStorage.get().writeData(new AuroraUniform(seed, x, y, z)));
+		pass.setVertexBuffer(0, auroraVertexBuffer.slice());
+		pass.setIndexBuffer(sequential.getBuffer(), sequential.type());
+		pass.drawIndexed(auroraIndexCount, 1, 0, 0, 0);
 	}
 
 	private void draw(RenderPipeline pipeline, MeshData mesh, Vector4fc colorModulator, Map<String, Identifier> textures, @Nullable String uniformName, @Nullable GpuBufferSlice uniform) {
 		GpuDevice device = RenderSystem.getDevice();
-		GpuBufferSlice transforms = RenderSystem.getDynamicUniforms()
-			.writeTransform(RenderSystem.getModelViewMatrix(), colorModulator, new Vector3f(), new Matrix4f());
+		GpuBufferSlice transforms = writeTransform(colorModulator);
 		try (mesh) {
 			MeshData.DrawState drawState = mesh.drawState();
 			ByteBuffer indices = mesh.indexBuffer();
-			GpuTextureView colorTextureView = Minecraft.getInstance().getMainRenderTarget().getColorTextureView();
+			RenderTarget mainRenderTarget = Minecraft.getInstance().gameRenderer.mainRenderTarget();
+			GpuTextureView colorTextureView = mainRenderTarget.getColorTextureView();
 			if (colorTextureView == null)
 				return;
 			TextureManager textureManager = Minecraft.getInstance().getTextureManager();
@@ -99,29 +135,38 @@ public class ShaderRenderer {
 				 RenderPass pass = device.createCommandEncoder().createRenderPass(
 					 () -> pipeline.getLocation().toString(),
 					 colorTextureView,
-					 OptionalInt.empty(),
-					 pipeline.wantsDepthTexture() ? Minecraft.getInstance().getMainRenderTarget().getDepthTextureView() : null,
+					 Optional.empty(),
+					 pipeline.wantsDepthTexture() ? mainRenderTarget.getDepthTextureView() : null,
 					 OptionalDouble.empty())
 			) {
-				pass.setPipeline(pipeline);
-				resolvedTextures.forEach((name, texture) -> pass.bindTexture(name, texture.getTextureView(), texture.getSampler()));
+				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+				resolvedTextures.forEach((name, texture) -> pass.setUniform(name, texture.getTextureView(), texture.getSampler()));
 				RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("DynamicTransforms", transforms);
 				if (uniformName != null && uniform != null)
 					pass.setUniform(uniformName, uniform);
-				pass.setVertexBuffer(0, vertexBuffer);
+				pass.setVertexBuffer(0, vertexBuffer.slice());
 				if (ownedIndexBuffer == null) {
-					RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(drawState.mode());
+					RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(drawState.primitiveTopology());
 					pass.setIndexBuffer(sequential.getBuffer(drawState.indexCount()), sequential.type());
 				} else {
 					pass.setIndexBuffer(ownedIndexBuffer, drawState.indexType());
 				}
-				pass.drawIndexed(0, 0, drawState.indexCount(), 1);
+				pass.drawIndexed(drawState.indexCount(), 1, 0, 0, 0);
 			}
 		}
 	}
 
-	private record AlphaUniform(float alpha) implements DynamicUniformStorage.DynamicUniform {
+	private GpuBufferSlice writeTransform(Vector4fc colorModulator) {
+		return RenderSystem.getDynamicUniforms().writeTransform(new DynamicGpuData.Transform(
+			RenderSystem.getModelViewMatrixCopy(),
+			colorModulator,
+			new Vector3f(),
+			new Matrix4f()
+		));
+	}
+
+	private record AlphaUniform(float alpha) implements DynamicGpuDataStorage.DynamicGpuData {
 
 		private static final int SIZE = new Std140SizeCalculator().putFloat().get();
 
@@ -132,7 +177,7 @@ public class ShaderRenderer {
 
 	}
 
-	private record AuroraUniform(int seed, float x, float y, float z) implements DynamicUniformStorage.DynamicUniform {
+	private record AuroraUniform(int seed, float x, float y, float z) implements DynamicGpuDataStorage.DynamicGpuData {
 
 		private static final int SIZE = new Std140SizeCalculator().putInt().putVec3().get();
 

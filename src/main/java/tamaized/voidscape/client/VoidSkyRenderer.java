@@ -20,6 +20,7 @@ import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.client.shader.ShaderRenderer;
 import tamaized.voidscape.client.shader.Shaders;
 import tamaized.voidscape.registry.ModDimensions;
+import tamaized.voidscape.util.ByteBufferBuilderFactory;
 
 import java.util.Map;
 
@@ -39,6 +40,10 @@ public class VoidSkyRenderer implements CustomSkyboxRenderer {
 	@RequiresDist(Dist.CLIENT)
 	private ModDimensions dimensions;
 
+	@Autowired
+	@RequiresDist(Dist.CLIENT)
+	private ByteBufferBuilderFactory byteBufferBuilderFactory;
+
 	@EventBusPostConstruct
 	private void init(IEventBus bus) {
 		bus.addListener(RegisterCustomEnvironmentEffectRendererEvent.class, event -> event.registerSkyboxRenderer(dimensions.VOID.identifier(), this));
@@ -47,7 +52,7 @@ public class VoidSkyRenderer implements CustomSkyboxRenderer {
 	private void render() {
 
 		// 4 vertices in a quad, 6 faces
-		try (ByteBufferBuilder byteBufferBuilder = ByteBufferBuilder.exactlySized(DefaultVertexFormat.POSITION.getVertexSize() * 4 * 6)) {
+		try (ByteBufferBuilder byteBufferBuilder = byteBufferBuilderFactory.quad(DefaultVertexFormat.POSITION, 6)) {
 			BufferBuilder buffer = new BufferBuilder(byteBufferBuilder, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION);
 
 			float diameter = 200.0F;
