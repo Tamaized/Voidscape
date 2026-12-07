@@ -18,7 +18,6 @@ import tamaized.beanification.Configurable;
 import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.client.ShroudWingLayerRenderTypes;
 import tamaized.voidscape.client.entity.render.state.ShroudWingLayerRenderStateExtension;
-import tamaized.voidscape.client.event.EntityLayerRendererRegistration;
 import tamaized.voidscape.data.Insanity;
 import tamaized.voidscape.registry.ModItemComponentDirectory;
 import tamaized.voidscape.registry.ModItemComponents;
@@ -36,19 +35,11 @@ public class ShroudWingLayer<T extends HumanoidRenderState, M extends EntityMode
 
 	@Autowired
 	@RequiresDist(Dist.CLIENT)
-	private EntityLayerRendererRegistration entityLayerRendererRegistration;
-
-	@Autowired
-	@RequiresDist(Dist.CLIENT)
 	private ModItemComponents itemComponents;
 
 	@Autowired
 	@RequiresDist(Dist.CLIENT)
 	private ModItemComponentDirectory items;
-
-	private static final int SUBMIT_ORDER_BACKING = 5;
-
-	private static final int SUBMIT_ORDER_WINGS = 6;
 
 	public ShroudWingLayer(RenderLayerParent<T, M> renderer) {
 		super(renderer);
@@ -59,12 +50,12 @@ public class ShroudWingLayer<T extends HumanoidRenderState, M extends EntityMode
 		boolean donatorEnabled = check(shroudWingLayerRenderStateExtension.isDonatorAndEnabled, state);
 		if (donatorEnabled || state.chestEquipment.getOrDefault(itemComponents.DRACONIC, false)) {
 			Integer donatorColor = state.getRenderData(shroudWingLayerRenderStateExtension.donatorColor);
-			boolean itemTarget = isRedirectedToItemTarget(state);
-			if (!itemTarget)
+			boolean improvedTransparency = Minecraft.getInstance().gameRenderer.useImprovedTransparency();
+			if (!improvedTransparency)
 				submitWings(
 					poseStack,
 					submitNodeCollector,
-					SUBMIT_ORDER_BACKING,
+					5,
 					shroudWingLayerRenderTypes.WRAPPED_POS_TEX_COLOR.get(),
 					ARGB.colorFromFloat(0.25F, 0F, 0F, 0F)
 				);
@@ -88,21 +79,16 @@ public class ShroudWingLayer<T extends HumanoidRenderState, M extends EntityMode
 			submitWings(
 				poseStack,
 				submitNodeCollector,
-				SUBMIT_ORDER_WINGS,
-				(itemTarget ? shroudWingLayerRenderTypes.WINGS_ITEM_TARGET : shroudWingLayerRenderTypes.WINGS).apply(switch (wingType) {
-						case NORMAL -> ShroudWingLayerRenderTypes.WingVisualType.SKY;
-						case ARTI -> ShroudWingLayerRenderTypes.WingVisualType.ARTI;
-						case TOXIC -> ShroudWingLayerRenderTypes.WingVisualType.TOXIC;
-						case EYES -> ShroudWingLayerRenderTypes.WingVisualType.EYES;
+				6,
+				(improvedTransparency ? shroudWingLayerRenderTypes.WINGS_OIT : shroudWingLayerRenderTypes.WINGS).apply(switch (wingType) {
+					case NORMAL -> ShroudWingLayerRenderTypes.WingVisualType.SKY;
+					case ARTI -> ShroudWingLayerRenderTypes.WingVisualType.ARTI;
+					case TOXIC -> ShroudWingLayerRenderTypes.WingVisualType.TOXIC;
+					case EYES -> ShroudWingLayerRenderTypes.WingVisualType.EYES;
 				}),
-					ARGB.color((int) (0.25F * 255), donatorEnabled && donatorColor != null ? donatorColor : defaultColor)
-				);
+				ARGB.color((int) (0.25F * 255), donatorEnabled && donatorColor != null ? donatorColor : defaultColor)
+			);
 		}
-	}
-
-	private boolean isRedirectedToItemTarget(T state) {
-		Float infusion = state.getRenderData(entityLayerRendererRegistration.CONTEXT_KEY_INFUSION);
-		return infusion != null && infusion > 0F && Minecraft.getInstance().levelRenderer.getItemEntityTarget() != null;
 	}
 
 	public boolean check(ContextKey<Boolean> key, T state) {
