@@ -9,18 +9,18 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 
 @Component
 public class OreBearingGroundBlockTagProviderFactory implements IBlockTagProviderFactory {
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		tag(accessor, Blocks.BEDROCK);
 		tag(accessor, Blocks.END_STONE);
 	}
 
-	private void tag(ExposedKeyTagProvider<Block> accessor, Block block) {
+	private void tag(ExposedTagProvider<Block> accessor, Block block) {
 		ResourceKey<Block> key = BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
 		accessor.tag(TagKey.create(
 			Registries.BLOCK,

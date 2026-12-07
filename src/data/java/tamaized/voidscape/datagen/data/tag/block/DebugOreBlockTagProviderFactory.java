@@ -8,7 +8,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.Voidscape;
 
 import java.util.stream.Stream;
@@ -17,7 +17,7 @@ import java.util.stream.Stream;
 public class DebugOreBlockTagProviderFactory implements IBlockTagProviderFactory {
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		accessor.tag(TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Voidscape.MODID, "debug_ore"))).addAll(Stream.of(
 			Blocks.IRON_ORE,
 			Blocks.GOLD_ORE,

@@ -2,13 +2,12 @@ package tamaized.voidscape.datagen.data.tag.block;
 
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.tags.TagAppender;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.tool.VoidToolLadder;
 
 import java.util.List;
@@ -30,11 +29,11 @@ public class IncorrectBlocksForVanillaToolBlockTagProviderFactory implements IBl
 	);
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		final List<TagKey<Block>> voidToolTags = ladder.needsToolTags();
 
 		vanillaToolTags.forEach(vanillaToolTag -> {
-			TagAppender<ResourceKey<Block>, Block> appender = accessor.tag(vanillaToolTag);
+			TagAppender<Block> appender = accessor.tag(vanillaToolTag);
 			voidToolTags.forEach(appender::addTag);
 		});
 	}

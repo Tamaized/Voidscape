@@ -5,7 +5,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 
 @Component
@@ -15,9 +15,9 @@ public class NyliumBlockTagProviderFactory implements IBlockTagProviderFactory {
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		accessor.tag(BlockTags.NYLIUM).add(
-			blocks.thunderForestBiomeBlocks().THUNDER_NYLIUM.getKey()
+			blocks.thunderForestBiomeBlocks().THUNDER_NYLIUM.key()
 		);
 	}
 }

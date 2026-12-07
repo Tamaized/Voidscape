@@ -7,7 +7,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.Directory;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.datagen.bootstrap.RegistryProvider;
 
@@ -22,8 +22,8 @@ public class BlockTagProviderFactory {
 	@Directory(IBlockTagProviderFactory.class)
 	List<IBlockTagProviderFactory> factories;
 
-	public ExposedKeyTagProvider<Block> make(GatherDataEvent event) {
-		return new ExposedKeyTagProvider<>(
+	public ExposedTagProvider<Block> make(GatherDataEvent event) {
+		return new ExposedTagProvider<>(
 			event.getGenerator().getPackOutput(),
 			Registries.BLOCK,
 			registryProvider.retrieve(event),

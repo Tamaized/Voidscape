@@ -5,7 +5,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 
 import java.util.List;
@@ -17,10 +17,10 @@ public class StairsBlockTagProviderFactory implements IBlockTagProviderFactory {
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		accessor.tag(BlockTags.STAIRS).addAll(List.of(
-			blocks.thunderForestBiomeBlocks().THUNDER_STAIRS.getKey(),
-			blocks.materialBlocks().SHROUD_BRICK_STAIRS.getKey()
+			blocks.thunderForestBiomeBlocks().THUNDER_STAIRS.key(),
+			blocks.materialBlocks().SHROUD_BRICK_STAIRS.key()
 		));
 	}
 }

@@ -5,7 +5,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 
 import java.util.List;
@@ -17,16 +17,16 @@ public class DragonImmuneBlockTagProviderFactory implements IBlockTagProviderFac
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		accessor.tag(BlockTags.DRAGON_IMMUNE).addAll(List.of(
-			blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.getKey(),
-			blocks.spireBlocks().THUNDERROCK.getKey(),
-			blocks.spireBlocks().ANTIROCK.getKey(),
-			blocks.nullBiomeBlocks().NULL_BLACK.getKey(),
-			blocks.nullBiomeBlocks().NULL_WHITE.getKey(),
-			blocks.spireBlocks().ASTRALROCK.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_NYLIUM.getKey(),
-			blocks.oreBlocks().CRACKED_ASTRALROCK.getKey()
+			blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.key(),
+			blocks.spireBlocks().THUNDERROCK.key(),
+			blocks.spireBlocks().ANTIROCK.key(),
+			blocks.nullBiomeBlocks().NULL_BLACK.key(),
+			blocks.nullBiomeBlocks().NULL_WHITE.key(),
+			blocks.spireBlocks().ASTRALROCK.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_NYLIUM.key(),
+			blocks.oreBlocks().CRACKED_ASTRALROCK.key()
 		));
 	}
 }

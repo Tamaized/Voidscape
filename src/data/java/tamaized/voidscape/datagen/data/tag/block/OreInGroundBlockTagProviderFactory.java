@@ -11,7 +11,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 
 import java.util.List;
@@ -23,14 +23,14 @@ public class OreInGroundBlockTagProviderFactory implements IBlockTagProviderFact
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
-		tag(accessor, Blocks.BEDROCK, List.of(blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.getKey()));
-		tag(accessor, Blocks.END_STONE, List.of(blocks.oreBlocks().STRANGE_ORE.getKey()));
-		accessor.tag(Tags.Blocks.ORES_IN_GROUND_NETHERRACK).add(blocks.oreBlocks().FLESH_ORE.getKey());
-		accessor.tag(Tags.Blocks.ORES_IN_GROUND_STONE).add(blocks.oreBlocks().TITANITE_ORE.getKey());
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
+		tag(accessor, Blocks.BEDROCK, List.of(blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.key()));
+		tag(accessor, Blocks.END_STONE, List.of(blocks.oreBlocks().STRANGE_ORE.key()));
+		accessor.tag(Tags.BlockItems.ORES_IN_GROUND_NETHERRACK.block()).add(blocks.oreBlocks().FLESH_ORE.key());
+		accessor.tag(Tags.BlockItems.ORES_IN_GROUND_STONE.block()).add(blocks.oreBlocks().TITANITE_ORE.key());
 	}
 
-	private void tag(ExposedKeyTagProvider<Block> accessor, Block ground, List<ResourceKey<Block>> ores) {
+	private void tag(ExposedTagProvider<Block> accessor, Block ground, List<ResourceKey<Block>> ores) {
 		accessor.tag(TagKey.create(
 			Registries.BLOCK,
 			Identifier.fromNamespaceAndPath(

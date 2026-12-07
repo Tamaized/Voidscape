@@ -4,7 +4,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.level.block.Block;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 import tamaized.voidscape.registry.tool.IncorrectBlocksForToolModTagKeys;
 
@@ -18,9 +18,9 @@ public class NeedsVoidicToolBlockTagProviderFactory implements IBlockTagProvider
 	private IncorrectBlocksForToolModTagKeys incorrectBlocksForToolModTagKeys;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		accessor.tag(incorrectBlocksForToolModTagKeys.NEEDS_VOIDIC_TOOL).add(
-			blocks.oreBlocks().TITANITE_ORE.getKey()
+			blocks.oreBlocks().TITANITE_ORE.key()
 		);
 	}
 }

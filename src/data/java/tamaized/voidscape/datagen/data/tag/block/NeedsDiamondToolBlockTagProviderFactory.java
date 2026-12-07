@@ -5,7 +5,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 
 import java.util.List;
@@ -17,10 +17,10 @@ public class NeedsDiamondToolBlockTagProviderFactory implements IBlockTagProvide
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Block> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Block> accessor, HolderLookup.Provider provider) {
 		accessor.tag(BlockTags.NEEDS_DIAMOND_TOOL).addAll(List.of(
-			blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.getKey(),
-			blocks.materialBlocks().VOIDIC_CRYSTAL_BLOCK.getKey()
+			blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.key(),
+			blocks.materialBlocks().VOIDIC_CRYSTAL_BLOCK.key()
 		));
 	}
 }
