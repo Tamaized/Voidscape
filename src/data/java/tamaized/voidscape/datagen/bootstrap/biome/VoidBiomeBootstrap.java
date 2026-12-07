@@ -4,6 +4,7 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.*;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -48,9 +49,9 @@ public class VoidBiomeBootstrap implements IBiomeBootstrap {
 				.foliageColorOverride(0x0A010C)
 				.grassColorOverride(0x0A010C)
 				.build())
-			.setAttribute(EnvironmentAttributes.FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.SKY_COLOR, 0x0A010C)
+			.setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
 			.setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(
 				ParticleTypes.ASH,
 				0.025F
@@ -72,9 +73,9 @@ public class VoidBiomeBootstrap implements IBiomeBootstrap {
 			.generationSettings(new BiomeGenerationSettings.PlainBuilder()
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, etherealFruitVoidPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.build())
+			.setAttribute(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0F)
 			.mobSpawnSettings(new ExtendedMobSpawnSettingsBuilder()
-				.creatureGenerationProbability(0F)
-				.addMobCharge(entities.VOIDS_WRATH.get(), 0.7F, 0.15F)
+				.addMobSpawnCost(entities.VOIDS_WRATH.get(), 0.7F, 0.15F)
 				.build())
 			.build();
 	}

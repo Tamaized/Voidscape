@@ -4,9 +4,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.*;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import tamaized.beanification.Autowired;
@@ -91,9 +91,9 @@ public class OverworldBiomeBootstrap implements IBiomeBootstrap {
 				.foliageColorOverride(0X4C763C)
 				.grassColorOverride(0X4C763C)
 				.build())
-			.setAttribute(EnvironmentAttributes.FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.SKY_COLOR, 0x0A010C)
+			.setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
 			.setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(
 				ParticleTypes.MYCELIUM,
 				0.025F
@@ -130,32 +130,16 @@ public class OverworldBiomeBootstrap implements IBiomeBootstrap {
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, grassPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, etherealFruitOverworldPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.build())
+			.setAttribute(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0F)
 			.mobSpawnSettings(new ExtendedMobSpawnSettingsBuilder()
-				.creatureGenerationProbability(0F)
-				.addMobCharge(EntityType.SPIDER, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(
-					EntityType.SPIDER,
-					1,
-					1
-				))
-				.addMobCharge(EntityType.ZOMBIE, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(
-					EntityType.ZOMBIE,
-					1,
-					1
-				))
-				.addMobCharge(EntityType.SKELETON, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(
-					EntityType.SKELETON,
-					1,
-					1
-				))
-				.addMobCharge(EntityType.CREEPER, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(
-					EntityType.CREEPER,
-					1,
-					1
-				))
+				.addMobSpawnCost(EntityTypes.SPIDER, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.SPIDER, 5, 1, 1)
+				.addMobSpawnCost(EntityTypes.ZOMBIE, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.ZOMBIE, 20, 1, 1)
+				.addMobSpawnCost(EntityTypes.SKELETON, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.SKELETON, 10, 1, 1)
+				.addMobSpawnCost(EntityTypes.CREEPER, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.CREEPER, 5, 1, 1)
 				.build())
 			.build();
 	}

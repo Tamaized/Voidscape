@@ -4,9 +4,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.*;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import tamaized.beanification.Autowired;
@@ -73,9 +73,9 @@ public class NetherBiomeBootstrap implements IBiomeBootstrap {
 				.foliageColorOverride(0X210C02)
 				.grassColorOverride(0X210C02)
 				.build())
-			.setAttribute(EnvironmentAttributes.FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.SKY_COLOR, 0x0A010C)
+			.setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
 			.setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(
 				ParticleTypes.CRIMSON_SPORE,
 				0.025F
@@ -106,38 +106,18 @@ public class NetherBiomeBootstrap implements IBiomeBootstrap {
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, crimsonRootsPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, etherealFruitNetherPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.build())
+			.setAttribute(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0F)
 			.mobSpawnSettings(new ExtendedMobSpawnSettingsBuilder()
-				.creatureGenerationProbability(0F)
-				.addMobCharge(EntityType.WITHER_SKELETON, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(
-					EntityType.WITHER_SKELETON,
-					1,
-					1
-				))
-				.addMobCharge(EntityType.ZOMBIFIED_PIGLIN, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(
-					EntityType.ZOMBIFIED_PIGLIN,
-					1,
-					1
-				))
-				.addMobCharge(EntityType.ZOGLIN, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 10, new MobSpawnSettings.SpawnerData(
-					EntityType.ZOGLIN,
-					1,
-					1
-				))
-				.addMobCharge(EntityType.GHAST, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 25, new MobSpawnSettings.SpawnerData(
-					EntityType.GHAST,
-					4,
-					4
-				))
-				.addMobCharge(EntityType.BLAZE, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(
-					EntityType.BLAZE,
-					1,
-					1
-				))
+				.addMobSpawnCost(EntityTypes.WITHER_SKELETON, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.WITHER_SKELETON, 5, 1, 1)
+				.addMobSpawnCost(EntityTypes.ZOMBIFIED_PIGLIN, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.ZOMBIFIED_PIGLIN, 20, 1, 1)
+				.addMobSpawnCost(EntityTypes.ZOGLIN, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.ZOGLIN, 10, 1, 1)
+				.addMobSpawnCost(EntityTypes.GHAST, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.GHAST, 25, 4, 4)
+				.addMobSpawnCost(EntityTypes.BLAZE, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.BLAZE, 5, 1, 1)
 				.build())
 			.build();
 	}

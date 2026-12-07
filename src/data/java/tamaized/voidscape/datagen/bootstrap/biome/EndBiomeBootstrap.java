@@ -4,9 +4,9 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.*;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import tamaized.beanification.Autowired;
@@ -55,9 +55,9 @@ public class EndBiomeBootstrap implements IBiomeBootstrap {
 				.foliageColorOverride(0X290B2E)
 				.grassColorOverride(0X290B2E)
 				.build())
-			.setAttribute(EnvironmentAttributes.FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.SKY_COLOR, 0x0A010C)
+			.setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
 			.setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(
 				ParticleTypes.PORTAL,
 				0.025F
@@ -82,14 +82,10 @@ public class EndBiomeBootstrap implements IBiomeBootstrap {
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, chorusPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, etherealFruitEndPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.build())
+			.setAttribute(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0F)
 			.mobSpawnSettings(new ExtendedMobSpawnSettingsBuilder()
-				.creatureGenerationProbability(0F)
-				.addMobCharge(EntityType.ENDERMAN, 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 20, new MobSpawnSettings.SpawnerData(
-					EntityType.ENDERMAN,
-					1,
-					1
-				))
+				.addMobSpawnCost(EntityTypes.ENDERMAN, 0.7F, 0.15F)
+				.addSpawn(EntityTypes.ENDERMAN, 20, 1, 1)
 				.build())
 			.build();
 	}

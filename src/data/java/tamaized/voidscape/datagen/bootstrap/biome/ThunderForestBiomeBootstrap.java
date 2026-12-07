@@ -4,8 +4,8 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.Music;
+import net.minecraft.util.ARGB;
 import net.minecraft.world.attribute.*;
-import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.*;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import tamaized.beanification.Autowired;
@@ -61,9 +61,9 @@ public class ThunderForestBiomeBootstrap implements IBiomeBootstrap {
 				.foliageColorOverride(0X53198A)
 				.grassColorOverride(0X53198A)
 				.build())
-			.setAttribute(EnvironmentAttributes.FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, 0x0A010C)
-			.setAttribute(EnvironmentAttributes.SKY_COLOR, 0x0A010C)
+			.setAttribute(EnvironmentAttributes.FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.WATER_FOG_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
+			.setAttribute(EnvironmentAttributes.SKY_COLOR, ARGB.vector3fFromRGB24(0x0A010C))
 			.setAttribute(EnvironmentAttributes.AMBIENT_PARTICLES, AmbientParticle.of(
 				ParticleTypes.WITCH,
 				0.025F
@@ -89,14 +89,10 @@ public class ThunderForestBiomeBootstrap implements IBiomeBootstrap {
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, thunderRootsPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, thunderVinesPlacedFeatureBootstrap.get().orElseThrow())
 				.build())
+			.setAttribute(EnvironmentAttributes.CREATURE_WORLD_GEN_SPAWN_PROBABILITY, 0F)
 			.mobSpawnSettings(new ExtendedMobSpawnSettingsBuilder()
-				.creatureGenerationProbability(0F)
-				.addMobCharge(entities.VOIDLING.get(), 0.7F, 0.15F)
-				.addSpawn(MobCategory.MONSTER, 5, new MobSpawnSettings.SpawnerData(
-					entities.VOIDLING.get(),
-					1,
-					4
-				))
+				.addMobSpawnCost(entities.VOIDLING.get(), 0.7F, 0.15F)
+				.addSpawn(entities.VOIDLING.get(), 5, 1, 4)
 				.build())
 			.build();
 	}
