@@ -1,15 +1,17 @@
 package tamaized.voidscape.datagen.data.loot.sub;
 
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.registries.Registries;
+import net.minecraft.core.Holder;
+import net.minecraft.core.HolderGetter;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.loot.EntityLootSubProvider;
+import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.flag.FeatureFlags;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.storage.loot.LootTable;
-import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
 import tamaized.beanification.Directory;
-import tamaized.voidscape.datagen.bootstrap.RegistryProvider;
+import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.datagen.data.loot.sub.entity.IEntityLootTable;
 
 import java.util.List;
@@ -21,11 +23,8 @@ public class EntityLootTableSubProvider extends EntityLootSubProvider {
 	@Directory(IEntityLootTable.class)
 	private List<IEntityLootTable> lootTables;
 
-	@Autowired
-	private RegistryProvider registryProvider;
-
-	public EntityLootTableSubProvider(HolderLookup.Provider registries) {
-		super(FeatureFlags.REGISTRY.allFlags(), registries);
+	public EntityLootTableSubProvider(LootTableSubProvider.Context output) {
+		super(FeatureFlags.REGISTRY.allFlags(), output);
 	}
 
 	@Override
@@ -34,12 +33,14 @@ public class EntityLootTableSubProvider extends EntityLootSubProvider {
 		lootTables.forEach(table -> table.add(this, this::add));
 	}
 
-	public HolderLookup.Provider registries() {
-		return this.registries;
+	public HolderGetter<Enchantment> enchantments() {
+		return enchantments;
 	}
 
 	@Override
 	protected Stream<EntityType<?>> getKnownEntityTypes() {
-		return registryProvider.filterStreamForModFrom(registries, Registries.ENTITY_TYPE);
+		return BuiltInRegistries.ENTITY_TYPE.listElements()
+			.filter(r -> r.key().identifier().getNamespace().equals(Voidscape.MODID))
+			.map(Holder.Reference::value);
 	}
 }
