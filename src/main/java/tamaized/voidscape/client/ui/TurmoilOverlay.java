@@ -4,9 +4,9 @@ import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.ProjectionType;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.renderer.Projection;
@@ -32,6 +32,7 @@ import tamaized.voidscape.client.shader.ShaderRenderer;
 import tamaized.voidscape.client.shader.Shaders;
 import tamaized.voidscape.data.Insanity;
 import tamaized.voidscape.registry.ModDataAttachments;
+import tamaized.voidscape.util.ByteBufferBuilderFactory;
 
 import java.util.Map;
 import java.util.function.Supplier;
@@ -51,6 +52,10 @@ public class TurmoilOverlay {
 	@Autowired
 	@RequiresDist(Dist.CLIENT)
 	private ModDataAttachments dataAttachments;
+
+	@Autowired
+	@RequiresDist(Dist.CLIENT)
+	private ByteBufferBuilderFactory byteBufferBuilderFactory;
 
 	private final Identifier TEXTURE_MASK = Identifier.fromNamespaceAndPath(Voidscape.MODID, "textures/mask/turmoil.png");
 	private final Identifier TEXTURE_VOIDIC_INFUSION = Identifier.fromNamespaceAndPath(Voidscape.MODID, "textures/ui/voidic-infusion.png");
@@ -112,19 +117,28 @@ public class TurmoilOverlay {
 		Matrix4fStack modelView = RenderSystem.getModelViewStack();
 		modelView.pushMatrix();
 		modelView.translation(0F, 0F, -11000F);
-		BufferBuilder zeroBuffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_COLOR);
-		zeroBuffer.addVertex(0F, h, 0F).setColor(-1);
-		zeroBuffer.addVertex(w, h, 0F).setColor(-1);
-		zeroBuffer.addVertex(w, 0F, 0F).setColor(-1);
-		zeroBuffer.addVertex(0F, 0F, 0F).setColor(-1);
-		shaderRenderer.draw(shaders.STENCIL_ZERO_POS_COLOR, zeroBuffer.buildOrThrow());
-		BufferBuilder maskBuffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
-		maskBuffer.addVertex(0F, h, 0F).setUv(0F, 1F).setColor(-1);
-		maskBuffer.addVertex(w, h, 0F).setUv(1F, 1F).setColor(-1);
-		maskBuffer.addVertex(w, 0F, 0F).setUv(1F, 0F).setColor(-1);
-		maskBuffer.addVertex(0F, 0F, 0F).setUv(0F, 0F).setColor(-1);
-		shaderRenderer.drawOptimalAlpha(shaders.OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR, maskBuffer.buildOrThrow(), noColorModulation,
-			Map.of("Sampler0", TEXTURE_MASK), perc);
+		try (ByteBufferBuilder zeroBytes = byteBufferBuilderFactory.quad(DefaultVertexFormat.POSITION_COLOR, 1)) {
+			BufferBuilder zeroBuffer = new BufferBuilder(zeroBytes, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
+			zeroBuffer.addVertex(0F, h, 0F).setColor(-1);
+			zeroBuffer.addVertex(w, h, 0F).setColor(-1);
+			zeroBuffer.addVertex(w, 0F, 0F).setColor(-1);
+			zeroBuffer.addVertex(0F, 0F, 0F).setColor(-1);
+			shaderRenderer.draw(shaders.STENCIL_ZERO_POS_COLOR, zeroBuffer.buildOrThrow());
+		}
+		try (ByteBufferBuilder maskBytes = byteBufferBuilderFactory.quad(DefaultVertexFormat.POSITION_TEX_COLOR, 1)) {
+			BufferBuilder maskBuffer = new BufferBuilder(maskBytes, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);
+			maskBuffer.addVertex(0F, h, 0F).setUv(0F, 1F).setColor(-1);
+			maskBuffer.addVertex(w, h, 0F).setUv(1F, 1F).setColor(-1);
+			maskBuffer.addVertex(w, 0F, 0F).setUv(1F, 0F).setColor(-1);
+			maskBuffer.addVertex(0F, 0F, 0F).setUv(0F, 0F).setColor(-1);
+			shaderRenderer.drawOptimalAlpha(
+				shaders.OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR,
+				maskBuffer.buildOrThrow(),
+				noColorModulation,
+				Map.of("Sampler0", TEXTURE_MASK),
+				perc
+			);
+		}
 		modelView.popMatrix();
 		RenderSystem.restoreProjectionMatrix();
 		graphics.fill(shaders.STENCIL_MASKED_GUI, 0, 0, graphics.guiWidth(), graphics.guiHeight(), 0xFF000000);
