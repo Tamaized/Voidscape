@@ -16,11 +16,11 @@ public class PlacedFeatureBootstrap implements IBootstrap {
 	private List<PlacedFeatureBootstrapHolder> placedFeatures;
 
 	@Autowired
-	private ConfiguredFeatureBootstrap configuredFeatureBootstrap;
+	private FeatureBootstrap featureBootstrap;
 
 	@Override
 	public int priority() {
-		return configuredFeatureBootstrap.priority() + 1;
+		return featureBootstrap.priority() + 1;
 	}
 
 	@Override

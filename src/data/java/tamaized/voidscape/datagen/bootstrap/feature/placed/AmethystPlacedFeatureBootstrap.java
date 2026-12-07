@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.AmethystConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.AmethystFeatureBootstrap;
 import tamaized.voidscape.features.placements.RandomYPlacementMod;
 
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
 public class AmethystPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private AmethystConfiguredFeatureBootstrap parentFeature;
+	private AmethystFeatureBootstrap parentFeature;
 
 	@Override
 	public String name() {

@@ -6,7 +6,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.AntispireConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.AntispireFeatureBootstrap;
 
 import java.util.List;
 
@@ -14,7 +14,7 @@ import java.util.List;
 public class AntispirePlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private AntispireConfiguredFeatureBootstrap parentFeature;
+	private AntispireFeatureBootstrap parentFeature;
 
 	@Override
 	public String name() {

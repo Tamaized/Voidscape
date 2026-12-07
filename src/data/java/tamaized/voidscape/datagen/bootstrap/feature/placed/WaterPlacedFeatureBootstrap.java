@@ -6,7 +6,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.WaterConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.WaterFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -16,7 +16,7 @@ import java.util.List;
 public class WaterPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private WaterConfiguredFeatureBootstrap parentFeature;
+	private WaterFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

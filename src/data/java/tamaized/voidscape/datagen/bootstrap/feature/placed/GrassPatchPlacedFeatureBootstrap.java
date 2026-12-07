@@ -10,7 +10,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.GrassPatchConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.GrassPatchFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -20,7 +20,7 @@ import java.util.List;
 public class GrassPatchPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private GrassPatchConfiguredFeatureBootstrap parentFeature;
+	private GrassPatchFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

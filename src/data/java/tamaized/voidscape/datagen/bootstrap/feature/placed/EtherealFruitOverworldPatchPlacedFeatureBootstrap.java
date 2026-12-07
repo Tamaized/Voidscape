@@ -5,7 +5,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.*;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.EtherealFruitOverworldConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.EtherealFruitOverworldFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -15,7 +15,7 @@ import java.util.List;
 public class EtherealFruitOverworldPatchPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private EtherealFruitOverworldConfiguredFeatureBootstrap parentFeature;
+	private EtherealFruitOverworldFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

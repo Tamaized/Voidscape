@@ -6,7 +6,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.LavaConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.LavaFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -16,7 +16,7 @@ import java.util.List;
 public class LavaPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private LavaConfiguredFeatureBootstrap parentFeature;
+	private LavaFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.ThunderFungusConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.ThunderFungusFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -17,7 +17,7 @@ import java.util.List;
 public class ThunderFungusPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private ThunderFungusConfiguredFeatureBootstrap parentFeature;
+	private ThunderFungusFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

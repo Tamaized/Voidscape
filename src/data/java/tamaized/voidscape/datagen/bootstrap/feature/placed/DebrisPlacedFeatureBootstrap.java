@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.DebrisConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.DebrisFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.RandomYPlacementMod;
 
@@ -17,7 +17,7 @@ import java.util.List;
 public class DebrisPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private DebrisConfiguredFeatureBootstrap parentFeature;
+	private DebrisFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

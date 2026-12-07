@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.CrimsonFungusBlockConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.CrimsonFungusBlockFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -19,7 +19,7 @@ import java.util.List;
 public class CrimsonFungusBlockPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private CrimsonFungusBlockConfiguredFeatureBootstrap parentFeature;
+	private CrimsonFungusBlockFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.NullTreeConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.NullTreeFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -17,7 +17,7 @@ import java.util.List;
 public class NullTreePlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private NullTreeConfiguredFeatureBootstrap parentFeature;
+	private NullTreeFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.EmeraldConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.EmeraldFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.RandomYPlacementMod;
 
@@ -17,7 +17,7 @@ import java.util.List;
 public class EmeraldPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private EmeraldConfiguredFeatureBootstrap parentFeature;
+	private EmeraldFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

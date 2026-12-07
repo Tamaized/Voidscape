@@ -9,7 +9,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.*;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.NetherGoldConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.NetherGoldFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -19,7 +19,7 @@ import java.util.List;
 public class OakPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private NetherGoldConfiguredFeatureBootstrap parentFeature;
+	private NetherGoldFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

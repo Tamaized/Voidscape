@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.NetherGoldConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.NetherGoldFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.RandomYPlacementMod;
 
@@ -17,7 +17,7 @@ import java.util.List;
 public class NetherGoldPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private NetherGoldConfiguredFeatureBootstrap parentFeature;
+	private NetherGoldFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

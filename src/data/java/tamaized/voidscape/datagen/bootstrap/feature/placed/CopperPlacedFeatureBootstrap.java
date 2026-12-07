@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.CopperConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.CopperFeatureBootstrap;
 import tamaized.voidscape.features.placements.RandomYPlacementMod;
 
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
 public class CopperPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private CopperConfiguredFeatureBootstrap parentFeature;
+	private CopperFeatureBootstrap parentFeature;
 
 	@Override
 	public String name() {

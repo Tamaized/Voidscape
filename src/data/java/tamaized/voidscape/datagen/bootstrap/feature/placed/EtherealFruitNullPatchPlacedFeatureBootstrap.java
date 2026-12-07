@@ -5,7 +5,7 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.*;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.EtherealFruitNullConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.EtherealFruitNullFeatureBootstrap;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
@@ -15,7 +15,7 @@ import java.util.List;
 public class EtherealFruitNullPatchPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private EtherealFruitNullConfiguredFeatureBootstrap parentFeature;
+	private EtherealFruitNullFeatureBootstrap parentFeature;
 
 	@Autowired
 	private PlacementModUtil placementModUtil;

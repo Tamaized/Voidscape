@@ -7,7 +7,7 @@ import net.minecraft.world.level.levelgen.placement.InSquarePlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.feature.configured.ChorusConfiguredFeatureBootstrap;
+import tamaized.voidscape.datagen.bootstrap.feature.holder.ChorusFeatureBootstrap;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
 
 import java.util.List;
@@ -16,7 +16,7 @@ import java.util.List;
 public class ChorusPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 
 	@Autowired
-	private ChorusConfiguredFeatureBootstrap parentFeature;
+	private ChorusFeatureBootstrap parentFeature;
 
 	@Override
 	public String name() {
