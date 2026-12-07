@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
@@ -36,7 +36,7 @@ public class VoidicCrystalOreBlockLootTableFactory implements IBlockLootTable {
 			LootTable.lootTable().withPool(
 				LootPool.lootPool().add(
 					LootItem.lootTableItem(items.materialItems().VOIDIC_CRYSTAL.get())
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1F, 3F)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
 						.apply(ApplyExplosionDecay.explosionDecay())
 				)
 			)
