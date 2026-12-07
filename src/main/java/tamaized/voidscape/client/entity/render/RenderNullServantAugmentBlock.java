@@ -51,7 +51,7 @@ public class RenderNullServantAugmentBlock<T extends NullServantAugmentBlockEnti
 			poseStack.rotateAround(Axis.XP.rotationDegrees(state.rotation), 1F, 0F, 0F);
 			poseStack.rotateAround(Axis.YP.rotationDegrees(state.rotation), 0F, 1F, 0F);
 			poseStack.translate(-0.5D, -0.5D, -0.5D);
-			submitNodeCollector.submitMovingBlock(poseStack, state.mimic);
+			submitNodeCollector.submitMovingBlock(poseStack, state.mimic, state.outlineColor);
 			poseStack.popPose();
 			super.submit(state, poseStack, submitNodeCollector, camera);
 		}
