@@ -22,7 +22,7 @@ public class FlowerPotCrossFullbrightBlockModelHolder extends BlockModelHolder {
 				.ambientOcclusion(false)
 				.element(e -> e
 					.from(5, 0, 5).to(6, 6, 11)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(5, 5, 6, 11).texture(ModTextureSlots.FLOWERPOT).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.uvs(5, 5, 6, 11).texture(ModTextureSlots.FLOWERPOT))
 					.face(Direction.NORTH, f -> f.uvs(10, 10, 11, 16).texture(ModTextureSlots.FLOWERPOT))
@@ -31,7 +31,7 @@ public class FlowerPotCrossFullbrightBlockModelHolder extends BlockModelHolder {
 					.face(Direction.EAST, f -> f.uvs(5, 10, 11, 16).texture(ModTextureSlots.FLOWERPOT)))
 				.element(e -> e
 					.from(10, 0, 5).to(11, 6, 11)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(10, 5, 11, 11).texture(ModTextureSlots.FLOWERPOT).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.uvs(10, 5, 11, 11).texture(ModTextureSlots.FLOWERPOT))
 					.face(Direction.NORTH, f -> f.uvs(5, 10, 6, 16).texture(ModTextureSlots.FLOWERPOT))
@@ -40,26 +40,26 @@ public class FlowerPotCrossFullbrightBlockModelHolder extends BlockModelHolder {
 					.face(Direction.EAST, f -> f.uvs(5, 10, 11, 16).texture(ModTextureSlots.FLOWERPOT)))
 				.element(e -> e
 					.from(6, 0, 5).to(10, 6, 6)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(6, 10, 10, 11).texture(ModTextureSlots.FLOWERPOT).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.uvs(6, 5, 10, 6).texture(ModTextureSlots.FLOWERPOT))
 					.face(Direction.NORTH, f -> f.uvs(6, 10, 10, 16).texture(ModTextureSlots.FLOWERPOT))
 					.face(Direction.SOUTH, f -> f.uvs(6, 10, 10, 16).texture(ModTextureSlots.FLOWERPOT)))
 				.element(e -> e
 					.from(6, 0, 10).to(10, 6, 11)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(6, 5, 10, 6).texture(ModTextureSlots.FLOWERPOT).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.uvs(6, 10, 10, 11).texture(ModTextureSlots.FLOWERPOT))
 					.face(Direction.NORTH, f -> f.uvs(6, 10, 10, 16).texture(ModTextureSlots.FLOWERPOT))
 					.face(Direction.SOUTH, f -> f.uvs(6, 10, 10, 16).texture(ModTextureSlots.FLOWERPOT)))
 				.element(e -> e
 					.from(6, 0, 6).to(10, 4, 10)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(6, 12, 10, 16).texture(ModTextureSlots.FLOWERPOT).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.uvs(6, 6, 10, 10).texture(TextureSlot.DIRT)))
 				.element(e -> e
 					.from(2.6F, 4, 8).to(13.4F, 16, 8)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.rotation(r -> r
 						.origin(8, 8, 8)
 						.singleAxis(Direction.Axis.Y, 45F)
@@ -68,7 +68,7 @@ public class FlowerPotCrossFullbrightBlockModelHolder extends BlockModelHolder {
 					.face(Direction.SOUTH, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.PLANT).lightEmission(15)))
 				.element(e -> e
 					.from(8, 4, 2.6F).to(8, 16, 13.4F)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.rotation(r -> r
 						.origin(8, 8, 8)
 						.singleAxis(Direction.Axis.Y, 45F)

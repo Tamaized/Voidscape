@@ -20,7 +20,7 @@ public class OuterStairsFullbrightBlockModelHolder extends BlockModelHolder {
 				.ambientOcclusion(false)
 				.element(e -> e
 					.from(0, 0, 0).to(16, 8, 16)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.BOTTOM).lightEmission(15).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.TOP).lightEmission(15))
 					.face(Direction.NORTH, f -> f.uvs(0, 8, 16, 16).texture(TextureSlot.SIDE).lightEmission(15).cullface(Direction.NORTH))
@@ -29,7 +29,7 @@ public class OuterStairsFullbrightBlockModelHolder extends BlockModelHolder {
 					.face(Direction.EAST, f -> f.uvs(0, 8, 16, 16).texture(TextureSlot.SIDE).lightEmission(15).cullface(Direction.EAST)))
 				.element(e -> e
 					.from(8, 8, 8).to(16, 16, 16)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.UP, f -> f.uvs(8, 8, 16, 16).texture(TextureSlot.TOP).lightEmission(15).cullface(Direction.UP))
 					.face(Direction.NORTH, f -> f.uvs(0, 0, 8, 8).texture(TextureSlot.SIDE).lightEmission(15))
 					.face(Direction.SOUTH, f -> f.uvs(8, 0, 16, 8).texture(TextureSlot.SIDE).lightEmission(15).cullface(Direction.SOUTH))

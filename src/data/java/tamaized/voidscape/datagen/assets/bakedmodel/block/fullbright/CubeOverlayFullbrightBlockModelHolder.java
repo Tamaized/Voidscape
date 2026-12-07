@@ -22,7 +22,7 @@ public class CubeOverlayFullbrightBlockModelHolder extends BlockModelHolder {
 				.ambientOcclusion(false)
 				.element(e -> e
 					.from(0, 0, 0).to(16, 16, 16)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.texture(TextureSlot.DOWN).cullface(Direction.DOWN))
 					.face(Direction.UP, f -> f.texture(TextureSlot.UP).cullface(Direction.UP))
 					.face(Direction.NORTH, f -> f.texture(TextureSlot.NORTH).cullface(Direction.NORTH))
@@ -31,7 +31,7 @@ public class CubeOverlayFullbrightBlockModelHolder extends BlockModelHolder {
 					.face(Direction.EAST, f -> f.texture(TextureSlot.EAST).cullface(Direction.EAST)))
 				.element(e -> e
 					.from(0, 0, 0).to(16, 16, 16)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.texture(ModTextureSlots.DOWN_OVERLAY).cullface(Direction.DOWN).lightEmission(15))
 					.face(Direction.UP, f -> f.texture(ModTextureSlots.UP_OVERLAY).cullface(Direction.UP).lightEmission(15))
 					.face(Direction.NORTH, f -> f.texture(ModTextureSlots.NORTH_OVERLAY).cullface(Direction.NORTH).lightEmission(15))

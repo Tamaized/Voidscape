@@ -74,7 +74,7 @@ public class VeryDrippyDripstoneBlockModelHolder extends BlockModelHolder {
 						.origin(8, 8, 8)
 						.singleAxis(Direction.Axis.Y, 45)
 						.rescale(true))
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.NORTH, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15))
 					.face(Direction.SOUTH, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15)))
 				.element(e -> e
@@ -83,7 +83,7 @@ public class VeryDrippyDripstoneBlockModelHolder extends BlockModelHolder {
 						.origin(8, 8, 8)
 						.singleAxis(Direction.Axis.Y, 45)
 						.rescale(true))
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.WEST, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15))
 					.face(Direction.EAST, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15))))
 			.create(Identifier.fromNamespaceAndPath(Voidscape.MODID, name()), textures(), provider.modelOutput);

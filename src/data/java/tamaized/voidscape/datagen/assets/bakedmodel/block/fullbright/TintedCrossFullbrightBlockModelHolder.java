@@ -24,7 +24,7 @@ public class TintedCrossFullbrightBlockModelHolder extends BlockModelHolder {
 						.origin(8, 8, 8)
 						.singleAxis(Direction.Axis.Y, 45)
 						.rescale(true))
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.NORTH, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15).tintindex(0))
 					.face(Direction.SOUTH, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15).tintindex(0)))
 				.element(e -> e
@@ -33,7 +33,7 @@ public class TintedCrossFullbrightBlockModelHolder extends BlockModelHolder {
 						.origin(8, 8, 8)
 						.singleAxis(Direction.Axis.Y, 45)
 						.rescale(true))
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.WEST, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15).tintindex(0))
 					.face(Direction.EAST, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.CROSS).lightEmission(15).tintindex(0))))
 			.create(Identifier.fromNamespaceAndPath(Voidscape.MODID, "block/fullbright/tinted_cross"), textures(), provider.modelOutput);

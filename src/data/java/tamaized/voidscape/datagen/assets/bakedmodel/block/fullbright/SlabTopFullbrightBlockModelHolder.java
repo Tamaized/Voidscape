@@ -20,7 +20,7 @@ public class SlabTopFullbrightBlockModelHolder extends BlockModelHolder {
 				.ambientOcclusion(false)
 				.element(e -> e
 					.from(0, 8, 0).to(16, 16, 16)
-					.shade(false)
+					.shadeDirectionOverride(Direction.UP)
 					.face(Direction.DOWN, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.BOTTOM).lightEmission(15))
 					.face(Direction.UP, f -> f.uvs(0, 0, 16, 16).texture(TextureSlot.TOP).lightEmission(15).cullface(Direction.UP))
 					.face(Direction.NORTH, f -> f.uvs(0, 0, 16, 8).texture(TextureSlot.SIDE).lightEmission(15).cullface(Direction.NORTH))
