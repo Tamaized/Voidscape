@@ -1,6 +1,6 @@
 package tamaized.voidscape.datagen.util;
 
-import net.minecraft.advancements.criterion.*;
+import net.minecraft.advancements.predicates.*;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.registries.Registries;
@@ -19,7 +19,7 @@ import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.*;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.common.Tags;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
@@ -67,13 +67,13 @@ public class BlockLootTableUtil {
 			LootPool.lootPool().add(
 				LootItem.lootTableItem(item.get())
 					.apply(
-						SetItemCountFunction.setCount(ConstantValue.exactly(2F))
+						SetItemCountFunction.setCount(ContextIntProviders.exactly(2))
 							.when(
-								LootItemBlockStatePropertyCondition.hasBlockStateProperties(slabBlock.get())
-									.setProperties(
-										StatePropertiesPredicate.Builder.properties()
-											.hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)
-									)
+								MatchBlock.blockMatches(
+									registries.join().lookupOrThrow(Registries.BLOCK),
+									slabBlock.get(),
+									StatePropertiesPredicate.Builder.properties().hasProperty(SlabBlock.TYPE, SlabType.DOUBLE)
+								)
 							)
 					).apply(ApplyExplosionDecay.explosionDecay())
 			)
