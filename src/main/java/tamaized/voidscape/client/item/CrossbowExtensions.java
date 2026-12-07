@@ -12,7 +12,7 @@ public class CrossbowExtensions implements IClientItemExtensions {
 
 	@Override
 	public HumanoidModel.@Nullable ArmPose getArmPose(LivingEntity entityLiving, InteractionHand hand, ItemStack itemStack) {
-		return !entityLiving.swinging && CrossbowItem.isCharged(itemStack) ? HumanoidModel.ArmPose.CROSSBOW_HOLD : null;
+		return !entityLiving.isSwinging() &&CrossbowItem.isCharged(itemStack) ? HumanoidModel.ArmPose.CROSSBOW_HOLD : null;
 	}
 
 }
