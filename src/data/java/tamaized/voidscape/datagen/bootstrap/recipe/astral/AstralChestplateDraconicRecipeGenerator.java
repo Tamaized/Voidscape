@@ -5,6 +5,7 @@ import net.minecraft.core.component.DataComponentPatch;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
 import net.minecraft.world.item.Items;
@@ -13,6 +14,7 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.datagenutil.data.recipe.RecipeHolder;
 import tamaized.datagenutil.data.recipe.RecipeProviderUtil;
+import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.registry.ModItemComponents;
 import tamaized.voidscape.registry.ModItemComponentDirectory;
 
@@ -42,7 +44,7 @@ public class AstralChestplateDraconicRecipeGenerator extends RecipeHolder {
 			result
 		)
 			.unlocks("has_template", recipeProviderUtil.has(itemProvider, items.augmentItems().VOIDIC_TEMPLATE.get()))
-			.save(recipeOutput, "astral_chestplate_draconic");
+			.save(recipeOutput, Identifier.fromNamespaceAndPath(Voidscape.MODID, "astral_chestplate_draconic").toString());
 	}
 
 }

@@ -36,7 +36,7 @@ public class CharredWarhammerHeadRecipeGenerator extends RecipeHolder {
 			.define('B', items.materialItems().CHARRED_BONE.get())
 			.define('C', items.materialItems().VOIDIC_CRYSTAL.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, items.materialItems().CHARRED_BONE.get()))
-			.save(recipeOutput, "charred_warhammer_head");
+			.save(recipeOutput);
 	}
 
 }

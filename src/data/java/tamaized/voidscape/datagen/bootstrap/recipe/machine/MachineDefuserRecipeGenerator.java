@@ -38,7 +38,7 @@ public class MachineDefuserRecipeGenerator extends RecipeHolder {
 			.define('B', items.materialItems().CHARRED_BONE.get())
 			.define('C', blocks.machineBlocks().MACHINE_CORE.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, blocks.machineBlocks().MACHINE_CORE.get()))
-			.save(recipeOutput, "machine_defuser");
+			.save(recipeOutput);
 	}
 
 }

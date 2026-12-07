@@ -35,7 +35,7 @@ public class ThunderSlabRecipeGenerator extends RecipeHolder {
 			.pattern("PPP")
 			.define('P', blocks.thunderForestBiomeBlocks().THUNDER_PLANKS.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, blocks.thunderForestBiomeBlocks().THUNDER_PLANKS.get()))
-			.save(recipeOutput, "thunder_slab");
+			.save(recipeOutput);
 	}
 
 }

@@ -33,7 +33,7 @@ public class ShroudBrickStairsRecipeGenerator extends RecipeHolder {
 			.pattern("PPP")
 			.define('P', blocks.materialBlocks().SHROUD_BRICK.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, blocks.materialBlocks().SHROUD_BRICK_STAIRS.get()))
-			.save(recipeOutput, "shroud_brick_stairs");
+			.save(recipeOutput);
 	}
 
 }

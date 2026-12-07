@@ -35,7 +35,7 @@ public class EtherealFruitSaladRecipeGenerator extends RecipeHolder {
 			.requires(items.etherealFruitItems().ETHEREAL_FRUIT_NETHER.get())
 			.requires(items.etherealFruitItems().ETHEREAL_FRUIT_END.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, Items.BOWL))
-			.save(recipeOutput, "ethereal_fruit_salad");
+			.save(recipeOutput);
 	}
 
 }

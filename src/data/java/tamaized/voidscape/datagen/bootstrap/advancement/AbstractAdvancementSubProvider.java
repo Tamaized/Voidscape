@@ -16,24 +16,17 @@ public abstract class AbstractAdvancementSubProvider implements AdvancementSubPr
 	@Nullable
 	private AdvancementHolder holder;
 
+	@Nullable
+	private BootstrapContext<Advancement> registeredIn;
+
 	@Override
 	public AdvancementSubProvider create(BootstrapContext<Advancement> output) {
 		return new AdvancementSubProvider(output) {
 			@Override
 			public void generate() {
-				makeIfEmpty(output);
+				getOrMake(output);
 			}
 		};
-	}
-
-	private void makeIfEmpty(BootstrapContext<Advancement> output) {
-		if (holder == null)
-			makeAndSet(output);
-	}
-
-	private AdvancementHolder makeAndSet(BootstrapContext<Advancement> output) {
-		holder = make(output);
-		return holder;
 	}
 
 	public final Optional<AdvancementHolder> get() {
@@ -41,7 +34,11 @@ public abstract class AbstractAdvancementSubProvider implements AdvancementSubPr
 	}
 
 	public final AdvancementHolder getOrMake(BootstrapContext<Advancement> output) {
-		return get().orElseGet(() -> makeAndSet(output));
+		if (holder == null || registeredIn != output) {
+			holder = make(output);
+			registeredIn = output;
+		}
+		return holder;
 	}
 
 	public abstract AdvancementHolder make(BootstrapContext<Advancement> output);

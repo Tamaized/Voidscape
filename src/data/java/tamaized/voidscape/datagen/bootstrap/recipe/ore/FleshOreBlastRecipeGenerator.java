@@ -4,6 +4,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SimpleCookingRecipeBuilder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.CookingBookCategory;
 import net.minecraft.world.item.crafting.Ingredient;
@@ -11,6 +12,7 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.datagenutil.data.recipe.RecipeHolder;
 import tamaized.datagenutil.data.recipe.RecipeProviderUtil;
+import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 import tamaized.voidscape.registry.ModItemComponentDirectory;
 
@@ -37,7 +39,7 @@ public class FleshOreBlastRecipeGenerator extends RecipeHolder {
 				100
 			)
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, blocks.oreBlocks().FLESH_ORE.get()))
-			.save(recipeOutput, "blast_flesh_ore");
+			.save(recipeOutput, Identifier.fromNamespaceAndPath(Voidscape.MODID, "blast_flesh_ore").toString());
 	}
 
 }

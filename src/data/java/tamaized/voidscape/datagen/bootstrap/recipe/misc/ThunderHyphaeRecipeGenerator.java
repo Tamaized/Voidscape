@@ -36,7 +36,7 @@ public class ThunderHyphaeRecipeGenerator extends RecipeHolder {
 			.pattern("CC")
 			.define('C', blocks.thunderForestBiomeBlocks().THUNDER_STEM.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, blocks.thunderForestBiomeBlocks().THUNDER_STEM.get()))
-			.save(recipeOutput, "thunder_hyphae");
+			.save(recipeOutput);
 	}
 
 }

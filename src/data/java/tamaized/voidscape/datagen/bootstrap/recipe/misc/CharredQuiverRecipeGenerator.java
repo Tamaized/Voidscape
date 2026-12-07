@@ -38,7 +38,7 @@ public class CharredQuiverRecipeGenerator extends RecipeHolder {
 			.define('B', items.materialItems().CHARRED_BONE.get())
 			.define('T', items.materialItems().TENDRIL.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, items.materialItems().CHARRED_BONE.get()))
-			.save(recipeOutput, "charred_quiver");
+			.save(recipeOutput);
 	}
 
 }

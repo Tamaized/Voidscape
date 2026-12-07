@@ -4,12 +4,14 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.SmithingTransformRecipeBuilder;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.crafting.Ingredient;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.datagenutil.data.recipe.RecipeHolder;
 import tamaized.datagenutil.data.recipe.RecipeProviderUtil;
+import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.registry.ModItemComponentDirectory;
 
 @Component
@@ -31,7 +33,7 @@ public class AxiomBootsRecipeGenerator extends RecipeHolder {
 			items.modArmorSetComponentDirectory().axiomArmorSet().AXIOM_BOOTS.get()
 		)
 			.unlocks("has_template", recipeProviderUtil.has(itemProvider, items.augmentItems().VOIDIC_TEMPLATE.get()))
-			.save(recipeOutput, "axiom_boots");
+			.save(recipeOutput, Identifier.fromNamespaceAndPath(Voidscape.MODID, "axiom_boots").toString());
 	}
 
 }

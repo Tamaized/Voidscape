@@ -39,7 +39,7 @@ public class CharredWarhammerRecipeGenerator extends RecipeHolder {
 			.define('N', Items.NETHERITE_INGOT)
 			.define('C', items.materialItems().VOIDIC_CRYSTAL.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, items.partItems().CHARRED_WARHAMMER_HEAD.get()))
-			.save(recipeOutput, "charred_warhammer");
+			.save(recipeOutput);
 	}
 
 }

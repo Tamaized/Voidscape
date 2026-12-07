@@ -38,7 +38,7 @@ public class ShroudBrickRecipeGenerator extends RecipeHolder {
 			.define('B', blocks.materialBlocks().CHARRED_BRICK_ITEM.get())
 			.define('S', items.materialItems().SHROUD_THREAD.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, items.materialItems().SHROUD_THREAD.get()))
-			.save(recipeOutput, "shroud_brick");
+			.save(recipeOutput);
 	}
 
 }

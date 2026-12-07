@@ -38,7 +38,7 @@ public class MachineCoreRecipeGenerator extends RecipeHolder {
 			.define('T', items.materialItems().TENDRIL.get())
 			.define('R', Items.REDSTONE)
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, items.materialItems().TENDRIL.get()))
-			.save(recipeOutput, "machine_core");
+			.save(recipeOutput);
 	}
 
 }

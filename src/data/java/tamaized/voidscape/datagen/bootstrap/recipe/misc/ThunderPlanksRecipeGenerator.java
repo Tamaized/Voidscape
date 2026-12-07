@@ -38,7 +38,7 @@ public class ThunderPlanksRecipeGenerator extends RecipeHolder {
 			)
 			.requires(itemTags.THUNDER_STEMS)
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, itemTags.THUNDER_STEMS))
-			.save(recipeOutput, "thunder_planks");
+			.save(recipeOutput);
 	}
 
 }

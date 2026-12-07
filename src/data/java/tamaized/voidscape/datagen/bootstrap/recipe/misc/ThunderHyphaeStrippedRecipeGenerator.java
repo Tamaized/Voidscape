@@ -36,7 +36,7 @@ public class ThunderHyphaeStrippedRecipeGenerator extends RecipeHolder {
 			.pattern("CC")
 			.define('C', blocks.thunderForestBiomeBlocks().THUNDER_STEM_STRIPPED.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, blocks.thunderForestBiomeBlocks().THUNDER_STEM_STRIPPED.get()))
-			.save(recipeOutput, "thunder_hyphae_stripped");
+			.save(recipeOutput);
 	}
 
 }

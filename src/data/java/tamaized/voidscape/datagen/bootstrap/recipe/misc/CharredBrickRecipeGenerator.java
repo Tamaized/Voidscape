@@ -36,7 +36,7 @@ public class CharredBrickRecipeGenerator extends RecipeHolder {
 			.pattern("CCC")
 			.define('C', items.materialItems().CHARRED_BONE.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, items.materialItems().CHARRED_BONE.get()))
-			.save(recipeOutput, "charred_brick");
+			.save(recipeOutput);
 	}
 
 }

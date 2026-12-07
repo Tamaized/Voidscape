@@ -39,7 +39,7 @@ public class VeryDrippyDripstoneRecipeGenerator extends RecipeHolder {
 			.requires(Items.POINTED_DRIPSTONE)
 			.requires(buckets.VOIDIC.get())
 			.unlockedBy("has_template", recipeProviderUtil.has(itemProvider, buckets.VOIDIC.get()))
-			.save(recipeOutput, "very_drippy_dripstone");
+			.save(recipeOutput);
 	}
 
 }
