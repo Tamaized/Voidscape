@@ -6,8 +6,7 @@ import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.registry.ModLootTables;
@@ -31,29 +30,31 @@ public class CharredOutpostChestLootTable implements IChestLootTable {
 	public LootTable.Builder lootTable() {
 		return LootTable.lootTable()
 			.withPool(
-				LootPool.lootPool().setRolls(ConstantValue.exactly(4F))
+				LootPool.lootPool().setRolls(ContextIntProviders.exactly(4))
 					.add(LootItem.lootTableItem(items.materialItems().CHARRED_BONE.get())
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2)))
 					)
 					.add(LootItem.lootTableItem(items.miscItems().ETHEREAL_ESSENCE.get())
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 8)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 8)))
 					)
-			).withPool(
-				LootPool.lootPool().setRolls(ConstantValue.exactly(1F))
+			)
+			.withPool(
+				LootPool.lootPool().setRolls(ContextIntProviders.exactly(1))
 					.add(LootItem.lootTableItem(Items.NETHERITE_SCRAP)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 3)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
 					)
 					.add(LootItem.lootTableItem(Items.NETHERITE_UPGRADE_SMITHING_TEMPLATE))
-			).withPool(
-				LootPool.lootPool().setRolls(ConstantValue.exactly(6F))
+			)
+			.withPool(
+				LootPool.lootPool().setRolls(ContextIntProviders.exactly(6))
 					.add(LootItem.lootTableItem(Items.DIAMOND)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 4)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))
 					)
 					.add(LootItem.lootTableItem(Items.GOLD_INGOT)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 4)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))
 					)
 					.add(LootItem.lootTableItem(Items.IRON_INGOT)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 4)))
+						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4)))
 					)
 			);
 	}
