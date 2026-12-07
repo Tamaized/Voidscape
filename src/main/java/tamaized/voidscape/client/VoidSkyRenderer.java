@@ -1,9 +1,10 @@
 package tamaized.voidscape.client;
 
 import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.blaze3d.vertex.Tesselator;
-import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.blockentity.AbstractEndPortalRenderer;
 import net.minecraft.client.renderer.state.level.LevelRenderState;
 import net.minecraft.client.renderer.state.level.SkyRenderState;
@@ -45,52 +46,55 @@ public class VoidSkyRenderer implements CustomSkyboxRenderer {
 
 	private void render() {
 
-		BufferBuilder vertexbuffer = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+		// 4 vertices in a quad, 6 faces
+		try (ByteBufferBuilder byteBufferBuilder = ByteBufferBuilder.exactlySized(DefaultVertexFormat.POSITION.getVertexSize() * 4 * 6)) {
+			BufferBuilder buffer = new BufferBuilder(byteBufferBuilder, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION);
 
-		float diameter = 200.0F;
-		float radius = diameter / 2F;
+			float diameter = 200.0F;
+			float radius = diameter / 2F;
 
-		float x = -radius;
-		float y = -radius;
-		float z = -radius;
+			float x = -radius;
+			float y = -radius;
+			float z = -radius;
 
-		vertexbuffer.addVertex(x, y, z);
-		vertexbuffer.addVertex(x + diameter, y, z);
-		vertexbuffer.addVertex(x + diameter, y + diameter, z);
-		vertexbuffer.addVertex(x, y + diameter, z);
+			buffer.addVertex(x, y, z);
+			buffer.addVertex(x + diameter, y, z);
+			buffer.addVertex(x + diameter, y + diameter, z);
+			buffer.addVertex(x, y + diameter, z);
 
-		vertexbuffer.addVertex(x, y + diameter, z + diameter);
-		vertexbuffer.addVertex(x + diameter, y + diameter, z + diameter);
-		vertexbuffer.addVertex(x + diameter, y, z + diameter);
-		vertexbuffer.addVertex(x, y, z + diameter);
+			buffer.addVertex(x, y + diameter, z + diameter);
+			buffer.addVertex(x + diameter, y + diameter, z + diameter);
+			buffer.addVertex(x + diameter, y, z + diameter);
+			buffer.addVertex(x, y, z + diameter);
 
-		vertexbuffer.addVertex(x, y + diameter, z);
-		vertexbuffer.addVertex(x, y + diameter, z + diameter);
-		vertexbuffer.addVertex(x, y, z + diameter);
-		vertexbuffer.addVertex(x, y, z);
+			buffer.addVertex(x, y + diameter, z);
+			buffer.addVertex(x, y + diameter, z + diameter);
+			buffer.addVertex(x, y, z + diameter);
+			buffer.addVertex(x, y, z);
 
-		vertexbuffer.addVertex(x + diameter, y, z);
-		vertexbuffer.addVertex(x + diameter, y, z + diameter);
-		vertexbuffer.addVertex(x + diameter, y + diameter, z + diameter);
-		vertexbuffer.addVertex(x + diameter, y + diameter, z);
+			buffer.addVertex(x + diameter, y, z);
+			buffer.addVertex(x + diameter, y, z + diameter);
+			buffer.addVertex(x + diameter, y + diameter, z + diameter);
+			buffer.addVertex(x + diameter, y + diameter, z);
 
-		vertexbuffer.addVertex(x, y + diameter, z);
-		vertexbuffer.addVertex(x + diameter, y + diameter, z);
-		vertexbuffer.addVertex(x + diameter, y + diameter, z + diameter);
-		vertexbuffer.addVertex(x, y + diameter, z + diameter);
+			buffer.addVertex(x, y + diameter, z);
+			buffer.addVertex(x + diameter, y + diameter, z);
+			buffer.addVertex(x + diameter, y + diameter, z + diameter);
+			buffer.addVertex(x, y + diameter, z + diameter);
 
-		vertexbuffer.addVertex(x, y, z + diameter);
-		vertexbuffer.addVertex(x + diameter, y, z + diameter);
-		vertexbuffer.addVertex(x + diameter, y, z);
-		vertexbuffer.addVertex(x, y, z);
+			buffer.addVertex(x, y, z + diameter);
+			buffer.addVertex(x + diameter, y, z + diameter);
+			buffer.addVertex(x + diameter, y, z);
+			buffer.addVertex(x, y, z);
 
-		shaderRenderer.draw(shaders.VOIDSKY, vertexbuffer.buildOrThrow(), Map.of(
-			"Sampler1", AbstractEndPortalRenderer.END_PORTAL_LOCATION
-		));
+			shaderRenderer.draw(shaders.VOIDSKY, buffer.buildOrThrow(), Map.of(
+				"Sampler1", AbstractEndPortalRenderer.END_PORTAL_LOCATION
+			));
+		}
 	}
 
 	@Override
-	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, Runnable setupFog) {
+	public boolean renderSky(LevelRenderState levelRenderState, SkyRenderState skyRenderState, Matrix4fc modelViewMatrix, GpuBufferSlice skyFog) {
 		render();
 		return true;
 	}
