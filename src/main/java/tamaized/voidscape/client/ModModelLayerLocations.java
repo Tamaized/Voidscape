@@ -86,9 +86,9 @@ public class ModModelLayerLocations {
 		event.registerEntityRenderer(entities.ICHOR_BOLT.get(), context -> new RenderSpellBolt<>(context, 0xFF7700));
 		event.registerEntityRenderer(entities.NULL_SERVANT_ICHOR_BOLT.get(), context -> new RenderSpellBolt<>(context, 0xFF0000));
 		event.registerEntityRenderer(entities.STRANGE_PEARL.get(), context -> new ThrownItemRenderer<>(context, 1F, true));
-		event.registerEntityRenderer(entities.SHROUD_RIFT.get(), context -> new RenderRiftEntity(context, shaders.SHROUD_RIFT));
+		event.registerEntityRenderer(entities.SHROUD_RIFT.get(), context -> new RenderRiftEntity(context, shaders.SHROUD_RIFT, shaders.OIT_SHROUD_RIFT));
 		event.registerEntityRenderer(entities.SHROUD_BOLT.get(), RenderShroudBolt::new);
-		event.registerEntityRenderer(entities.ENTROPIC_RIFT.get(), context -> new RenderRiftEntity(context, shaders.ENTROPIC_RIFT));
+		event.registerEntityRenderer(entities.ENTROPIC_RIFT.get(), context -> new RenderRiftEntity(context, shaders.ENTROPIC_RIFT, shaders.OIT_ENTROPIC_RIFT));
 	}
 
 }

@@ -50,6 +50,13 @@ public class Shaders {
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.buildSnippet();
 
+	private final RenderPipeline.Snippet RIFT_SNIPPET = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+		.withVertexShader(id("core/shroud_rift/rift"))
+		.withCull(false)
+		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+		.withPrimitiveTopology(PrimitiveTopology.QUADS)
+		.buildSnippet();
+
 	public final RenderPipeline POSITION_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/position_color"))
 		.withVertexShader("core/position_color")
@@ -140,7 +147,7 @@ public class Shaders {
 		.withVertexShader(id("core/voidsky/entity"))
 		.withFragmentShader(id("core/voidsky/entity"))
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER1)
-		.withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
+		.withColorTargetState(ColorTargetState.DEFAULT)
 		.withVertexBinding(0, DefaultVertexFormat.ENTITY)
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.withDepthStencilState(DepthStencilState.DEFAULT)
@@ -185,27 +192,19 @@ public class Shaders {
 		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 		.build();
 
-	public final RenderPipeline SHROUD_RIFT = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+	public final RenderPipeline SHROUD_RIFT = beginRiftPipeline()
 		.withLocation(id("pipeline/shroud_rift"))
-		.withVertexShader(id("core/shroud_rift/rift"))
 		.withFragmentShader(id("core/shroud_rift/rift"))
-		.withCull(false)
-		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 		.build();
 
-	public final RenderPipeline ENTROPIC_RIFT = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
-		.withLocation(id("pipeline/shroud_rift"))
-		.withVertexShader(id("core/shroud_rift/rift"))
+	public final OitPipelineSet OIT_SHROUD_RIFT = buildRiftOitPipelines("shroud_rift", "core/shroud_rift/rift");
+
+	public final RenderPipeline ENTROPIC_RIFT = beginRiftPipeline()
+		.withLocation(id("pipeline/entropic_rift"))
 		.withFragmentShader(id("core/shroud_rift/rift_red"))
-		.withCull(false)
-		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 		.build();
+
+	public final OitPipelineSet OIT_ENTROPIC_RIFT = buildRiftOitPipelines("entropic_rift", "core/shroud_rift/rift_red");
 
 	@EventBusPostConstruct
 	private void init(IEventBus bus) {
@@ -225,6 +224,9 @@ public class Shaders {
 			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR);
 			event.registerPipeline(THUNDER_AURORA);
 			event.registerPipeline(SHROUD_RIFT);
+			event.registerOitPipelineSet(OIT_SHROUD_RIFT);
+			event.registerPipeline(ENTROPIC_RIFT);
+			event.registerOitPipelineSet(OIT_ENTROPIC_RIFT);
 		});
 	}
 
@@ -242,6 +244,19 @@ public class Shaders {
 				.withShaderDefine("OIT_ADDITIVE")
 				.withShaderDefine("WingSpeed", speed)
 				.withShaderDefine("WingEffectScale", effectScale)
+		).build();
+	}
+
+	private RenderPipeline.Builder beginRiftPipeline() {
+		return RenderPipeline.builder(RIFT_SNIPPET)
+			.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
+			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
+	}
+
+	private OitPipelineSet buildRiftOitPipelines(String name, String fragmentShader) {
+		return OitPipelineSet.builder(
+			id(name),
+			RenderPipeline.builder(RIFT_SNIPPET).withFragmentShader(id(fragmentShader))
 		).build();
 	}
 

@@ -9,6 +9,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
@@ -23,11 +24,11 @@ public class RenderRiftEntity extends EntityRenderer<AbstractRiftEntity, RiftEnt
 
 	private final Supplier<RenderType> renderType;
 
-	public RenderRiftEntity(EntityRendererProvider.Context context, RenderPipeline pipeline) {
+	public RenderRiftEntity(EntityRendererProvider.Context context, RenderPipeline pipeline, OitPipelineSet oitPipelines) {
 		super(context);
 		renderType = Suppliers.memoize(() -> RenderType.create(
 			Voidscape.MODID + "_shroud_rift",
-			RenderSetup.builder(pipeline).sortOnUpload().createRenderSetup()
+			RenderSetup.builder(pipeline).sortOnUpload().setOitPipelines(oitPipelines).createRenderSetup()
 		));
 	}
 
