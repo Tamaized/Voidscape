@@ -51,7 +51,6 @@ public class VoidSkyRenderer implements CustomSkyboxRenderer {
 
 	private void render() {
 
-		// 4 vertices in a quad, 6 faces
 		try (ByteBufferBuilder byteBufferBuilder = byteBufferBuilderFactory.quad(DefaultVertexFormat.POSITION, 6)) {
 			BufferBuilder buffer = new BufferBuilder(byteBufferBuilder, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION);
 
