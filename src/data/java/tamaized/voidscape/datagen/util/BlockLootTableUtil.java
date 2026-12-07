@@ -51,7 +51,7 @@ public class BlockLootTableUtil {
 		);
 	}
 
-	public LootTable.Builder silkTouch(Supplier<Item> item, Supplier<Item> itemFromSilkTouch, Supplier<LootItemCondition.Builder> hasSilkTouch) {
+	public LootTable.Builder silkTouch(Supplier<Item> item, Supplier<Item> itemFromSilkTouch, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
 		return LootTable.lootTable().withPool(
 			LootPool.lootPool().add(
 				AlternativesEntry.alternatives(
@@ -80,14 +80,15 @@ public class BlockLootTableUtil {
 		);
 	}
 
-	public LootTable.Builder vine(HolderGetter<Item> itemProvider, Supplier<? extends Item> item, Supplier<LootItemCondition.Builder> hasSilkTouch) {
+	public LootTable.Builder vine(HolderGetter<Item> itemProvider, Supplier<? extends Item> item, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
 		return LootTable.lootTable().withPool(
 			LootPool.lootPool().add(
 				AlternativesEntry.alternatives(
-					LootItem.lootTableItem(item.get()).when(AnyOfCondition.anyOf(
-						MatchTool.toolMatches(ItemPredicate.Builder.item().of(itemProvider, Tags.Items.TOOLS_SHEAR)),
-						hasSilkTouch.get()
-					)),
+					LootItem.lootTableItem(item.get()).when(
+						AnyOfCondition.anyOf(
+							MatchTool.toolMatches(ItemPredicate.Builder.item().of(itemProvider, Tags.Items.TOOLS_SHEAR))
+						).or(hasSilkTouch.get())
+					),
 					LootItem.lootTableItem(item.get()).when(
 						BonusLevelTableCondition.bonusLevelFlatChance(
 							enchantment(Enchantments.FORTUNE),

@@ -1,5 +1,6 @@
 package tamaized.voidscape.datagen.data.loot.sub.block;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.item.Item;
@@ -28,7 +29,7 @@ public class BasicSilkTouchBlockLootTablesFactory implements IBlockLootTable {
 	private ModItemComponentDirectory items;
 
 	@Override
-	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<LootItemCondition.Builder> hasSilkTouch) {
+	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
 		add(add, hasSilkTouch, blocks.oreBlocks().TITANITE_ORE, items.materialItems().TITANITE_CHUNK, blocks.oreBlocks().TITANITE_ORE_ITEM);
 		add(add, hasSilkTouch, blocks.oreBlocks().FLESH_ORE, items.materialItems().FLESH_CHUNK, blocks.oreBlocks().FLESH_ORE_ITEM);
 		add(add, hasSilkTouch, blocks.oreBlocks().STRANGE_ORE, items.materialItems().STRANGE_PEARL, blocks.oreBlocks().STRANGE_ORE_ITEM);
@@ -36,7 +37,7 @@ public class BasicSilkTouchBlockLootTablesFactory implements IBlockLootTable {
 
 	private void add(
 		BiConsumer<Block, LootTable.Builder> add,
-		Supplier<LootItemCondition.Builder> hasSilkTouch,
+		Supplier<Holder<LootItemCondition>> hasSilkTouch,
 		Supplier<Block> block,
 		Supplier<Item> item,
 		Supplier<Item> itemFromSilk

@@ -1,5 +1,6 @@
 package tamaized.voidscape.datagen.data.loot.sub.block;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.item.Item;
@@ -24,11 +25,11 @@ public class BasicVineBlockLootTablesFactory implements IBlockLootTable {
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<LootItemCondition.Builder> hasSilkTouch) {
+	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
 		add(itemProvider, add, blocks.thunderForestBiomeBlocks().THUNDER_VINES, blocks.thunderForestBiomeBlocks().THUNDER_VINES_PLANT, blocks.thunderForestBiomeBlocks().THUNDER_VINES_ITEM, hasSilkTouch);
 	}
 
-	private void add(HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<? extends Block> block, Supplier<Block> plant, Supplier<? extends Item> item, Supplier<LootItemCondition.Builder> hasSilkTouch) {
+	private void add(HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<? extends Block> block, Supplier<Block> plant, Supplier<? extends Item> item, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
 		add.accept(block.get(), blockLootTableUtil.vine(itemProvider, item, hasSilkTouch));
 		add.accept(plant.get(), blockLootTableUtil.vine(itemProvider, item, hasSilkTouch));
 	}

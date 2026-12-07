@@ -1,5 +1,6 @@
 package tamaized.voidscape.datagen.data.loot.sub.block;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.item.Item;
@@ -29,7 +30,7 @@ public class VoidicCrystalOreBlockLootTableFactory implements IBlockLootTable {
 	private ModItemComponentDirectory items;
 
 	@Override
-	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<LootItemCondition.Builder> hasSilkTouch) {
+	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
 		add.accept(
 			blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.get(),
 			LootTable.lootTable().withPool(
