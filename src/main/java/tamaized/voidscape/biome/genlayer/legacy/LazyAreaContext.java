@@ -2,20 +2,16 @@ package tamaized.voidscape.biome.genlayer.legacy;
 
 import it.unimi.dsi.fastutil.longs.Long2IntLinkedOpenHashMap;
 import net.minecraft.util.LinearCongruentialGenerator;
-import net.minecraft.world.level.levelgen.LegacyRandomSource;
-import net.minecraft.world.level.levelgen.synth.ImprovedNoise;
 
 public class LazyAreaContext implements BigContext<LazyArea> {
 	private static final int MAX_CACHE = 1024;
 	private final Long2IntLinkedOpenHashMap cache;
 	private final int maxCache;
-	private final ImprovedNoise biomeNoise;
 	private final long seed;
 	private long rval;
 
 	public LazyAreaContext(int maxCache, long worldSeed, long layerSeed) {
 		this.seed = mixSeed(worldSeed, layerSeed);
-		this.biomeNoise = new ImprovedNoise(new LegacyRandomSource(worldSeed));
 		this.cache = new Long2IntLinkedOpenHashMap(16, 0.25F);
 		this.cache.defaultReturnValue(Integer.MIN_VALUE);
 		this.maxCache = maxCache;
@@ -60,10 +56,5 @@ public class LazyAreaContext implements BigContext<LazyArea> {
 		int i = Math.floorMod(this.rval >> 24, bound);
 		this.rval = LinearCongruentialGenerator.next(this.rval, this.seed);
 		return i;
-	}
-
-	@Override
-	public ImprovedNoise getBiomeNoise() {
-		return this.biomeNoise;
 	}
 }
