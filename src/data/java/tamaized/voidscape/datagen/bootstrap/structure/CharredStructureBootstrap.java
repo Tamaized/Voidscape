@@ -5,6 +5,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.util.random.Weighted;
 import net.minecraft.util.random.WeightedList;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.level.biome.MobSpawnSettings;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -45,7 +46,8 @@ public class CharredStructureBootstrap extends StructureBootstrapHolder {
 				new StructureSpawnOverride(
 					StructureSpawnOverride.BoundingBoxType.STRUCTURE,
 					WeightedList.<MobSpawnSettings.SpawnerData>of(new Weighted<>(new MobSpawnSettings.SpawnerData(
-						entities.VOIDS_WRATH.get(), 1, 3
+						entities.VOIDS_WRATH.get(),
+						UniformInt.of(1, 3)
 					), 100))
 				)
 			))
