@@ -29,8 +29,8 @@ public class CorruptedPawnCameraLocker {
 			CorruptedPawnEntity hunt = camera.getData(dataAttachments.INSANITY).getHunter();
 			if (hunt != null && hunt.isAlive() && !hunt.isRemoved()) {
 				camera.lookAt(EntityAnchorArgument.Anchor.EYES, hunt.getEyePosition());
-				event.setYaw(camera.getViewYRot((float) event.getPartialTick()));
-				event.setPitch(camera.getViewXRot((float) event.getPartialTick()));
+				event.setYaw(camera.getViewYRot(event.getPartialTick()));
+				event.setPitch(camera.getViewXRot(event.getPartialTick()));
 			}
 		});
 	}

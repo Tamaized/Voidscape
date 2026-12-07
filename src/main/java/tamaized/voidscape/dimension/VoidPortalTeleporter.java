@@ -74,7 +74,7 @@ public final class VoidPortalTeleporter {
 		int i = 64;
 		poimanager.ensureLoadedAndValid(level, pos, i);
 		Optional<PoiRecord> optional = poimanager.getInSquare(type ->
-						type.is(Objects.requireNonNull(pois.PORTAL.getKey())), pos, i, PoiManager.Occupancy.ANY)
+						type.is(Objects.requireNonNull(pois.PORTAL.key())), pos, i, PoiManager.Occupancy.ANY)
 				.sorted(Comparator.comparingDouble((ToDoubleFunction<PoiRecord>) poi ->
 								poi.getPos().distSqr(pos))
 						.thenComparingInt(poi ->
