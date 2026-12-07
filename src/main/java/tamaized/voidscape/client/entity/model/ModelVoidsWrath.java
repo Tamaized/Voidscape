@@ -19,6 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.HumanoidArm;
+import net.minecraft.world.entity.LivingEntity;
 
 import java.util.function.Function;
 
@@ -191,10 +192,12 @@ public class ModelVoidsWrath<S extends HumanoidRenderState> extends EntityModel<
 	}
 
 	private void setupAttackAnimation(S state) {
-		if (!(state.attackTime <= 0.0F)) {
-			ModelPart attackArm = this.getArm(state.attackArm);
-			this.body.yRot = Mth.sin(Mth.sqrt(state.attackTime) * ((float) Math.PI * 2F)) * 0.2F;
-			if (state.attackArm == HumanoidArm.LEFT) {
+		LivingEntity.SwingDescription currentSwing = state.currentSwing;
+		if (!(state.swingAnimation <= 0.0F) && currentSwing != null) {
+			HumanoidArm swingArm = currentSwing.hand().asArm(state.mainArm);
+			ModelPart attackArm = getArm(swingArm);
+			body.yRot = Mth.sin(Mth.sqrt(state.swingAnimation) * ((float) Math.PI * 2F)) * 0.2F;
+			if (swingArm == HumanoidArm.LEFT) {
 				this.body.yRot *= -1.0F;
 			}
 
@@ -205,15 +208,15 @@ public class ModelVoidsWrath<S extends HumanoidRenderState> extends EntityModel<
 			this.rightArm.yRot += this.body.yRot;
 			this.leftArm.yRot += this.body.yRot;
 			this.leftArm.xRot += this.body.yRot;
-			float swing = 1.0F - state.attackTime;
+			float swing = 1.0F - state.swingAnimation;
 			swing = swing * swing;
 			swing = swing * swing;
 			swing = 1.0F - swing;
 			float f1 = Mth.sin(swing * (float) Math.PI);
-			float f2 = Mth.sin(state.attackTime * (float) Math.PI) * -(this.head.xRot - 0.7F) * 0.75F;
+			float f2 = Mth.sin(state.swingAnimation * (float) Math.PI) * -(head.xRot - 0.7F) * 0.75F;
 			attackArm.xRot = (float) ((double) attackArm.xRot - ((double) f1 * 1.2D + (double) f2));
 			attackArm.yRot += this.body.yRot * 2.0F;
-			attackArm.zRot += Mth.sin(state.attackTime * (float) Math.PI) * -0.4F;
+			attackArm.zRot += Mth.sin(state.swingAnimation * (float) Math.PI) * -0.4F;
 		}
 	}
 
