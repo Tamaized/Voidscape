@@ -1,8 +1,8 @@
 package tamaized.voidscape.client.ui;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.Hud;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -42,27 +42,29 @@ public class ShroudHeartOverlay {
 	}
 
 	private void registerLayer(RegisterGuiLayersEvent event) {
-		event.registerBelow(VanillaGuiLayers.PLAYER_HEALTH, Identifier.fromNamespaceAndPath(Voidscape.MODID, "shroud_hearts_anchor"),
-			(graphics, _) -> heartsLineBase = graphics.guiHeight() - Minecraft.getInstance().gui.leftHeight
+		event.registerBelow(
+			VanillaGuiLayers.PLAYER_HEALTH,
+			Identifier.fromNamespaceAndPath(Voidscape.MODID, "shroud_hearts_anchor"),
+			(graphics, _) -> heartsLineBase = graphics.guiHeight() - Minecraft.getInstance().gui.hud.leftHeight
 		);
 		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, Identifier.fromNamespaceAndPath(Voidscape.MODID, "shroud_hearts"), (graphics, _) -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Player player = minecraft.player;
-			if (minecraft.level == null || player == null || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer() || minecraft.options.hideGui)
+			if (minecraft.level == null || player == null || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer() || minecraft.gui.hud.isHidden())
 				return;
 			Shroud shroud = player.getData(dataAttachments.SHROUD);
 			int shroudHearts = Mth.ceil(shroud.getShields() / 2F);
 			if (shroudHearts <= 0)
 				return;
-			render(graphics, minecraft.gui, player, shroudHearts);
+			render(graphics, minecraft.gui.hud, player, shroudHearts);
 		});
 	}
 
 	@SuppressWarnings("IntegerMultiplicationImplicitCastToLong") // Vanilla is also using an int, causing an overflow...
-	private void render(GuiGraphicsExtractor graphics, Gui gui, Player player, int shroudHearts) {
-		int ticks = gui.getGuiTicks();
+	private void render(GuiGraphicsExtractor graphics, Hud hud, Player player, int shroudHearts) {
+		int ticks = hud.getGuiTicks();
 		int currentHealth = Mth.ceil(player.getHealth());
-		float maxHealth = Math.max((float) player.getAttributeValue(Attributes.MAX_HEALTH), (float) Math.max(gui.displayHealth, currentHealth));
+		float maxHealth = Math.max((float) player.getAttributeValue(Attributes.MAX_HEALTH), Math.max(hud.displayHealth, currentHealth));
 		int totalAbsorption = Mth.ceil(player.getAbsorptionAmount());
 		int numHealthRows = Mth.ceil((maxHealth + totalAbsorption) / 2.0F / 10.0F);
 		int healthRowHeight = Math.max(10 - (numHealthRows - 2), 3);
