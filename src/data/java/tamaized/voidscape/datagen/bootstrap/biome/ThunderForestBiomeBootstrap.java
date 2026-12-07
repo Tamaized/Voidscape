@@ -82,7 +82,7 @@ public class ThunderForestBiomeBootstrap implements IBiomeBootstrap {
 				24000,
 				true
 			)))
-			.generationSettings(new SortedFeaturesBiomeGenerationSettingsBuilder(context)
+			.generationSettings(new BiomeGenerationSettings.PlainBuilder()
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, thunderFungusPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, etherealFruitVoidPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.VEGETAL_DECORATION, thunderFungusBlockPlacedFeatureBootstrap.get().orElseThrow())

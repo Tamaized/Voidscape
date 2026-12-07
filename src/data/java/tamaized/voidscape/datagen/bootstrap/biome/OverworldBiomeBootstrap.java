@@ -112,7 +112,7 @@ public class OverworldBiomeBootstrap implements IBiomeBootstrap {
 				24000,
 				true
 			)))
-			.generationSettings(new SortedFeaturesBiomeGenerationSettingsBuilder(context)
+			.generationSettings(new BiomeGenerationSettings.PlainBuilder()
 				.addFeature(GenerationStep.Decoration.RAW_GENERATION, sandPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, titanitePlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, copperPlacedFeatureBootstrap.get().orElseThrow())

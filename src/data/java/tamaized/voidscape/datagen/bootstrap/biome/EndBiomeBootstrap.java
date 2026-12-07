@@ -76,7 +76,7 @@ public class EndBiomeBootstrap implements IBiomeBootstrap {
 				24000,
 				true
 			)))
-			.generationSettings(new SortedFeaturesBiomeGenerationSettingsBuilder(context)
+			.generationSettings(new BiomeGenerationSettings.PlainBuilder()
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, amethystPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, strangePlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, chorusPlacedFeatureBootstrap.get().orElseThrow())

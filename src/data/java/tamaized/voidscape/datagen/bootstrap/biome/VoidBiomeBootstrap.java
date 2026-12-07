@@ -69,7 +69,7 @@ public class VoidBiomeBootstrap implements IBiomeBootstrap {
 				24000,
 				true
 			)))
-			.generationSettings(new SortedFeaturesBiomeGenerationSettingsBuilder(context)
+			.generationSettings(new BiomeGenerationSettings.PlainBuilder()
 				.addFeature(GenerationStep.Decoration.UNDERGROUND_DECORATION, etherealFruitVoidPatchPlacedFeatureBootstrap.get().orElseThrow())
 				.build())
 			.mobSpawnSettings(new ExtendedMobSpawnSettingsBuilder()

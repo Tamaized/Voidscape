@@ -94,7 +94,7 @@ public class NetherBiomeBootstrap implements IBiomeBootstrap {
 				24000,
 				true
 			)))
-			.generationSettings(new SortedFeaturesBiomeGenerationSettingsBuilder(context)
+			.generationSettings(new BiomeGenerationSettings.PlainBuilder()
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, soulSandPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, quartzPlacedFeatureBootstrap.get().orElseThrow())
 				.addFeature(GenerationStep.Decoration.LOCAL_MODIFICATIONS, netherGoldPlacedFeatureBootstrap.get().orElseThrow())
