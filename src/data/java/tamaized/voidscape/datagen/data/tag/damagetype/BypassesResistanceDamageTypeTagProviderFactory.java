@@ -5,7 +5,7 @@ import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageType;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModDamageSource;
 
 @Component
@@ -15,7 +15,7 @@ public class BypassesResistanceDamageTypeTagProviderFactory implements IDamageTy
 	private ModDamageSource damageSource;
 
 	@Override
-	public void make(ExposedKeyTagProvider<DamageType> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<DamageType> accessor, HolderLookup.Provider provider) {
 		accessor.tag(DamageTypeTags.BYPASSES_RESISTANCE).add(
 			damageSource.VOIDIC
 		);
