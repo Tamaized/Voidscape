@@ -1,19 +1,20 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:dynamictransforms.glsl>
-#moj_import <minecraft:fog.glsl>
-#moj_import <minecraft:globals.glsl>
-#moj_import <voidscape:open_simplex2.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:fog.glsl>
+#include <minecraft:globals.glsl>
+#include <voidscape:open_simplex2.glsl>
 
 layout(std140) uniform VoidscapeAurora {
     int SeedContext;
     vec3 PositionContext;
 };
 
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
-in vec4 pixelPos;
-in vec4 vertexColor;
+layout(location = 0) in vec4 pixelPos;
+layout(location = 1) in vec4 vertexColor;
 
 const int STEPS = 16;
 const float FSTEPS = 16.0;

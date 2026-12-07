@@ -1,16 +1,17 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:dynamictransforms.glsl>
-#moj_import <minecraft:globals.glsl>
-#moj_import <minecraft:matrix.glsl>
-#moj_import <minecraft:oit.glsl>
+#include <minecraft:dynamictransforms.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:matrix.glsl>
+#include <minecraft:oit.glsl>
 
 uniform sampler2D Sampler0;
 uniform sampler2D Sampler1;
 
-in vec4 texProj0;
-in vec2 texCoord0;
-in vec4 vertexColor;
+layout(location = 0) in vec4 texProj0;
+layout(location = 1) in vec2 texCoord0;
+layout(location = 2) in vec4 vertexColor;
 
 const mat4 SCALE_TRANSLATE = mat4(
 0.5, 0.0, 0.0, 0.25,
@@ -34,12 +35,8 @@ mat4 end_portal_layer(float layer) {
     return mat4((scale * 0.8) * rotate) * translate * SCALE_TRANSLATE;
 }
 
-float mod(float a, float b) {
-    return a - (b * floor(a/b));
-}
-
 #ifndef OIT_ALPHA_ONLY
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 #endif
 
 void main() {

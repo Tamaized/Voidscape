@@ -1,3 +1,6 @@
+#ifndef VOIDSCAPE_OPEN_SIMPLEX2_GLSL
+#define VOIDSCAPE_OPEN_SIMPLEX2_GLSL
+
 //////////////// K.jpg's Re-oriented 4-Point BCC Noise (OpenSimplex2) ////////////////
 ////////////////////// Output: vec4(dF/dx, dF/dy, dF/dz, value) //////////////////////
 
@@ -106,3 +109,5 @@ vec4 openSimplex2_ImproveXY(vec3 X) {
 }
 
 //////////////////////////////// End noise code ////////////////////////////////
+
+#endif

@@ -1,4 +1,7 @@
-#moj_import <voidscape:open_simplex2.glsl>
+#ifndef VOIDSCAPE_RIFT_GLSL
+#define VOIDSCAPE_RIFT_GLSL
+
+#include <voidscape:open_simplex2.glsl>
 
 const float TAU = 6.28318530718;
 const float SECONDS_PER_GAME_DAY = 1200.0;
@@ -133,3 +136,5 @@ vec4 draw(float GameTime, vec2 texCoord0, vec4 vertexColor, vec3 DEEP_COLOR, vec
 
 	return vec4(color * ColorModulator.rgb, alpha * vertexColor.a * ColorModulator.a);
 }
+
+#endif

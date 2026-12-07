@@ -1,11 +1,12 @@
 #version 330
+#extension GL_ARB_separate_shader_objects : require
 
-#moj_import <minecraft:globals.glsl>
-#moj_import <minecraft:matrix.glsl>
+#include <minecraft:globals.glsl>
+#include <minecraft:matrix.glsl>
 
 uniform sampler2D Sampler1;
 
-in vec3 direction;
+layout(location = 0) in vec3 direction;
 
 const mat4 SCALE_TRANSLATE = mat4(
 0.5, 0.0, 0.0, 0.25,
@@ -29,11 +30,7 @@ mat4 end_portal_layer(float layer) {
     return mat4(scale * rotate) * translate * SCALE_TRANSLATE;
 }
 
-float mod(float a, float b) {
-    return a - (b * floor(a/b));
-}
-
-out vec4 fragColor;
+layout(location = 0) out vec4 fragColor;
 
 void main() {
     vec3 axis = abs(direction);
