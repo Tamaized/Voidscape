@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModToolSetComponentDirectory;
 
 import java.util.List;
@@ -17,13 +17,13 @@ public class SwordItemTagProviderFactory implements IItemTagProviderFactory {
 	private ModToolSetComponentDirectory tools;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.SWORDS).addAll(List.of(
-			tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_SWORD.getKey(),
-			tools.corruptToolSet().CORRUPT_SWORD.getKey(),
-			tools.titaniteToolSet().TITANITE_SWORD.getKey(),
-			tools.ichorToolSet().ICHOR_SWORD.getKey(),
-			tools.astralToolSet().ASTRAL_SWORD.getKey()
+			tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_SWORD.key(),
+			tools.corruptToolSet().CORRUPT_SWORD.key(),
+			tools.titaniteToolSet().TITANITE_SWORD.key(),
+			tools.ichorToolSet().ICHOR_SWORD.key(),
+			tools.astralToolSet().ASTRAL_SWORD.key()
 		));
 	}
 }

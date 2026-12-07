@@ -4,7 +4,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModItemTags;
 import tamaized.voidscape.registry.item.MaterialItems;
 
@@ -18,41 +18,41 @@ public class RepairMaterialItemTagProviderFactory implements IItemTagProviderFac
 	private MaterialItems materialItems;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(itemTags.REPAIR_MATERIAL_VOIDIC_CRYSTAL).add(
-			materialItems.VOIDIC_CRYSTAL.getKey()
+			materialItems.VOIDIC_CRYSTAL.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_CHARRED).add(
-			materialItems.CHARRED_BONE.getKey()
+			materialItems.CHARRED_BONE.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_CORRUPT).add(
-			materialItems.TENDRIL.getKey()
+			materialItems.TENDRIL.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_TITANITE).add(
-			materialItems.TITANITE_SHARD.getKey()
+			materialItems.TITANITE_SHARD.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_ICHOR).add(
-			materialItems.ICHOR_CRYSTAL.getKey()
+			materialItems.ICHOR_CRYSTAL.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_ASTRAL).add(
-			materialItems.ASTRAL_CRYSTAL.getKey()
+			materialItems.ASTRAL_CRYSTAL.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_SHROUD).add(
-			materialItems.SHROUD_THREAD.getKey()
+			materialItems.SHROUD_THREAD.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_ENTROPIC).add(
-			materialItems.ENTROPIC_CHAIN.getKey()
+			materialItems.ENTROPIC_CHAIN.key()
 		);
 
 		accessor.tag(itemTags.REPAIR_MATERIAL_AXIOM).add(
-			materialItems.AXIOMATIC_GEAR.getKey()
+			materialItems.AXIOMATIC_GEAR.key()
 		);
 	}
 }

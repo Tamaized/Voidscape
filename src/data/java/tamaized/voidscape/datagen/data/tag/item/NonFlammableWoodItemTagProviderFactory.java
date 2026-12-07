@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 
 import java.util.List;
@@ -17,15 +17,15 @@ public class NonFlammableWoodItemTagProviderFactory implements IItemTagProviderF
 	private ModBlockComponentDirectory blocks;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.NON_FLAMMABLE_WOOD).addAll(List.of(
-			blocks.thunderForestBiomeBlocks().THUNDER_STEM_ITEM.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_STEM_STRIPPED_ITEM.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_HYPHAE_ITEM.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_HYPHAE_STRIPPED_ITEM.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_PLANKS_ITEM.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_STAIRS_ITEM.getKey(),
-			blocks.thunderForestBiomeBlocks().THUNDER_SLAB_ITEM.getKey()
+			blocks.thunderForestBiomeBlocks().THUNDER_STEM_ITEM.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_STEM_STRIPPED_ITEM.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_HYPHAE_ITEM.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_HYPHAE_STRIPPED_ITEM.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_PLANKS_ITEM.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_STAIRS_ITEM.key(),
+			blocks.thunderForestBiomeBlocks().THUNDER_SLAB_ITEM.key()
 		));
 	}
 }

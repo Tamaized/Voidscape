@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModArmorSetComponentDirectory;
 
 import java.util.List;
@@ -17,15 +17,15 @@ public class FootArmorItemTagProviderFactory implements IItemTagProviderFactory 
 	private ModArmorSetComponentDirectory armor;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.FOOT_ARMOR).addAll(List.of(
-			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_BOOTS.getKey(),
-			armor.corruptArmorSet().CORRUPT_BOOTS.getKey(),
-			armor.titaniteArmorSet().TITANITE_BOOTS.getKey(),
-			armor.ichorArmorSet().ICHOR_BOOTS.getKey(),
-			armor.astralArmorSet().ASTRAL_BOOTS.getKey(),
-			armor.entropicArmorSet().ENTROPIC_BOOTS.getKey(),
-			armor.axiomArmorSet().AXIOM_BOOTS.getKey()
+			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_BOOTS.key(),
+			armor.corruptArmorSet().CORRUPT_BOOTS.key(),
+			armor.titaniteArmorSet().TITANITE_BOOTS.key(),
+			armor.ichorArmorSet().ICHOR_BOOTS.key(),
+			armor.astralArmorSet().ASTRAL_BOOTS.key(),
+			armor.entropicArmorSet().ENTROPIC_BOOTS.key(),
+			armor.axiomArmorSet().AXIOM_BOOTS.key()
 		));
 	}
 }

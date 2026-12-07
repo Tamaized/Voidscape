@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.datagenutil.data.tag.TagProviderUtil;
 import tamaized.voidscape.registry.ModToolSetComponentDirectory;
 
@@ -21,14 +21,14 @@ public class EnchantableSwordLikeItemTagProviderFactory implements IItemTagProvi
 	private ModToolSetComponentDirectory tools;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		tagProviderUtil.tagMany(accessor::tag, appender -> appender.addAll(List.of(
-			tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_AXE.getKey(),
-			tools.charredToolSet().CHARRED_WARHAMMER.getKey(),
-			tools.corruptToolSet().CORRUPT_AXE.getKey(),
-			tools.titaniteToolSet().TITANITE_AXE.getKey(),
-			tools.ichorToolSet().ICHOR_AXE.getKey(),
-			tools.astralToolSet().ASTRAL_AXE.getKey()
+			tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_AXE.key(),
+			tools.charredToolSet().CHARRED_WARHAMMER.key(),
+			tools.corruptToolSet().CORRUPT_AXE.key(),
+			tools.titaniteToolSet().TITANITE_AXE.key(),
+			tools.ichorToolSet().ICHOR_AXE.key(),
+			tools.astralToolSet().ASTRAL_AXE.key()
 		)), ItemTags.MELEE_WEAPON_ENCHANTABLE, ItemTags.SWEEPING_ENCHANTABLE);
 	}
 

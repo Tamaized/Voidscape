@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModArmorSetComponentDirectory;
 
 import java.util.List;
@@ -17,16 +17,16 @@ public class LegArmorItemTagProviderFactory implements IItemTagProviderFactory {
 	private ModArmorSetComponentDirectory armor;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.LEG_ARMOR).addAll(List.of(
-			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_LEGS.getKey(),
-			armor.corruptArmorSet().CORRUPT_LEGS.getKey(),
-			armor.titaniteArmorSet().TITANITE_LEGS.getKey(),
-			armor.ichorArmorSet().ICHOR_LEGS.getKey(),
-			armor.astralArmorSet().ASTRAL_LEGS.getKey(),
-			armor.shroudArmorSet().SHROUD_LEGS.getKey(),
-			armor.entropicArmorSet().ENTROPIC_LEGS.getKey(),
-			armor.axiomArmorSet().AXIOM_LEGS.getKey()
+			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_LEGS.key(),
+			armor.corruptArmorSet().CORRUPT_LEGS.key(),
+			armor.titaniteArmorSet().TITANITE_LEGS.key(),
+			armor.ichorArmorSet().ICHOR_LEGS.key(),
+			armor.astralArmorSet().ASTRAL_LEGS.key(),
+			armor.shroudArmorSet().SHROUD_LEGS.key(),
+			armor.entropicArmorSet().ENTROPIC_LEGS.key(),
+			armor.axiomArmorSet().AXIOM_LEGS.key()
 		));
 	}
 }

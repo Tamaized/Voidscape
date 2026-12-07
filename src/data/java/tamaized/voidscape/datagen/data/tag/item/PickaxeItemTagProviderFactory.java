@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModToolSetComponentDirectory;
 
 import java.util.List;
@@ -17,13 +17,13 @@ public class PickaxeItemTagProviderFactory implements IItemTagProviderFactory {
 	private ModToolSetComponentDirectory tools;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.PICKAXES).addAll(List.of(
-			tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_PICKAXE.getKey(),
-			tools.charredToolSet().CHARRED_WARHAMMER.getKey(),
-			tools.titaniteToolSet().TITANITE_PICKAXE.getKey(),
-			tools.ichorToolSet().ICHOR_PICKAXE.getKey(),
-			tools.astralToolSet().ASTRAL_PICKAXE.getKey()
+			tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_PICKAXE.key(),
+			tools.charredToolSet().CHARRED_WARHAMMER.key(),
+			tools.titaniteToolSet().TITANITE_PICKAXE.key(),
+			tools.ichorToolSet().ICHOR_PICKAXE.key(),
+			tools.astralToolSet().ASTRAL_PICKAXE.key()
 		));
 	}
 }

@@ -8,7 +8,7 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.Directory;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.datagen.bootstrap.RegistryProvider;
 
@@ -24,7 +24,7 @@ public class ItemTagProviderFactory {
 	List<IItemTagProviderFactory> factories;
 
 	public TagsProvider<Item> make(GatherDataEvent event) {
-		return new ExposedKeyTagProvider<>(
+		return new ExposedTagProvider<>(
 			event.getGenerator().getPackOutput(),
 			Registries.ITEM,
 			registryProvider.retrieve(event),

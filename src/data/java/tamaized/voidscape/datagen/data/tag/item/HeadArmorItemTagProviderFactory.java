@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModArmorSetComponentDirectory;
 
 import java.util.List;
@@ -17,15 +17,15 @@ public class HeadArmorItemTagProviderFactory implements IItemTagProviderFactory 
 	private ModArmorSetComponentDirectory armor;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.HEAD_ARMOR).addAll(List.of(
-			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_HELMET.getKey(),
-			armor.corruptArmorSet().CORRUPT_HELMET.getKey(),
-			armor.titaniteArmorSet().TITANITE_HELMET.getKey(),
-			armor.ichorArmorSet().ICHOR_HELMET.getKey(),
-			armor.astralArmorSet().ASTRAL_HELMET.getKey(),
-			armor.shroudArmorSet().SHROUD_HELMET.getKey(),
-			armor.entropicArmorSet().ENTROPIC_HELMET.getKey()
+			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_HELMET.key(),
+			armor.corruptArmorSet().CORRUPT_HELMET.key(),
+			armor.titaniteArmorSet().TITANITE_HELMET.key(),
+			armor.ichorArmorSet().ICHOR_HELMET.key(),
+			armor.astralArmorSet().ASTRAL_HELMET.key(),
+			armor.shroudArmorSet().SHROUD_HELMET.key(),
+			armor.entropicArmorSet().ENTROPIC_HELMET.key()
 		));
 	}
 }

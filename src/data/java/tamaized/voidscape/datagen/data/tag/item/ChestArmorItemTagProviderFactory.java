@@ -5,7 +5,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.registry.ModArmorSetComponentDirectory;
 
 import java.util.List;
@@ -17,16 +17,16 @@ public class ChestArmorItemTagProviderFactory implements IItemTagProviderFactory
 	private ModArmorSetComponentDirectory armor;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		accessor.tag(ItemTags.CHEST_ARMOR).addAll(List.of(
-			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_CHEST.getKey(),
-			armor.corruptArmorSet().CORRUPT_CHEST.getKey(),
-			armor.titaniteArmorSet().TITANITE_CHEST.getKey(),
-			armor.ichorArmorSet().ICHOR_CHEST.getKey(),
-			armor.astralArmorSet().ASTRAL_CHEST.getKey(),
-			armor.shroudArmorSet().SHROUD_CHEST.getKey(),
-			armor.entropicArmorSet().ENTROPIC_CHEST.getKey(),
-			armor.axiomArmorSet().AXIOM_CHEST.getKey()
+			armor.voidicCrystalArmorSet().VOIDIC_CRYSTAL_CHEST.key(),
+			armor.corruptArmorSet().CORRUPT_CHEST.key(),
+			armor.titaniteArmorSet().TITANITE_CHEST.key(),
+			armor.ichorArmorSet().ICHOR_CHEST.key(),
+			armor.astralArmorSet().ASTRAL_CHEST.key(),
+			armor.shroudArmorSet().SHROUD_CHEST.key(),
+			armor.entropicArmorSet().ENTROPIC_CHEST.key(),
+			armor.axiomArmorSet().AXIOM_CHEST.key()
 		));
 	}
 }

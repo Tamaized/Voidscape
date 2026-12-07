@@ -6,7 +6,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.Tags;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.datagenutil.data.tag.TagProviderUtil;
 import tamaized.voidscape.registry.ModToolSetComponentDirectory;
 
@@ -22,15 +22,15 @@ public class BowItemTagProviderFactory implements IItemTagProviderFactory {
 	private TagProviderUtil tagProviderUtil;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		tagProviderUtil.tagMany(
 			accessor::tag,
 			appender -> appender.addAll(List.of(
-				tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_BOW.getKey(),
-				tools.corruptToolSet().CORRUPT_BOW.getKey(),
-				tools.titaniteToolSet().TITANITE_BOW.getKey(),
-				tools.ichorToolSet().ICHOR_BOW.getKey(),
-				tools.astralToolSet().ASTRAL_BOW.getKey()
+				tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_BOW.key(),
+				tools.corruptToolSet().CORRUPT_BOW.key(),
+				tools.titaniteToolSet().TITANITE_BOW.key(),
+				tools.ichorToolSet().ICHOR_BOW.key(),
+				tools.astralToolSet().ASTRAL_BOW.key()
 			)),
 			Tags.Items.RANGED_WEAPON_TOOLS,
 			ItemTags.BOW_ENCHANTABLE,

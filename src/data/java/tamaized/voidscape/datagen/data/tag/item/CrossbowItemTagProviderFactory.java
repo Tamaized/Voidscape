@@ -6,7 +6,7 @@ import net.minecraft.world.item.Item;
 import net.neoforged.neoforge.common.Tags;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.datagenutil.data.tag.ExposedKeyTagProvider;
+import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.datagenutil.data.tag.TagProviderUtil;
 import tamaized.voidscape.registry.ModToolSetComponentDirectory;
 
@@ -22,16 +22,16 @@ public class CrossbowItemTagProviderFactory implements IItemTagProviderFactory {
 	private TagProviderUtil tagProviderUtil;
 
 	@Override
-	public void make(ExposedKeyTagProvider<Item> accessor, HolderLookup.Provider provider) {
+	public void make(ExposedTagProvider<Item> accessor, HolderLookup.Provider provider) {
 		tagProviderUtil.tagMany(
 			accessor::tag,
 			appender -> appender.addAll(List.of(
-				tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_XBOW.getKey(),
-				tools.corruptToolSet().CORRUPT_XBOW.getKey(),
-				tools.titaniteToolSet().TITANITE_XBOW.getKey(),
-				tools.ichorToolSet().ICHOR_XBOW.getKey(),
-				tools.astralToolSet().ASTRAL_XBOW.getKey(),
-				tools.axiomToolSet().AXIOM_XBOW.getKey()
+				tools.voidicCrystalToolSet().VOIDIC_CRYSTAL_XBOW.key(),
+				tools.corruptToolSet().CORRUPT_XBOW.key(),
+				tools.titaniteToolSet().TITANITE_XBOW.key(),
+				tools.ichorToolSet().ICHOR_XBOW.key(),
+				tools.astralToolSet().ASTRAL_XBOW.key(),
+				tools.axiomToolSet().AXIOM_XBOW.key()
 			)),
 			Tags.Items.TOOLS_CROSSBOW,
 			Tags.Items.RANGED_WEAPON_TOOLS,
