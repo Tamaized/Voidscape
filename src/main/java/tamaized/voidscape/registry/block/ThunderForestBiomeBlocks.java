@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
@@ -65,7 +66,7 @@ public class ThunderForestBiomeBlocks {
 		)
 	);
 	public final DeferredHolder<Item, BlockItem> THUNDER_ROOTS_ITEM = RegUtil.register(Registries.ITEM, THUNDER_ROOTS.getId().getPath(),
-		(id) -> new BlockItem(THUNDER_ROOTS.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id))
+		(id) -> new BlockItem(THUNDER_ROOTS.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))
 	);
 	public final DeferredHolder<Block, Block> THUNDER_ROOTS_POT = RegUtil.register(Registries.BLOCK, "thunder_roots_pot",
 		(id) -> new FlowerPotBlock(
@@ -99,7 +100,7 @@ public class ThunderForestBiomeBlocks {
 		)
 	);
 	public final DeferredHolder<Item, BlockItem> THUNDER_FUNGUS_ITEM = RegUtil.register(Registries.ITEM, THUNDER_FUNGUS.getId().getPath(),
-		(id) -> new BlockItem(THUNDER_FUNGUS.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id))
+		(id) -> new BlockItem(THUNDER_FUNGUS.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM))
 	);
 
 	public final DeferredHolder<Block, Block> THUNDER_FUNGUS_POT = RegUtil.register(Registries.BLOCK, "thunder_fungus_pot",
@@ -123,7 +124,7 @@ public class ThunderForestBiomeBlocks {
 		)
 	);
 	public final DeferredHolder<Item, BlockItem> THUNDER_WART_ITEM = RegUtil.register(Registries.ITEM, THUNDER_WART.getId().getPath(),
-		(id) -> new BlockItem(THUNDER_WART.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id))
+		(id) -> new BlockItem(THUNDER_WART.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id).compostable(ContextIntProviders.COMPOSTABLE_MEDIUM_HIGH))
 	);
 
 	public final DeferredHolder<Block, GrowingPlantHeadBlock> THUNDER_VINES = RegUtil.register(Registries.BLOCK, "thunder_vines",
@@ -159,7 +160,7 @@ public class ThunderForestBiomeBlocks {
 		}
 	);
 	public final DeferredHolder<Item, BlockItem> THUNDER_VINES_ITEM = RegUtil.register(Registries.ITEM, THUNDER_VINES.getId().getPath(),
-		(id) -> new BlockItem(THUNDER_VINES.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id))
+		(id) -> new BlockItem(THUNDER_VINES.get(), itemProperties.BLOCK_LAVA_IMMUNE.apply(id).compostable(ContextIntProviders.COMPOSTABLE_LOW_MEDIUM))
 	);
 
 	public final DeferredHolder<Block, Block> THUNDER_STEM = RegUtil.register(Registries.BLOCK, "thunder_stem",

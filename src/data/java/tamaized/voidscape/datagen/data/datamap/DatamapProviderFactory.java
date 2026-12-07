@@ -8,13 +8,9 @@ import tamaized.beanification.Component;
 public class DatamapProviderFactory {
 
 	@Autowired
-	private CompostablesDatamapProviderFactory compostablesDatamapProviderFactory;
-
-	@Autowired
 	private TransformablesDatamapProviderFactory transformablesDatamapProviderFactory;
 
 	public void generate(GatherDataEvent event) {
-		event.getGenerator().addProvider(true, compostablesDatamapProviderFactory.make(event));
 		event.getGenerator().addProvider(true, transformablesDatamapProviderFactory.make(event));
 	}
 

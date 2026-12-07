@@ -7,6 +7,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.component.TooltipDisplay;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
@@ -34,27 +35,27 @@ public class EtherealFruitItems {
 
 	public final DeferredHolder<Item, EtherealFruitItem> ETHEREAL_FRUIT_VOID = RegUtil.register(Registries.ITEM, "ethereal_fruit_void", (id) -> new EtherealFruitItem(
 		context -> context.parent().getData(dataAttachments.INSANITY).addInfusion(150, context.parent()),
-		itemProperties.ETHEREAL_FRUIT.apply(id)
+		itemProperties.ETHEREAL_FRUIT.apply(id).compostable(ContextIntProviders.COMPOSTABLE_LOW)
 	));
 
 	public final DeferredHolder<Item, EtherealFruitItem> ETHEREAL_FRUIT_NULL = RegUtil.register(Registries.ITEM, "ethereal_fruit_null", (id) -> new EtherealFruitItem(
 		context -> context.parent().getData(dataAttachments.INSANITY).removeInfusion(150),
-		itemProperties.ETHEREAL_FRUIT.apply(id)
+		itemProperties.ETHEREAL_FRUIT.apply(id).compostable(ContextIntProviders.COMPOSTABLE_LOW)
 	));
 
 	public final DeferredHolder<Item, EtherealFruitItem> ETHEREAL_FRUIT_OVERWORLD = RegUtil.register(Registries.ITEM, "ethereal_fruit_overworld", (id) -> new EtherealFruitItem(
 		context -> context.parent().getData(dataAttachments.INSANITY).removeParanoia(150),
-		itemProperties.ETHEREAL_FRUIT.apply(id)
+		itemProperties.ETHEREAL_FRUIT.apply(id).compostable(ContextIntProviders.COMPOSTABLE_LOW)
 	));
 
 	public final DeferredHolder<Item, EtherealFruitItem> ETHEREAL_FRUIT_NETHER = RegUtil.register(Registries.ITEM, "ethereal_fruit_nether", (id) -> new EtherealFruitItem(
 		context -> context.parent().getData(dataAttachments.INSANITY).addParanoia(150),
-		itemProperties.ETHEREAL_FRUIT.apply(id)
+		itemProperties.ETHEREAL_FRUIT.apply(id).compostable(ContextIntProviders.COMPOSTABLE_LOW)
 	));
 
 	public final DeferredHolder<Item, EtherealFruitItem> ETHEREAL_FRUIT_END = RegUtil.register(Registries.ITEM, "ethereal_fruit_end", (id) -> new EtherealFruitItem(
 		context -> context.parent().addEffect(new MobEffectInstance(MobEffects.REGENERATION, 20 * 20, 3)),
-		itemProperties.ETHEREAL_FRUIT.apply(id)
+		itemProperties.ETHEREAL_FRUIT.apply(id).compostable(ContextIntProviders.COMPOSTABLE_LOW)
 	));
 
 	public final DeferredHolder<Item, EtherealFruitItem> ETHEREAL_FRUIT_SALAD = RegUtil.register(Registries.ITEM, "ethereal_fruit_salad", (id
