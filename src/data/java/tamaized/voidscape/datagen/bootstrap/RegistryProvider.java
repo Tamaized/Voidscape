@@ -3,14 +3,13 @@ package tamaized.voidscape.datagen.bootstrap;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.Registry;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.resources.ResourceKey;
-import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
-import org.jetbrains.annotations.Nullable;
+import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
 import tamaized.beanification.Component;
 import tamaized.beanification.Directory;
-import tamaized.beanification.PostConstruct;
+import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.voidscape.Voidscape;
 
 import java.util.*;
@@ -23,37 +22,15 @@ public class RegistryProvider {
 	@Directory(IBootstrap.class)
 	private List<IBootstrap> bootstraps;
 
-	private RegistrySetBuilder builder = new RegistrySetBuilder();
-
-	@Nullable
-	private DatapackBuiltinEntriesProvider value;
-
-	@PostConstruct
-	private void setup() {
-		bootstraps.stream()
+	@EventBusPostConstruct
+	private void register(IEventBus bus) {
+		bus.addListener(GatherDataRegistryEntriesEvent.class, event -> bootstraps.stream()
 			.sorted(Comparator.comparingInt(IBootstrap::priority))
-			.forEach(bootstrap -> builder = bootstrap.bootstrap(builder));
+			.forEach(bootstrap -> bootstrap.bootstrap(event)));
 	}
 
 	public CompletableFuture<HolderLookup.Provider> retrieve(GatherDataEvent event) {
-		if (value == null) {
-			value = new DatapackBuiltinEntriesProvider(
-				event.getGenerator().getPackOutput(),
-				event.getLookupProvider(),
-				builder,
-				Set.of("minecraft", Voidscape.MODID)
-			);
-			event.getGenerator().addProvider(true, value);
-		}
-		return value.getRegistryProvider();
-	}
-
-	public HolderLookup.Provider join() {
-		return Objects.requireNonNull(value).getRegistryProvider().join();
-	}
-
-	public <T> Optional<ResourceKey<T>> findKey(ResourceKey<Registry<T>> registry, T t) {
-		return findKeyFrom(join(), registry, t);
+		return event.getReloadableLookupProvider();
 	}
 
 	public <T> Optional<ResourceKey<T>> findKeyFrom(HolderLookup.Provider provider, ResourceKey<Registry<T>> registry, T t) {
@@ -66,7 +43,7 @@ public class RegistryProvider {
 	public <T> Stream<T> filterStreamForModFrom(HolderLookup.Provider provider, ResourceKey<Registry<T>> registry) {
 		return provider.lookupOrThrow(registry)
 			.listElements()
-			.filter(r -> Objects.requireNonNull(r.getKey()).identifier().getNamespace().equals(Voidscape.MODID))
+			.filter(r -> r.key().identifier().getNamespace().equals(Voidscape.MODID))
 			.map(Holder.Reference::value);
 	}
 

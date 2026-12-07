@@ -4,6 +4,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -25,7 +26,14 @@ public class BasicSurvivesExplosionBlockLootTablesFactory implements IBlockLootT
 	private ModItemComponentDirectory items;
 
 	@Override
-	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
+	public void add(
+		BlockLootSubProvider provider,
+		HolderGetter<Item> itemProvider,
+		HolderGetter<Enchantment> enchantmentProvider,
+		HolderGetter<Block> blockProvider,
+		BiConsumer<Block, LootTable.Builder> add,
+		Supplier<Holder<LootItemCondition>> hasSilkTouch
+	) {
 		add(provider, add, blocks.oreBlocks().CRACKED_ASTRALROCK, items.materialItems().ASTRAL_ESSENCE);
 
 		add(provider, add, blocks.materialBlocks().VOIDIC_CRYSTAL_BLOCK, blocks.materialBlocks().VOIDIC_CRYSTAL_BLOCK_ITEM);

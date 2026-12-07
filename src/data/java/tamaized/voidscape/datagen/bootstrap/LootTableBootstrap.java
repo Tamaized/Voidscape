@@ -1,9 +1,9 @@
 package tamaized.voidscape.datagen.bootstrap;
 
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import tamaized.beanification.Component;
 import tamaized.voidscape.datagen.bootstrap.loot.BlockLootTableSubProvider;
 import tamaized.voidscape.datagen.bootstrap.loot.ChestLootTableSubProvider;
@@ -16,8 +16,8 @@ import java.util.Set;
 public class LootTableBootstrap implements IBootstrap {
 
 	@Override
-	public RegistrySetBuilder bootstrap(RegistrySetBuilder builder) {
-		return builder.add(
+	public void bootstrap(DatapackRegistryGatherer gatherer) {
+		gatherer.add(
 			Registries.LOOT_TABLE,
 			new LootTableProvider(
 				Set.of(),

@@ -17,6 +17,9 @@ public abstract class PlacedFeatureBootstrapHolder {
 	@Nullable
 	private Holder.Reference<PlacedFeature> ref;
 
+	@Nullable
+	private BootstrapContext<PlacedFeature> registeredIn;
+
 	public ResourceKey<PlacedFeature> key() {
 		return ResourceKey.create(Registries.PLACED_FEATURE, Identifier.fromNamespaceAndPath(Voidscape.MODID, name()));
 	}
@@ -24,8 +27,10 @@ public abstract class PlacedFeatureBootstrapHolder {
 	public abstract String name();
 
 	public Holder.Reference<PlacedFeature> getOrMake(BootstrapContext<PlacedFeature> context) {
-		if (ref == null)
+		if (ref == null || registeredIn != context) {
 			ref = context.register(key(), make(context));
+			registeredIn = context;
+		}
 		return ref;
 	}
 

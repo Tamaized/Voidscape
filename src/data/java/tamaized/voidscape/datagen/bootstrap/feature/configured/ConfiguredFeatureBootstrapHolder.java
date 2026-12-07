@@ -16,6 +16,9 @@ public abstract class ConfiguredFeatureBootstrapHolder {
 	@Nullable
 	private Holder.Reference<ConfiguredFeature<?, ?>> ref;
 
+	@Nullable
+	private BootstrapContext<ConfiguredFeature<?, ?>> registeredIn;
+
 	public ResourceKey<ConfiguredFeature<?, ?>> key() {
 		return ResourceKey.create(Registries.CONFIGURED_FEATURE, Identifier.fromNamespaceAndPath(Voidscape.MODID, name()));
 	}
@@ -23,8 +26,10 @@ public abstract class ConfiguredFeatureBootstrapHolder {
 	public abstract String name();
 
 	public Holder.Reference<ConfiguredFeature<?, ?>> getOrMake(BootstrapContext<ConfiguredFeature<?, ?>> context) {
-		if (ref == null)
+		if (ref == null || registeredIn != context) {
 			ref = context.register(key(), make(context));
+			registeredIn = context;
+		}
 		return ref;
 	}
 

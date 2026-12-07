@@ -16,6 +16,9 @@ public abstract class StructureBootstrapHolder {
 	@Nullable
 	private Holder.Reference<Structure> ref;
 
+	@Nullable
+	private BootstrapContext<Structure> registeredIn;
+
 	public ResourceKey<Structure> key() {
 		return ResourceKey.create(Registries.STRUCTURE, Identifier.fromNamespaceAndPath(Voidscape.MODID, name()));
 	}
@@ -23,8 +26,10 @@ public abstract class StructureBootstrapHolder {
 	public abstract String name();
 
 	public Holder.Reference<Structure> getOrMake(BootstrapContext<Structure> context) {
-		if (ref == null)
+		if (ref == null || registeredIn != context) {
 			ref = context.register(key(), make(context));
+			registeredIn = context;
+		}
 		return ref;
 	}
 

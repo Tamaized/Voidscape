@@ -29,7 +29,7 @@ public class BlockLootTableSubProvider extends BlockLootSubProvider {
 	@Override
 	public void generate() {
 		getKnownBlocksStream().forEach(e -> add(e, LootTable.lootTable()));
-		lootTables.forEach(table -> table.add(this, items, this::add, this::hasSilkTouch));
+		lootTables.forEach(table -> table.add(this, items, enchantments, blocks, this::add, this::hasSilkTouch));
 	}
 
 	@Override

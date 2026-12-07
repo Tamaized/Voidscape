@@ -2,7 +2,6 @@ package tamaized.voidscape.datagen.bootstrap;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -15,6 +14,7 @@ import net.minecraft.world.level.CardinalLighting;
 import net.minecraft.world.level.dimension.DimensionType;
 import net.minecraft.world.timeline.Timeline;
 import net.neoforged.neoforge.common.world.NeoForgeEnvironmentAttributes;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import org.jetbrains.annotations.Nullable;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
@@ -32,8 +32,8 @@ public class DimensionTypeBootstrap implements IBootstrap {
 	private Holder<DimensionType> VOID;
 
 	@Override
-	public RegistrySetBuilder bootstrap(RegistrySetBuilder builder) {
-		return builder.add(Registries.DIMENSION_TYPE, context -> {
+	public void bootstrap(DatapackRegistryGatherer gatherer) {
+		gatherer.add(Registries.DIMENSION_TYPE, context -> {
 			HolderGetter<Timeline> timelines = context.lookup(Registries.TIMELINE);
 			VOID = context.register(
 				ResourceKey.create(Registries.DIMENSION_TYPE, dimensions.VOID.identifier()),

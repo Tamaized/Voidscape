@@ -4,6 +4,7 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
@@ -29,26 +30,33 @@ public class EtherealFruitEndBlockLootTableFactory implements IBlockLootTable {
 	private ModItemComponentDirectory items;
 
 	@Override
-	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
+	public void add(
+		BlockLootSubProvider provider,
+		HolderGetter<Item> itemProvider,
+		HolderGetter<Enchantment> enchantmentProvider,
+		HolderGetter<Block> blockProvider,
+		BiConsumer<Block, LootTable.Builder> add,
+		Supplier<Holder<LootItemCondition>> hasSilkTouch
+	) {
 		add.accept(
 			blocks.etherealFruitBlocks().VOID.get(),
-			blockLootTableUtil.etherealFruit(items.etherealFruitItems().ETHEREAL_FRUIT_VOID)
+			blockLootTableUtil.etherealFruit(enchantmentProvider, items.etherealFruitItems().ETHEREAL_FRUIT_VOID)
 		);
 		add.accept(
 			blocks.etherealFruitBlocks().NULL.get(),
-			blockLootTableUtil.etherealFruit(items.etherealFruitItems().ETHEREAL_FRUIT_NULL)
+			blockLootTableUtil.etherealFruit(enchantmentProvider, items.etherealFruitItems().ETHEREAL_FRUIT_NULL)
 		);
 		add.accept(
 			blocks.etherealFruitBlocks().OVERWORLD.get(),
-			blockLootTableUtil.etherealFruit(items.etherealFruitItems().ETHEREAL_FRUIT_OVERWORLD)
+			blockLootTableUtil.etherealFruit(enchantmentProvider, items.etherealFruitItems().ETHEREAL_FRUIT_OVERWORLD)
 		);
 		add.accept(
 			blocks.etherealFruitBlocks().NETHER.get(),
-			blockLootTableUtil.etherealFruit(items.etherealFruitItems().ETHEREAL_FRUIT_NETHER)
+			blockLootTableUtil.etherealFruit(enchantmentProvider, items.etherealFruitItems().ETHEREAL_FRUIT_NETHER)
 		);
 		add.accept(
 			blocks.etherealFruitBlocks().END.get(),
-			blockLootTableUtil.etherealFruit(items.etherealFruitItems().ETHEREAL_FRUIT_END)
+			blockLootTableUtil.etherealFruit(enchantmentProvider, items.etherealFruitItems().ETHEREAL_FRUIT_END)
 		);
 	}
 

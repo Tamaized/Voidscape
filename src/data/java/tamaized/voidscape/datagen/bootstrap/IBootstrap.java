@@ -1,6 +1,6 @@
 package tamaized.voidscape.datagen.bootstrap;
 
-import net.minecraft.core.RegistrySetBuilder;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 
 public interface IBootstrap {
 
@@ -8,6 +8,6 @@ public interface IBootstrap {
 		return 0;
 	}
 
-	RegistrySetBuilder bootstrap(RegistrySetBuilder builder);
+	void bootstrap(DatapackRegistryGatherer gatherer);
 
 }

@@ -1,11 +1,11 @@
 package tamaized.voidscape.datagen.bootstrap;
 
 import com.mojang.datafixers.util.Either;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.dimension.LevelStem;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.Voidscape;
@@ -34,8 +34,8 @@ public class DimensionBootstrap implements IBootstrap {
 	}
 
 	@Override
-	public RegistrySetBuilder bootstrap(RegistrySetBuilder builder) {
-		return builder.add(Registries.LEVEL_STEM, context -> {
+	public void bootstrap(DatapackRegistryGatherer gatherer) {
+		gatherer.add(Registries.LEVEL_STEM, context -> {
 			context.register(
 				ResourceKey.create(Registries.LEVEL_STEM, Identifier.fromNamespaceAndPath(Voidscape.MODID, "void")),
 				new LevelStem(
@@ -87,7 +87,7 @@ public class DimensionBootstrap implements IBootstrap {
 								4
 							)
 						),
-						noiseGeneratorSettingsBootstrap.getVoid(builder)
+						noiseGeneratorSettingsBootstrap.getVoid(gatherer)
 					)
 				)
 			);

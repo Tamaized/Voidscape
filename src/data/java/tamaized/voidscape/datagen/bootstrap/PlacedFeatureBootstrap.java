@@ -1,7 +1,7 @@
 package tamaized.voidscape.datagen.bootstrap;
 
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.Directory;
@@ -24,8 +24,8 @@ public class PlacedFeatureBootstrap implements IBootstrap {
 	}
 
 	@Override
-	public RegistrySetBuilder bootstrap(RegistrySetBuilder builder) {
-		return builder.add(Registries.PLACED_FEATURE, context -> placedFeatures.forEach(placedFeature -> placedFeature.getOrMake(context)));
+	public void bootstrap(DatapackRegistryGatherer gatherer) {
+		gatherer.add(Registries.PLACED_FEATURE, context -> placedFeatures.forEach(placedFeature -> placedFeature.getOrMake(context)));
 	}
 
 }

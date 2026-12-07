@@ -2,7 +2,6 @@ package tamaized.voidscape.datagen.bootstrap;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
-import net.minecraft.core.RegistrySetBuilder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
@@ -15,6 +14,7 @@ import net.minecraft.world.level.levelgen.material.condition.WaterCondition;
 import net.minecraft.world.level.levelgen.material.rule.MaterialRule;
 import net.minecraft.world.level.levelgen.placement.CaveSurface;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
+import net.neoforged.neoforge.data.event.DatapackRegistryGatherer;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.registry.ModBiomes;
@@ -43,12 +43,12 @@ public class NoiseGeneratorSettingsBootstrap implements IBootstrap {
 	private Holder<NoiseGeneratorSettings> VOID;
 
 	@Override
-	public RegistrySetBuilder bootstrap(RegistrySetBuilder builder) {
-		return this.bootstrap(builder, false);
+	public void bootstrap(DatapackRegistryGatherer gatherer) {
+		bootstrap(gatherer, false);
 	}
 
-	public RegistrySetBuilder bootstrap(RegistrySetBuilder builder, boolean withAether) {
-		return builder.add(Registries.NOISE_SETTINGS, context -> {
+	public void bootstrap(DatapackRegistryGatherer gatherer, boolean withAether) {
+		gatherer.add(Registries.NOISE_SETTINGS, context -> {
 			HolderGetter<Biome> biomeLookup = context.lookup(Registries.BIOME);
 			List<MaterialRule> surfaceRules = new ArrayList<>(Arrays.asList(
 				MaterialRules.ifTrue(
@@ -174,9 +174,9 @@ public class NoiseGeneratorSettingsBootstrap implements IBootstrap {
 		);
 	}
 
-	public Holder<NoiseGeneratorSettings> getVoid(RegistrySetBuilder builder) {
+	public Holder<NoiseGeneratorSettings> getVoid(DatapackRegistryGatherer gatherer) {
 		if (VOID == null)
-			bootstrap(builder);
+			bootstrap(gatherer);
 		return VOID;
 	}
 
