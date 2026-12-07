@@ -23,7 +23,7 @@ public class CrimsonFungusPlacedFeatureBootstrap extends PlacedFeatureBootstrapH
 	@Override
 	public PlacedFeature make(BootstrapContext<PlacedFeature> context) {
 		return new PlacedFeature(
-			context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(
+			context.lookup(Registries.FEATURE).getOrThrow(
 				TreeFeatures.CRIMSON_FUNGUS
 			),
 			List.of(

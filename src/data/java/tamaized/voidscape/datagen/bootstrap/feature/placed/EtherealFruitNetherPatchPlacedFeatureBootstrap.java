@@ -38,7 +38,7 @@ public class EtherealFruitNetherPatchPlacedFeatureBootstrap extends PlacedFeatur
 				BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE),
 				BiomeFilter.biome(),
 				CountPlacement.of(16),
-				RandomOffsetPlacement.ofTriangle(3, 3),
+				OffsetPlacement.ofTriangle(3, 3),
 				BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
 			)
 		);

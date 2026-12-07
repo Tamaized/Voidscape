@@ -7,8 +7,8 @@ import net.minecraft.world.level.levelgen.blockpredicates.BlockPredicate;
 import net.minecraft.world.level.levelgen.placement.BiomeFilter;
 import net.minecraft.world.level.levelgen.placement.BlockPredicateFilter;
 import net.minecraft.world.level.levelgen.placement.CountPlacement;
+import net.minecraft.world.level.levelgen.placement.OffsetPlacement;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
-import net.minecraft.world.level.levelgen.placement.RandomOffsetPlacement;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
@@ -30,7 +30,7 @@ public class CrimsonRootsPlacedFeatureBootstrap extends PlacedFeatureBootstrapHo
 	@Override
 	public PlacedFeature make(BootstrapContext<PlacedFeature> context) {
 		return new PlacedFeature(
-			context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(
+			context.lookup(Registries.FEATURE).getOrThrow(
 				NetherFeatures.CRIMSON_ROOTS
 			),
 			List.of(
@@ -38,7 +38,7 @@ public class CrimsonRootsPlacedFeatureBootstrap extends PlacedFeatureBootstrapHo
 				placementModUtil.AIR_ABOVE,
 				BiomeFilter.biome(),
 				CountPlacement.of(96),
-				RandomOffsetPlacement.ofTriangle(7, 3),
+				OffsetPlacement.ofTriangle(7, 3),
 				BlockPredicateFilter.forPredicate(BlockPredicate.ONLY_IN_AIR_PREDICATE)
 			)
 		);

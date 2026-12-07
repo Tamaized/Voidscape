@@ -1,6 +1,5 @@
 package tamaized.voidscape.datagen.bootstrap.feature.placed;
 
-import net.minecraft.core.Vec3i;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.data.worldgen.features.TreeFeatures;
@@ -32,17 +31,14 @@ public class OakPlacedFeatureBootstrap extends PlacedFeatureBootstrapHolder {
 	@Override
 	public PlacedFeature make(BootstrapContext<PlacedFeature> context) {
 		return new PlacedFeature(
-			context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(
+			context.lookup(Registries.FEATURE).getOrThrow(
 				TreeFeatures.OAK
 			),
 			List.of(
 				CountPlacement.of(6),
 				InSquarePlacement.spread(),
 				new SeekDownPlacementMod(true),
-				BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(
-					Blocks.OAK_SAPLING.defaultBlockState(),
-					Vec3i.ZERO
-				)),
+				BlockPredicateFilter.forPredicate(BlockPredicate.wouldSurvive(Blocks.OAK_SAPLING)),
 				BiomeFilter.biome()
 			)
 		);

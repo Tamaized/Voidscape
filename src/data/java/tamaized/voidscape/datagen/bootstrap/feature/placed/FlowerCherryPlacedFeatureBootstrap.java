@@ -29,7 +29,7 @@ public class FlowerCherryPlacedFeatureBootstrap extends PlacedFeatureBootstrapHo
 	@Override
 	public PlacedFeature make(BootstrapContext<PlacedFeature> context) {
 		return new PlacedFeature(
-			context.lookup(Registries.CONFIGURED_FEATURE).getOrThrow(
+			context.lookup(Registries.FEATURE).getOrThrow(
 				VegetationFeatures.FLOWER_CHERRY
 			),
 			List.of(
