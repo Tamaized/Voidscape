@@ -18,8 +18,6 @@ import tamaized.voidscape.client.armor.model.IOverlayArmorModel;
 
 public class ArmorOverlayLayer<S extends HumanoidRenderState, M extends EntityModel<? super S>> extends RenderLayer<S, M> {
 
-	private static final int SUBMIT_ORDER_ABOVE_ARMOR = 4;
-
 	public ArmorOverlayLayer(RenderLayerParent<S, M> renderer) {
 		super(renderer);
 	}
@@ -45,15 +43,14 @@ public class ArmorOverlayLayer<S extends HumanoidRenderState, M extends EntityMo
 		Identifier overlayTexture = overlayArmorModel.overlayTexture();
 		if (overlayTexture == null)
 			return;
-		submitNodeCollector.order(SUBMIT_ORDER_ABOVE_ARMOR).submitModel(
+		submitNodeCollector.order(4).submitModel(
 			model,
 			state,
 			poseStack,
 			RenderTypes.armorCutoutNoCull(overlayTexture),
 			overlayArmorModel.overlayFullbright() ? LightCoordsUtil.FULL_BRIGHT : lightCoords,
 			OverlayTexture.NO_OVERLAY,
-			state.outlineColor,
-			null
+			state.outlineColor
 		);
 	}
 
