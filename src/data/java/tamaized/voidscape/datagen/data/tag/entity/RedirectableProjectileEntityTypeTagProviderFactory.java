@@ -16,7 +16,7 @@ public class RedirectableProjectileEntityTypeTagProviderFactory implements IEnti
 	@Override
 	public void make(ExposedEntityTypeTagProvider accessor, HolderLookup.Provider provider) {
 		accessor.tag(EntityTypeTags.REDIRECTABLE_PROJECTILE).add(
-			entities.STRANGE_PEARL.get()
+			entities.STRANGE_PEARL.key()
 		);
 	}
 }

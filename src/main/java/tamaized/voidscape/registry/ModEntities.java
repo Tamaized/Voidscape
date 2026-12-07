@@ -8,6 +8,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent;
 import net.neoforged.neoforge.event.entity.RegisterSpawnPlacementsEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.regutil.RegUtil;
@@ -124,7 +125,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<StrangePearlEntity>> STRANGE_PEARL = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<StrangePearlEntity>> STRANGE_PEARL = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"strange_pearl",
 		(key) -> make(
