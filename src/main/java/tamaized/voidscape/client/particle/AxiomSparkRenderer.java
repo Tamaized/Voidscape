@@ -26,7 +26,7 @@ public class AxiomSparkRenderer {
 
 	private final RenderType renderType = RenderType.create(
 		Identifier.fromNamespaceAndPath(Voidscape.MODID, "axiom_spark").toString(),
-		RenderSetup.builder(RenderPipelines.LIGHTNING).sortOnUpload().createRenderSetup()
+		RenderSetup.builder(RenderPipelines.LIGHTNING).setOitPipelines(RenderPipelines.OIT_LIGHTNING).sortOnUpload().createRenderSetup()
 	);
 	private final LightningBoltRenderer.Style style = new LightningBoltRenderer.Style.Builder(
 		ARGB.color(0.3F, 0x65B3C0)
