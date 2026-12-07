@@ -14,6 +14,61 @@
         "sound": "voidscape:music"
       }
     },
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.0,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {
+          "minecraft:creeper": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:skeleton": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:spider": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:zombie": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          }
+        },
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [
+            {
+              "type": "minecraft:spider",
+              "count": 1,
+              "weight": 5
+            },
+            {
+              "type": "minecraft:zombie",
+              "count": 1,
+              "weight": 20
+            },
+            {
+              "type": "minecraft:skeleton",
+              "count": 1,
+              "weight": 10
+            },
+            {
+              "type": "minecraft:creeper",
+              "count": 1,
+              "weight": 5
+            }
+          ],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
@@ -27,7 +82,6 @@
     "minecraft:visual/water_fog_color": "#0a010c"
   },
   "carvers": [],
-  "creature_spawn_probability": 0.0,
   "downfall": 0.0,
   "effects": {
     "foliage_color": "#4c763c",
@@ -40,7 +94,7 @@
     ],
     [],
     [
-      "voidscape:coal",
+      "voidscape:titanite",
       "voidscape:copper",
       "voidscape:diamond",
       "voidscape:emerald",
@@ -48,7 +102,7 @@
       "voidscape:iron",
       "voidscape:lapis",
       "voidscape:redstone",
-      "voidscape:titanite"
+      "voidscape:coal"
     ],
     [],
     [],
@@ -57,69 +111,16 @@
     ],
     [],
     [
-      "voidscape:cherry",
-      "voidscape:oak"
+      "voidscape:oak",
+      "voidscape:cherry"
     ],
     [],
     [
-      "voidscape:ethereal_fruit_overworld_patch",
       "voidscape:flower_cherry",
-      "voidscape:grass_patch"
+      "voidscape:grass_patch",
+      "voidscape:ethereal_fruit_overworld_patch"
     ]
   ],
   "has_precipitation": false,
-  "spawn_costs": {
-    "minecraft:creeper": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:skeleton": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:spider": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:zombie": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    }
-  },
-  "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [],
-    "misc": [],
-    "monster": [
-      {
-        "type": "minecraft:spider",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      },
-      {
-        "type": "minecraft:zombie",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:skeleton",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:creeper",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      }
-    ],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 0.0
 }

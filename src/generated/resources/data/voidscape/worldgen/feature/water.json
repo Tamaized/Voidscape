@@ -1,0 +1,9 @@
+{
+  "type": "voidscape:fluid",
+  "state": {
+    "id": "minecraft:water",
+    "properties": {
+      "falling": "true"
+    }
+  }
+}

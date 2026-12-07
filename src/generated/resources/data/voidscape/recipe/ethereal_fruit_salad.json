@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:bowl",
+    "voidscape:ethereal_fruit_void",
+    "voidscape:ethereal_fruit_null",
+    "voidscape:ethereal_fruit_overworld",
+    "voidscape:ethereal_fruit_nether",
+    "voidscape:ethereal_fruit_end"
+  ],
+  "result": {
+    "id": "voidscape:ethereal_fruit_salad"
+  }
+}

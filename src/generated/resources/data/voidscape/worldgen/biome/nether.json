@@ -14,6 +14,70 @@
         "sound": "voidscape:music"
       }
     },
+    "minecraft:gameplay/creature_world_gen_spawn_probability": 0.0,
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {
+          "minecraft:blaze": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:ghast": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:wither_skeleton": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:zoglin": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          },
+          "minecraft:zombified_piglin": {
+            "charge": 0.699999988079071,
+            "energy_budget": 0.15000000596046448
+          }
+        },
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [
+            {
+              "type": "minecraft:wither_skeleton",
+              "count": 1,
+              "weight": 5
+            },
+            {
+              "type": "minecraft:zombified_piglin",
+              "count": 1,
+              "weight": 20
+            },
+            {
+              "type": "minecraft:zoglin",
+              "count": 1,
+              "weight": 10
+            },
+            {
+              "type": "minecraft:ghast",
+              "count": 4,
+              "weight": 25
+            },
+            {
+              "type": "minecraft:blaze",
+              "count": 1,
+              "weight": 5
+            }
+          ],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
     "minecraft:visual/ambient_particles": [
       {
         "particle": {
@@ -27,7 +91,6 @@
     "minecraft:visual/water_fog_color": "#0a010c"
   },
   "carvers": [],
-  "creature_spawn_probability": 0.0,
   "downfall": 0.0,
   "effects": {
     "foliage_color": "#210c02",
@@ -38,11 +101,11 @@
     [],
     [],
     [
-      "voidscape:debris",
-      "voidscape:flesh",
-      "voidscape:nether_gold",
+      "voidscape:soul_sand",
       "voidscape:quartz",
-      "voidscape:soul_sand"
+      "voidscape:nether_gold",
+      "voidscape:debris",
+      "voidscape:flesh"
     ],
     [],
     [],
@@ -60,68 +123,5 @@
     ]
   ],
   "has_precipitation": false,
-  "spawn_costs": {
-    "minecraft:blaze": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:ghast": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:wither_skeleton": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:zoglin": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    },
-    "minecraft:zombified_piglin": {
-      "charge": 0.699999988079071,
-      "energy_budget": 0.15000000596046448
-    }
-  },
-  "spawners": {
-    "ambient": [],
-    "axolotls": [],
-    "creature": [],
-    "misc": [],
-    "monster": [
-      {
-        "type": "minecraft:wither_skeleton",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      },
-      {
-        "type": "minecraft:zombified_piglin",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 20
-      },
-      {
-        "type": "minecraft:zoglin",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 10
-      },
-      {
-        "type": "minecraft:ghast",
-        "maxCount": 4,
-        "minCount": 4,
-        "weight": 25
-      },
-      {
-        "type": "minecraft:blaze",
-        "maxCount": 1,
-        "minCount": 1,
-        "weight": 5
-      }
-    ],
-    "underground_water_creature": [],
-    "water_ambient": [],
-    "water_creature": []
-  },
   "temperature": 0.0
 }

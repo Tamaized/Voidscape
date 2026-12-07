@@ -1,0 +1,12 @@
+{
+  "type": "voidscape:cluster",
+  "chance": 0.5,
+  "max": 9,
+  "predicate": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:end_stone"
+  },
+  "to_place": {
+    "id": "minecraft:amethyst_block"
+  }
+}

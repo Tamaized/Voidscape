@@ -1,4 +1,4 @@
-// 26.1.2	2026-10-15T21:50:25.8077649	Model Definitions - voidscape
+// 26.3	2026-12-07T11:59:54.542969	Model Definitions - voidscape
 107298a0c124c020254dd11e6fbd39291b041ed3 assets/voidscape/blockstates/antirock.json
 6a4544c91a8c760cb0208cd2305cd961f65eba53 assets/voidscape/blockstates/astralrock.json
 8493c191bde93dc50fd15effdb52911815234118 assets/voidscape/blockstates/charred_brick.json
@@ -197,20 +197,20 @@ e2c7e54950ab504c7977c91ba1020c64d0c67424 assets/voidscape/models/block/ethereal_
 b85f0b47a9fae577e9acddb2dc6e838ffa9f2f9b assets/voidscape/models/block/ethereal_fruit_void.json
 39bd7711e3dda4a5889f50a7c43228035b88cc9c assets/voidscape/models/block/flesh_block.json
 7349ebf790db2defd0c872ade4b6e855be03b474 assets/voidscape/models/block/flesh_ore.json
-5aea9965bfb62b5ca2f3a45f9ed34d96aeeb531e assets/voidscape/models/block/fullbright/cross.json
-7608910dbfed7f031a983c977bb69ad40dc68ad3 assets/voidscape/models/block/fullbright/cube.json
+f8c1fc55f24f8a40cb087d4e48cd3fbe4a054504 assets/voidscape/models/block/fullbright/cross.json
+deccc42d9c630568d4b3e60da5028df198fc9b3e assets/voidscape/models/block/fullbright/cube.json
 2e314e5be811f7c28df0e08f20cbd38091c2c3a6 assets/voidscape/models/block/fullbright/cube_all.json
 66caa5323bfa0aba793a3699e9956bc40642a4a3 assets/voidscape/models/block/fullbright/cube_column.json
 903dac27ed2de4a9509aef5331c2deeb41ac5868 assets/voidscape/models/block/fullbright/cube_column_overlay.json
-f2b028770a4dd578eb25593db2772cf50451eaa7 assets/voidscape/models/block/fullbright/cube_overlay.json
-73e47007f30be35c959b2b021f1587a0d26d8929 assets/voidscape/models/block/fullbright/flower_pot_cross.json
-e240e85adb398a312ca72c318587c24407100926 assets/voidscape/models/block/fullbright/inner_stairs.json
-c881e83d1da71e628f917bdf4f0199dc918f7ab2 assets/voidscape/models/block/fullbright/outer_stairs.json
-c3a887f2c90ff622434daa4165f2f391de20f067 assets/voidscape/models/block/fullbright/slab.json
-a61b43abaf29261f54ae25b5d7cd4bdf67f1ecd4 assets/voidscape/models/block/fullbright/slab_top.json
-2ebbca7d6c5052ea2e21adf5f36c5498064870f5 assets/voidscape/models/block/fullbright/stairs.json
-88e9cab6bf7793958bbafd129c341d6a2b6728f9 assets/voidscape/models/block/fullbright/tinted_cross.json
-447aa7d962a770dd9e77c5ea9be65db077678524 assets/voidscape/models/block/fullbright/tinted_cube.json
+ed5144da71efa2a6c6fdb7c546ca4ad4f7b62b24 assets/voidscape/models/block/fullbright/cube_overlay.json
+5a1472a813e4d55a101297e7f3d8cccbb31d9aae assets/voidscape/models/block/fullbright/flower_pot_cross.json
+4e9eacf0f1bcc0ab2a73b1f6302ab04db3eec5c7 assets/voidscape/models/block/fullbright/inner_stairs.json
+153bb34bae50494d2b1a3949725674f64d1c1a83 assets/voidscape/models/block/fullbright/outer_stairs.json
+c91910c6ba6cb4b0b562783e311d94a862fd37f0 assets/voidscape/models/block/fullbright/slab.json
+80570e630cb984d2e47946cfbb4b3dfc8ddcf2e3 assets/voidscape/models/block/fullbright/slab_top.json
+fd0b220294a6cf3a141a64086e3529e6172ac29f assets/voidscape/models/block/fullbright/stairs.json
+0c56b01d3e3baad557c5f281ac758307769157c2 assets/voidscape/models/block/fullbright/tinted_cross.json
+d3744124879a04aff763086fd55990548360f4d4 assets/voidscape/models/block/fullbright/tinted_cube.json
 422c8f00bd927452fbeb335112b6f373f624ca0d assets/voidscape/models/block/fullbright/tinted_cube_all.json
 a256fa2799a86c5e20fa65a47e28ce1efa32dcd1 assets/voidscape/models/block/machine_coop.json
 67a769d943eb0cf91f953ef221572fd44dbe8c47 assets/voidscape/models/block/machine_hatchery.json
@@ -254,7 +254,7 @@ c68e94df99e01796cf513b4f86dcb9d99ed4aa99 assets/voidscape/models/block/thunder_v
 c558f7ba2f9830bacff6113630d4c1705e006136 assets/voidscape/models/block/thunder_vines_plant.json
 d5e356b9a18ce232eb112f7a1d6b04d890f04194 assets/voidscape/models/block/thunder_wart.json
 a4f24f76320b99d91600fc5ac740004630f08313 assets/voidscape/models/block/titanite_ore.json
-0aa4f6b04ac9cace248d4725a4d3de502994c01c assets/voidscape/models/block/very_drippy_dripstone.json
+10e835aa27e257c1ba29f4a8d1add466ddc95f65 assets/voidscape/models/block/very_drippy_dripstone.json
 1aaa810778fc847f7333755204374748c10eddaa assets/voidscape/models/block/voidic_crystal_block.json
 ffd51f131bc4686e5f575eb05c4cb9ec70bd6089 assets/voidscape/models/block/voidic_crystal_ore.json
 53a01b8d4c96ca44d6c9a30d693246e86eaa91ff assets/voidscape/models/item/astral_axe.json

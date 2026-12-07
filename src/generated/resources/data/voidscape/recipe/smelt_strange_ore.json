@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:smelting",
+  "cookingtime": 200,
+  "experience": 1.5,
+  "ingredient": "voidscape:strange_ore",
+  "result": {
+    "id": "voidscape:strange_pearl"
+  }
+}

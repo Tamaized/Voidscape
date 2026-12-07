@@ -1,0 +1,15 @@
+{
+  "type": "voidscape:cluster",
+  "chance": 0.5,
+  "max": 9,
+  "predicate": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:stone"
+  },
+  "to_place": {
+    "id": "minecraft:redstone_ore",
+    "properties": {
+      "lit": "false"
+    }
+  }
+}

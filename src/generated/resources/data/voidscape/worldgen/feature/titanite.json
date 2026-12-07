@@ -1,0 +1,12 @@
+{
+  "type": "voidscape:cluster",
+  "chance": 0.05,
+  "max": 1,
+  "predicate": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:stone"
+  },
+  "to_place": {
+    "id": "voidscape:titanite_ore"
+  }
+}

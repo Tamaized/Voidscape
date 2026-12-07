@@ -43,7 +43,7 @@
         ],
         "rescale": true
       },
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         15.2,
         16,
@@ -92,7 +92,7 @@
         ],
         "rescale": true
       },
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         8,
         16,

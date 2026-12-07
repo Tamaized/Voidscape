@@ -3,18 +3,16 @@
   "criteria": {
     "pawn": {
       "conditions": {
-        "entity": [
-          {
-            "condition": "minecraft:entity_properties",
-            "entity": "this",
-            "predicate": {
-              "type": "voidscape:corrupted_pawn",
-              "location": {
-                "dimension": "voidscape:void"
-              }
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "voidscape:corrupted_pawn",
+            "minecraft:location": {
+              "dimension": "voidscape:void"
             }
           }
-        ]
+        }
       },
       "trigger": "minecraft:player_killed_entity"
     }

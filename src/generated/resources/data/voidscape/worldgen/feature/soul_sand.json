@@ -1,0 +1,12 @@
+{
+  "type": "voidscape:cluster",
+  "chance": 1.0,
+  "max": 9,
+  "predicate": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:crimson_nylium"
+  },
+  "to_place": {
+    "id": "minecraft:soul_sand"
+  }
+}

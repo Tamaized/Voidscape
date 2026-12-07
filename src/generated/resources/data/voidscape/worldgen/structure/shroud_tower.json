@@ -7,8 +7,11 @@
       "spawns": [
         {
           "type": "voidscape:null_servant",
-          "maxCount": 3,
-          "minCount": 1,
+          "count": {
+            "type": "minecraft:uniform",
+            "max_inclusive": 3,
+            "min_inclusive": 1
+          },
           "weight": 100
         }
       ]

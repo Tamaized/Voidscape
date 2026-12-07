@@ -50,7 +50,7 @@
         0,
         0
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         16,
         8,
@@ -98,7 +98,7 @@
         8,
         8
       ],
-      "shade": false,
+      "shade_direction_override": "up",
       "to": [
         16,
         16,

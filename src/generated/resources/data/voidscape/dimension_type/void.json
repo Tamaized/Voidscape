@@ -4,9 +4,14 @@
     "minecraft:gameplay/bed_rule": {
       "can_set_spawn": "never",
       "can_sleep": "never",
-      "explodes": true
+      "destroy_on_use": true
     },
     "minecraft:gameplay/can_start_raid": false,
+    "minecraft:gameplay/straw_bed_rule": {
+      "can_set_spawn": "never",
+      "can_sleep": "never",
+      "destroy_on_use": true
+    },
     "minecraft:visual/block_light_tint": "#40305a",
     "minecraft:visual/night_vision_color": "#000000",
     "neoforge:custom_skybox": "voidscape:void"

@@ -1,0 +1,9 @@
+{
+  "type": "voidscape:fluid",
+  "state": {
+    "id": "minecraft:lava",
+    "properties": {
+      "falling": "true"
+    }
+  }
+}

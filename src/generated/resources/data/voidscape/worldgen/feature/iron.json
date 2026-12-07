@@ -1,0 +1,12 @@
+{
+  "type": "voidscape:cluster",
+  "chance": 0.25,
+  "max": 6,
+  "predicate": {
+    "type": "minecraft:matching_blocks",
+    "blocks": "minecraft:stone"
+  },
+  "to_place": {
+    "id": "minecraft:iron_ore"
+  }
+}

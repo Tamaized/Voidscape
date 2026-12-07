@@ -11,14 +11,7 @@
     },
     {
       "type": "voidscape:under_block",
-      "state": {
-        "Name": "minecraft:cherry_leaves",
-        "Properties": {
-          "distance": "7",
-          "persistent": "false",
-          "waterlogged": "false"
-        }
-      }
+      "state": "minecraft:cherry_leaves"
     },
     {
       "type": "minecraft:biome"
