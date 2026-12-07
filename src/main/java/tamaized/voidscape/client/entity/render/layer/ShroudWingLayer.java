@@ -50,16 +50,15 @@ public class ShroudWingLayer<T extends HumanoidRenderState, M extends EntityMode
 		boolean donatorEnabled = check(shroudWingLayerRenderStateExtension.isDonatorAndEnabled, state);
 		if (donatorEnabled || state.chestEquipment.getOrDefault(itemComponents.DRACONIC, false)) {
 			Integer donatorColor = state.getRenderData(shroudWingLayerRenderStateExtension.donatorColor);
-			boolean improvedTransparency = Minecraft.getInstance().gameRenderer.useImprovedTransparency();
-			if (!improvedTransparency)
-				submitWings(
-					poseStack,
-					submitNodeCollector,
-					5,
-					shroudWingLayerRenderTypes.WRAPPED_POS_TEX_COLOR.get(),
-					ARGB.colorFromFloat(0.25F, 0F, 0F, 0F)
-				);
+			submitWings(
+				poseStack,
+				submitNodeCollector,
+				5,
+				shroudWingLayerRenderTypes.WRAPPED_POS_TEX_COLOR.get(),
+				ARGB.colorFromFloat(0.25F, 0F, 0F, 0F)
+			);
 
+			boolean improvedTransparency = Minecraft.getInstance().gameRenderer.useImprovedTransparency();
 			Insanity.WingType wingType = state.getRenderData(shroudWingLayerRenderStateExtension.wingType);
 			int defaultColor = 0xFFA4EA;
 			if (wingType == null) {

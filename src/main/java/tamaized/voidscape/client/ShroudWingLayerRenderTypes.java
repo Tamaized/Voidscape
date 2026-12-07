@@ -31,7 +31,7 @@ public class ShroudWingLayerRenderTypes {
 
 	public final Supplier<RenderType> WRAPPED_POS_TEX_COLOR = Suppliers.memoize(() -> RenderType.create(
 		Voidscape.MODID + "_wings_wrapped",
-		renderSetup(shaders.POSITION_TEX_COLOR_NO_DEPTH_WRITE).createRenderSetup()
+		renderSetup(shaders.POSITION_TEX_COLOR_NO_DEPTH_WRITE).setOitPipelines(shaders.OIT_POSITION_TEX_COLOR_NO_DEPTH_WRITE).createRenderSetup()
 	));
 
 	public final Function<WingVisualType, RenderType> WINGS = Util.memoize((type) -> RenderType.create(

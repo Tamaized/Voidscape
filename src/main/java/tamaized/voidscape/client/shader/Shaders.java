@@ -57,7 +57,16 @@ public class Shaders {
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.buildSnippet();
 
-	public final RenderPipeline POSITION_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+	private final RenderPipeline.Snippet POSITION_TEX_COLOR_SNIPPET = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+		.withVertexShader("core/position_tex_color")
+		.withFragmentShader(id("core/position_tex_color"))
+		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
+		.withCull(false)
+		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+		.withPrimitiveTopology(PrimitiveTopology.QUADS)
+		.buildSnippet();
+
+	public final RenderPipeline POSITION_COLOR =RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/position_color"))
 		.withVertexShader("core/position_color")
 		.withFragmentShader("core/position_color")
@@ -78,17 +87,16 @@ public class Shaders {
 		.withDepthStencilState(DepthStencilState.DEFAULT)
 		.build();
 
-	public final RenderPipeline POSITION_TEX_COLOR_NO_DEPTH_WRITE = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+	public final RenderPipeline POSITION_TEX_COLOR_NO_DEPTH_WRITE = RenderPipeline.builder(POSITION_TEX_COLOR_SNIPPET)
 		.withLocation(id("pipeline/position_tex_color_no_depth_write"))
-		.withVertexShader("core/position_tex_color")
-		.withFragmentShader("core/position_tex_color")
-		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-		.withCull(false)
 		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 		.build();
+
+	public final OitPipelineSet OIT_POSITION_TEX_COLOR_NO_DEPTH_WRITE = OitPipelineSet.builder(
+		id("position_tex_color_no_depth_write"),
+		RenderPipeline.builder(POSITION_TEX_COLOR_SNIPPET)
+	).build();
 
 	public final RenderPipeline STENCIL_ZERO_POS_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/stencil_zero_pos_color"))
@@ -212,6 +220,7 @@ public class Shaders {
 			event.registerPipeline(POSITION_COLOR);
 			event.registerPipeline(POSITION_TEX_COLOR);
 			event.registerPipeline(POSITION_TEX_COLOR_NO_DEPTH_WRITE);
+			event.registerOitPipelineSet(OIT_POSITION_TEX_COLOR_NO_DEPTH_WRITE);
 			event.registerPipeline(STENCIL_ZERO_POS_COLOR);
 			event.registerPipeline(OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR);
 			event.registerPipeline(STENCIL_MASKED_GUI);
