@@ -3,7 +3,6 @@ package tamaized.voidscape.datagen.generator;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.data.advancement.AdvancementProviderFactory;
 import tamaized.voidscape.datagen.data.datamap.DatamapProviderFactory;
 import tamaized.voidscape.datagen.data.loot.LootTableProviderFactory;
 import tamaized.voidscape.datagen.data.recipe.RecipeProviderFactory;
@@ -19,9 +18,6 @@ public class DataGenerator {
 	private DatamapProviderFactory datamapProviderFactory;
 
 	@Autowired
-	private AdvancementProviderFactory advancementProviderFactory;
-
-	@Autowired
 	private LootTableProviderFactory lootTableProviderFactory;
 
 	@Autowired
@@ -30,7 +26,6 @@ public class DataGenerator {
 	public void generate(GatherDataEvent event) {
 		tagProviderFactory.generate(event);
 		datamapProviderFactory.generate(event);
-		event.getGenerator().addProvider(true, advancementProviderFactory.make(event));
 		event.getGenerator().addProvider(true, lootTableProviderFactory.make(event));
 		event.getGenerator().addProvider(true, recipeProviderFactory.make(event));
 	}
