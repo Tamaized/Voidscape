@@ -8,13 +8,10 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.ARGB;
 import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterRenderBuffersEvent;
 import org.joml.Vector3f;
 import org.joml.Vector3fc;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.client.LightningBoltRenderer;
@@ -43,15 +40,6 @@ public class AxiomSparkRenderer {
 		.coreThickness(0.003F)
 		.layerThickness(0.005F)
 		.build();
-
-	@EventBusPostConstruct
-	private void setup(IEventBus bus) {
-		bus.addListener(this::registerRenderBuffers);
-	}
-
-	private void registerRenderBuffers(RegisterRenderBuffersEvent event) {
-		event.registerRenderBuffer(renderType);
-	}
 
 	public void submit(PoseStack poseStack, SubmitNodeCollector submitNodeCollector, Vector3fc position, Vector3fc offset, long seed) {
 		float scale = offset.length() / 0.225F;
