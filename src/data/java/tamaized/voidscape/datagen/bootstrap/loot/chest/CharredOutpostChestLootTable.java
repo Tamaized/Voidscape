@@ -1,4 +1,4 @@
-package tamaized.voidscape.datagen.data.loot.sub.chest;
+package tamaized.voidscape.datagen.bootstrap.loot.chest;
 
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Items;

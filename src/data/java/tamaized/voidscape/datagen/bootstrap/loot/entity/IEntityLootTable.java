@@ -1,8 +1,8 @@
-package tamaized.voidscape.datagen.data.loot.sub.entity;
+package tamaized.voidscape.datagen.bootstrap.loot.entity;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootTable;
-import tamaized.voidscape.datagen.data.loot.sub.EntityLootTableSubProvider;
+import tamaized.voidscape.datagen.bootstrap.loot.EntityLootTableSubProvider;
 
 import java.util.function.BiConsumer;
 

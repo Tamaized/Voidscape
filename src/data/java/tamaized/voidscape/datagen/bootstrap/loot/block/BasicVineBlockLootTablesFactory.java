@@ -1,4 +1,4 @@
-package tamaized.voidscape.datagen.data.loot.sub.block;
+package tamaized.voidscape.datagen.bootstrap.loot.block;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -16,7 +16,7 @@ import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 @Component
-public class BasicSlabBlockLootTablesFactory implements IBlockLootTable {
+public class BasicVineBlockLootTablesFactory implements IBlockLootTable {
 
 	@Autowired
 	private BlockLootTableUtil blockLootTableUtil;
@@ -26,11 +26,12 @@ public class BasicSlabBlockLootTablesFactory implements IBlockLootTable {
 
 	@Override
 	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
-		add(add, blocks.thunderForestBiomeBlocks().THUNDER_SLAB, blocks.thunderForestBiomeBlocks().THUNDER_SLAB_ITEM);
+		add(itemProvider, add, blocks.thunderForestBiomeBlocks().THUNDER_VINES, blocks.thunderForestBiomeBlocks().THUNDER_VINES_PLANT, blocks.thunderForestBiomeBlocks().THUNDER_VINES_ITEM, hasSilkTouch);
 	}
 
-	private void add(BiConsumer<Block, LootTable.Builder> add, Supplier<Block> block, Supplier<Item> item) {
-		add.accept(block.get(), blockLootTableUtil.slab(block, item));
+	private void add(HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<? extends Block> block, Supplier<Block> plant, Supplier<? extends Item> item, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
+		add.accept(block.get(), blockLootTableUtil.vine(itemProvider, item, hasSilkTouch));
+		add.accept(plant.get(), blockLootTableUtil.vine(itemProvider, item, hasSilkTouch));
 	}
 
 }

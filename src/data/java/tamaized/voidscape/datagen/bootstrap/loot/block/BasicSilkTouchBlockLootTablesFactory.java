@@ -1,19 +1,15 @@
-package tamaized.voidscape.datagen.data.loot.sub.block;
+package tamaized.voidscape.datagen.bootstrap.loot.block;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
-import net.minecraft.world.level.storage.loot.entries.LootItem;
-import net.minecraft.world.level.storage.loot.functions.ApplyExplosionDecay;
-import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
+import tamaized.voidscape.datagen.util.BlockLootTableUtil;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 import tamaized.voidscape.registry.ModItemComponentDirectory;
 
@@ -21,7 +17,10 @@ import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 @Component
-public class VoidicCrystalOreBlockLootTableFactory implements IBlockLootTable {
+public class BasicSilkTouchBlockLootTablesFactory implements IBlockLootTable {
+
+	@Autowired
+	private BlockLootTableUtil blockLootTableUtil;
 
 	@Autowired
 	private ModBlockComponentDirectory blocks;
@@ -31,16 +30,19 @@ public class VoidicCrystalOreBlockLootTableFactory implements IBlockLootTable {
 
 	@Override
 	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
-		add.accept(
-			blocks.oreBlocks().VOIDIC_CRYSTAL_ORE.get(),
-			LootTable.lootTable().withPool(
-				LootPool.lootPool().add(
-					LootItem.lootTableItem(items.materialItems().VOIDIC_CRYSTAL.get())
-						.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
-						.apply(ApplyExplosionDecay.explosionDecay())
-				)
-			)
-		);
+		add(add, hasSilkTouch, blocks.oreBlocks().TITANITE_ORE, items.materialItems().TITANITE_CHUNK, blocks.oreBlocks().TITANITE_ORE_ITEM);
+		add(add, hasSilkTouch, blocks.oreBlocks().FLESH_ORE, items.materialItems().FLESH_CHUNK, blocks.oreBlocks().FLESH_ORE_ITEM);
+		add(add, hasSilkTouch, blocks.oreBlocks().STRANGE_ORE, items.materialItems().STRANGE_PEARL, blocks.oreBlocks().STRANGE_ORE_ITEM);
+	}
+
+	private void add(
+		BiConsumer<Block, LootTable.Builder> add,
+		Supplier<Holder<LootItemCondition>> hasSilkTouch,
+		Supplier<Block> block,
+		Supplier<Item> item,
+		Supplier<Item> itemFromSilk
+	) {
+		add.accept(block.get(), blockLootTableUtil.silkTouch(item, itemFromSilk, hasSilkTouch));
 	}
 
 }

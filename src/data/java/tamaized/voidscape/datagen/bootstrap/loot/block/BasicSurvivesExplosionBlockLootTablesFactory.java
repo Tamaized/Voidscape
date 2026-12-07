@@ -1,4 +1,4 @@
-package tamaized.voidscape.datagen.data.loot.sub.block;
+package tamaized.voidscape.datagen.bootstrap.loot.block;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;

@@ -5,9 +5,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.data.loot.sub.BlockLootTableSubProvider;
-import tamaized.voidscape.datagen.data.loot.sub.ChestLootTableSubProvider;
-import tamaized.voidscape.datagen.data.loot.sub.EntityLootTableSubProvider;
+import tamaized.voidscape.datagen.bootstrap.loot.BlockLootTableSubProvider;
+import tamaized.voidscape.datagen.bootstrap.loot.ChestLootTableSubProvider;
+import tamaized.voidscape.datagen.bootstrap.loot.EntityLootTableSubProvider;
 
 import java.util.List;
 import java.util.Set;

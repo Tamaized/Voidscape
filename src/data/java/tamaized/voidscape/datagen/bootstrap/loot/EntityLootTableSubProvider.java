@@ -1,4 +1,4 @@
-package tamaized.voidscape.datagen.data.loot.sub;
+package tamaized.voidscape.datagen.bootstrap.loot;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -12,7 +12,7 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import tamaized.beanification.Configurable;
 import tamaized.beanification.Directory;
 import tamaized.voidscape.Voidscape;
-import tamaized.voidscape.datagen.data.loot.sub.entity.IEntityLootTable;
+import tamaized.voidscape.datagen.bootstrap.loot.entity.IEntityLootTable;
 
 import java.util.List;
 import java.util.stream.Stream;

@@ -1,4 +1,4 @@
-package tamaized.voidscape.datagen.data.loot.sub.block;
+package tamaized.voidscape.datagen.bootstrap.loot.block;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderGetter;
@@ -11,13 +11,12 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.datagen.util.BlockLootTableUtil;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
-import tamaized.voidscape.registry.ModItemComponentDirectory;
 
 import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 @Component
-public class BasicSilkTouchBlockLootTablesFactory implements IBlockLootTable {
+public class BasicSlabBlockLootTablesFactory implements IBlockLootTable {
 
 	@Autowired
 	private BlockLootTableUtil blockLootTableUtil;
@@ -25,24 +24,13 @@ public class BasicSilkTouchBlockLootTablesFactory implements IBlockLootTable {
 	@Autowired
 	private ModBlockComponentDirectory blocks;
 
-	@Autowired
-	private ModItemComponentDirectory items;
-
 	@Override
 	public void add(BlockLootSubProvider provider, HolderGetter<Item> itemProvider, BiConsumer<Block, LootTable.Builder> add, Supplier<Holder<LootItemCondition>> hasSilkTouch) {
-		add(add, hasSilkTouch, blocks.oreBlocks().TITANITE_ORE, items.materialItems().TITANITE_CHUNK, blocks.oreBlocks().TITANITE_ORE_ITEM);
-		add(add, hasSilkTouch, blocks.oreBlocks().FLESH_ORE, items.materialItems().FLESH_CHUNK, blocks.oreBlocks().FLESH_ORE_ITEM);
-		add(add, hasSilkTouch, blocks.oreBlocks().STRANGE_ORE, items.materialItems().STRANGE_PEARL, blocks.oreBlocks().STRANGE_ORE_ITEM);
+		add(add, blocks.thunderForestBiomeBlocks().THUNDER_SLAB, blocks.thunderForestBiomeBlocks().THUNDER_SLAB_ITEM);
 	}
 
-	private void add(
-		BiConsumer<Block, LootTable.Builder> add,
-		Supplier<Holder<LootItemCondition>> hasSilkTouch,
-		Supplier<Block> block,
-		Supplier<Item> item,
-		Supplier<Item> itemFromSilk
-	) {
-		add.accept(block.get(), blockLootTableUtil.silkTouch(item, itemFromSilk, hasSilkTouch));
+	private void add(BiConsumer<Block, LootTable.Builder> add, Supplier<Block> block, Supplier<Item> item) {
+		add.accept(block.get(), blockLootTableUtil.slab(block, item));
 	}
 
 }

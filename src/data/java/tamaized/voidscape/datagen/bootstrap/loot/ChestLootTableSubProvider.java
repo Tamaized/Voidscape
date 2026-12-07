@@ -1,9 +1,9 @@
-package tamaized.voidscape.datagen.data.loot.sub;
+package tamaized.voidscape.datagen.bootstrap.loot;
 
 import net.minecraft.data.loot.LootTableSubProvider;
 import tamaized.beanification.Configurable;
 import tamaized.beanification.Directory;
-import tamaized.voidscape.datagen.data.loot.sub.chest.IChestLootTable;
+import tamaized.voidscape.datagen.bootstrap.loot.chest.IChestLootTable;
 
 import java.util.List;
 

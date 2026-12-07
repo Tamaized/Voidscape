@@ -1,4 +1,4 @@
-package tamaized.voidscape.datagen.data.loot.sub.entity;
+package tamaized.voidscape.datagen.bootstrap.loot.entity;
 
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.storage.loot.LootPool;
@@ -10,14 +10,14 @@ import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFlo
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.data.loot.sub.EntityLootTableSubProvider;
+import tamaized.voidscape.datagen.bootstrap.loot.EntityLootTableSubProvider;
 import tamaized.voidscape.registry.ModEntities;
 import tamaized.voidscape.registry.ModItemComponentDirectory;
 
 import java.util.function.BiConsumer;
 
 @Component
-public class VoidsWrathEntityLootTable implements IEntityLootTable {
+public class VoidlingEntityLootTable implements IEntityLootTable {
 
 	@Autowired
 	private ModEntities entities;
@@ -28,12 +28,16 @@ public class VoidsWrathEntityLootTable implements IEntityLootTable {
 	@Override
 	public void add(EntityLootTableSubProvider provider, BiConsumer<EntityType<?>, LootTable.Builder> add) {
 		add.accept(
-			entities.VOIDS_WRATH.get(),
+			entities.VOIDLING.get(),
 			LootTable.lootTable().withPool(LootPool.lootPool()
-				.add(LootItem.lootTableItem(items.materialItems().CHARRED_BONE.get())
-					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1)))
-					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(provider.enchantments(), ContextFloatProviders.between(0F, 1F)))
+				.add(LootItem.lootTableItem(items.miscItems().ETHEREAL_SPIDER_EGGS.get())
+					.setWeight(75)
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 3)))
+					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(provider.enchantments(), ContextFloatProviders.between(1F, 2F)))
 				)
+				.add(LootItem.lootTableItem(items.augmentItems().ETHEREAL_SPIDER_FANG.get())
+					.setWeight(10)
+					.apply(SetItemCountFunction.setCount(ContextIntProviders.between(0, 1))))
 			));
 	}
 
