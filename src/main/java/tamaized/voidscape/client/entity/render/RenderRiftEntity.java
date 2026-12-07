@@ -1,10 +1,10 @@
 package tamaized.voidscape.client.entity.render;
 
 import com.google.common.base.Suppliers;
-import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -27,10 +27,7 @@ public class RenderRiftEntity extends EntityRenderer<AbstractRiftEntity, RiftEnt
 		super(context);
 		renderType = Suppliers.memoize(() -> RenderType.create(
 			Voidscape.MODID + "_shroud_rift",
-			RenderSetup.builder(pipeline)
-				.bufferSize(256)
-				.sortOnUpload()
-				.createRenderSetup()
+			RenderSetup.builder(pipeline).sortOnUpload().createRenderSetup()
 		));
 	}
 
@@ -72,7 +69,7 @@ public class RenderRiftEntity extends EntityRenderer<AbstractRiftEntity, RiftEnt
 		final float green = ((state.seed >> 8) & 0xFF) / 255F;
 		final float blue = (state.seed & 0xFF) / 255F;
 		poseStack.pushPose();
-		poseStack.mulPose(Axis.YP.rotation((float) Math.atan2(camera.pos.x - state.x, camera.pos.z - state.z)));
+		poseStack.rotate(Axis.YP, (float) Math.atan2(camera.pos.x - state.x, camera.pos.z - state.z));
 		submitNodeCollector.submitCustomGeometry(poseStack, renderType.get(), (pose, buffer) -> {
 			Matrix4f matrix = pose.pose();
 			vertex(buffer, matrix, -halfWidth, bottom, red, green, blue, uvMin, uvMin);
