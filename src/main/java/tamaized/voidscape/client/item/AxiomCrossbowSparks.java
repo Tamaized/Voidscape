@@ -62,7 +62,8 @@ public class AxiomCrossbowSparks {
 	@RequiresDist(Dist.CLIENT)
 	private AxiomSparkRenderer sparkRenderer;
 
-	private final ParticleRenderType renderType = new ParticleRenderType(Identifier.fromNamespaceAndPath(Voidscape.MODID, "axiom_spark").toString());
+	private final ParticleRenderType renderType = new ParticleRenderType(Identifier.fromNamespaceAndPath(Voidscape.MODID, "axiom_spark").toString(), "AS");
+
 	private final List<ViewSpark> viewSparks = new ArrayList<>();
 
 	@EventBusPostConstruct
