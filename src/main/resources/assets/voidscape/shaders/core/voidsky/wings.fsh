@@ -3,6 +3,7 @@
 #moj_import <minecraft:dynamictransforms.glsl>
 #moj_import <minecraft:globals.glsl>
 #moj_import <minecraft:matrix.glsl>
+#moj_import <minecraft:oit.glsl>
 
 uniform sampler2D Sampler0;
 uniform sampler2D Sampler1;
@@ -37,7 +38,9 @@ float mod(float a, float b) {
     return a - (b * floor(a/b));
 }
 
+#ifndef OIT_ALPHA_ONLY
 out vec4 fragColor;
+#endif
 
 void main() {
     vec3 color = vec3(0);
@@ -61,5 +64,17 @@ void main() {
         discard;
     }
     vec3 alpha = vec3(a);
-    fragColor = vec4(color * alpha, 1) * vertexColor * ColorModulator;
+    vec4 finalColor = vec4(color * alpha, 1) * vertexColor * ColorModulator;
+
+    #ifdef OIT_ADDITIVE
+    finalColor.a = min(0.99, finalColor.a);
+    #endif
+
+    #ifdef OIT_ALPHA_ONLY
+    executeAlphaOnlyPhase(gl_FragCoord.z, finalColor.a);
+    #elif defined(OIT_ACCUMULATE)
+    fragColor = sampleColorForAccumulation(vec4(finalColor.rgb, 1.0));
+    #else
+    fragColor = finalColor;
+    #endif
 }

@@ -12,6 +12,7 @@ import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.UniformType;
 import net.minecraft.client.renderer.BindGroupLayouts;
 import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.oit.OitPipelineSet;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
@@ -38,6 +39,15 @@ public class Shaders {
 	private final RenderPipeline.Snippet MATRICES_PROJECTION_SNIPPET = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
 		.withBindGroupLayout(BindGroupLayouts.PROJECTION)
 		.withBindGroupLayout(BindGroupLayouts.DYNAMIC_TRANSFORMS)
+		.buildSnippet();
+
+	private final RenderPipeline.Snippet WING_SNIPPET = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+		.withVertexShader(id("core/voidsky/wings"))
+		.withFragmentShader(id("core/voidsky/wings"))
+		.withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER1)
+		.withCull(false)
+		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
+		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.buildSnippet();
 
 	public final RenderPipeline POSITION_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
@@ -141,19 +151,28 @@ public class Shaders {
 		.withShaderDefine("WingEffectScale", 1F)
 		.build();
 
+	public final OitPipelineSet OIT_VOIDSKY_WINGS = buildWingOitPipelines("voidsky_wings", 1.5F, 1F);
+
 	public final RenderPipeline VOIDSKY_WINGS_ZOOM_FAR = beginWingPipeline()
 		.withShaderDefine("WingSpeed", 1.5F)
 		.withShaderDefine("WingEffectScale", 1.5F)
 		.build();
 
+	public final OitPipelineSet OIT_VOIDSKY_WINGS_ZOOM_FAR = buildWingOitPipelines("voidsky_wings_zoom_far", 1.5F, 1.5F);
+
 	public final RenderPipeline VOIDSKY_WINGS_FAST = beginWingPipeline()
 		.withShaderDefine("WingSpeed", 32.0F)
 		.withShaderDefine("WingEffectScale", 1F)
 		.build();
+
+	public final OitPipelineSet OIT_VOIDSKY_WINGS_FAST = buildWingOitPipelines("voidsky_wings_fast", 32.0F, 1F);
+
 	public final RenderPipeline VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR = beginWingPipeline()
 		.withShaderDefine("WingSpeed", 32.0F)
 		.withShaderDefine("WingEffectScale", 6F)
 		.build();
+
+	public final OitPipelineSet OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR = buildWingOitPipelines("voidsky_wings_fast_zoom_very_far", 32.0F, 6F);
 
 	public final RenderPipeline THUNDER_AURORA = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
 		.withLocation(id("pipeline/thunder_aurora"))
@@ -200,22 +219,30 @@ public class Shaders {
 			event.registerPipeline(VOIDSKY);
 			event.registerPipeline(VOIDSKY_ENTITY);
 			event.registerPipeline(VOIDSKY_WINGS);
+			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS);
+			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_ZOOM_FAR);
+			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST);
+			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR);
 			event.registerPipeline(THUNDER_AURORA);
 			event.registerPipeline(SHROUD_RIFT);
 		});
 	}
 
 	private RenderPipeline.Builder beginWingPipeline() {
-		return RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+		return RenderPipeline.builder(WING_SNIPPET)
 			.withLocation(id("pipeline/voidsky_wings"))
-			.withVertexShader(id("core/voidsky/wings"))
-			.withFragmentShader(id("core/voidsky/wings"))
-			.withBindGroupLayout(BindGroupLayouts.SAMPLER0_SAMPLER1)
-			.withCull(false)
 			.withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-			.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
-			.withPrimitiveTopology(PrimitiveTopology.QUADS)
 			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
+	}
+
+	private OitPipelineSet buildWingOitPipelines(String name, float speed, float effectScale) {
+		return OitPipelineSet.builder(
+			id(name),
+			RenderPipeline.builder(WING_SNIPPET)
+				.withShaderDefine("OIT_ADDITIVE")
+				.withShaderDefine("WingSpeed", speed)
+				.withShaderDefine("WingEffectScale", effectScale)
+		).build();
 	}
 
 	private Identifier id(String path) {
