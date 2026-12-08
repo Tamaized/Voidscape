@@ -1,4 +1,4 @@
-// 26.3	2026-12-07T12:18:23.6043146	Registries for Reloadable (voidscape[0]): [voidscape]
+// 26.3	2026-12-07T22:15:05.4099203	Registries for Reloadable (voidscape[0]): [voidscape]
 0f173e82cf605674a537c427311b4ab90222552f data/voidscape/advancement/astral.json
 8cb06c138d512bd9803e797652e9a5e3403434a5 data/voidscape/advancement/astral_crystal.json
 2a831a42d7b7cd521240edf4680fc56ba023d78d data/voidscape/advancement/axiom_gear.json
@@ -215,7 +215,7 @@ ca204e97664bbbb14cfb1edaf318308fe5b5cd20 data/voidscape/loot_table/blocks/thunde
 5fcaf2457fb0fca86187daef89abd64dd685d280 data/voidscape/loot_table/blocks/very_drippy_dripstone.json
 a624077a62c4d309f88d8ff8f755edcd31659b51 data/voidscape/loot_table/blocks/voidic_crystal_block.json
 37be284befed76e3ea68ae4d13ba01b5039d4999 data/voidscape/loot_table/blocks/voidic_crystal_ore.json
-9de70bdfb10f6a9c7c7fceac931c45a4ee5dc1fb data/voidscape/loot_table/chests/structures/charred.json
+fd8f54d9cdac3386c691fbe7fc0a6a7f0008f5d7 data/voidscape/loot_table/chests/structures/charred.json
 f5b8d3c19fa68e95f7518ef92f38e6751aa4f2d0 data/voidscape/loot_table/entities/anti_bolt.json
 b02a21a24bd7bd27d778e36a6348bf3ba216ed39 data/voidscape/loot_table/entities/corrupted_pawn.json
 aadd68887d1da4e9a55f1e5ba15a34d0bde08ec4 data/voidscape/loot_table/entities/entropic_rift.json

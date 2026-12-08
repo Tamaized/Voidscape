@@ -28,7 +28,7 @@
           "name": "voidscape:ethereal_essence"
         }
       ],
-      "rolls": 4
+      "rolls": 1
     },
     {
       "entries": [
@@ -47,6 +47,10 @@
         {
           "type": "minecraft:item",
           "name": "minecraft:netherite_upgrade_smithing_template"
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 6
         }
       ],
       "rolls": 1
@@ -90,7 +94,11 @@
           "name": "minecraft:iron_ingot"
         }
       ],
-      "rolls": 6
+      "rolls": {
+        "type": "minecraft:uniform",
+        "max": 2,
+        "min": 1
+      }
     }
   ],
   "random_sequence": "voidscape:chests/structures/charred"

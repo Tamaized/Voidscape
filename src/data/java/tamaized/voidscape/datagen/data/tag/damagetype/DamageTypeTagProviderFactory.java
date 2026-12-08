@@ -11,6 +11,7 @@ import tamaized.datagenutil.data.tag.ExposedTagProvider;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.datagen.bootstrap.RegistryProvider;
 
+import java.util.Comparator;
 import java.util.List;
 
 @Component
@@ -31,7 +32,9 @@ public class DamageTypeTagProviderFactory {
 		) {
 			@Override
 			protected void addTags(HolderLookup.Provider provider) {
-				factories.forEach(f -> f.make(this, provider));
+				factories.stream()
+					.sorted(Comparator.comparing(f -> f.getClass().getName()))
+					.forEach(f -> f.make(this, provider));
 			}
 		};
 	}
