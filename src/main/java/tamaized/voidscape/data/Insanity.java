@@ -217,6 +217,13 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 			defuseRate = decrementInfusion;
 			dirty = true;
 		}
+		if (!parent.level().isClientSide() && parent instanceof LivingEntity living) {
+			boolean hasAura = living.hasEffect(effects.AURA);
+			if (aura != hasAura) {
+				aura = hasAura;
+				dirty = true;
+			}
+		}
 		if (levelUtil.isInVoidDimension(parent.level()) && !parent.isSpectator()) {
 			paranoia += calcParanoiaRate(parent) / 20F;
 			if (defuseRate <= 0)
@@ -244,9 +251,6 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 		if (parent instanceof LivingEntity living) {
 			if (!infusionImmune)
 				calculateEffects(living);
-			if (!living.level().isClientSide()) {
-				aura = living.hasEffect(effects.AURA);
-			}
 			if (aura)
 				handleAura(living);
 		}
