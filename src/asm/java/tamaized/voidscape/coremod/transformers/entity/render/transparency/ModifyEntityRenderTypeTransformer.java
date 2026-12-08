@@ -26,7 +26,8 @@ public class ModifyEntityRenderTypeTransformer extends SimpleMethodProcessor {
 			.findFirst()
 			.ifPresent(instruction -> node.instructions.insert(instruction, ASMUtil.listOf(
 				new VarInsnNode(Opcodes.ALOAD, 1),
-				ASMUtil.invokeClientAsmHook("modifyEntityRenderType", "(ZLnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;)Z")
+				new VarInsnNode(Opcodes.ILOAD, 2),
+				ASMUtil.invokeClientAsmHook("modifyEntityRenderType", "(ZLnet/minecraft/client/renderer/entity/state/LivingEntityRenderState;Z)Z")
 			)));
 	}
 

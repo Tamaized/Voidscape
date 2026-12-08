@@ -39,7 +39,9 @@ public class ClientASMHooks {
 	 * Injection Point:<br>
 	 * {@link LivingEntityRenderer#getRenderType(LivingEntityRenderState, boolean, boolean, boolean)}<br>
 	 */
-	public static boolean modifyEntityRenderType(boolean o, LivingEntityRenderState state) {
+	public static boolean modifyEntityRenderType(boolean o, LivingEntityRenderState state, boolean isBodyVisible) {
+		if (!isBodyVisible)
+			return o;
 		Float value = state.getRenderData(entityLayerRendererRegistration.CONTEXT_KEY_INFUSION);
 		return (value != null && value > 0F) || o;
 	}
