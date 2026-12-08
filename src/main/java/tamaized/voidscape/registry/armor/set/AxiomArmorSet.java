@@ -88,7 +88,6 @@ public class AxiomArmorSet {
 				() -> AttributeData.make(attributes.VOIDIC_RES, AttributeModifier.Operation.ADD_VALUE, 6D, EquipmentSlotGroup.FEET),
 				() -> AttributeData.make(attributes.VOIDIC_INFUSION_RES, AttributeModifier.Operation.ADD_VALUE, 0.225D, EquipmentSlotGroup.FEET),
 				() -> AttributeData.make(attributes.VOIDIC_PARANOIA_RES, AttributeModifier.Operation.ADD_VALUE, 0.25D, EquipmentSlotGroup.FEET),
-				() -> AttributeData.make(attributes.VOIDIC_VISIBILITY, AttributeModifier.Operation.ADD_VALUE, 0.35D, EquipmentSlotGroup.FEET),
 				() -> AttributeData.make(stack -> stack.getOrDefault(itemComponents.DRACONIC, false), Attributes.MAX_HEALTH, attributes.getDraconicHealthId(EquipmentSlot.FEET), AttributeModifier.Operation.ADD_VALUE, 6D, EquipmentSlotGroup.FEET)
 			),
 			TOOLTIP
