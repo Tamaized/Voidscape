@@ -66,6 +66,14 @@ public class Shaders {
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.buildSnippet();
 
+	private final RenderPipeline.Snippet AURORA_SNIPPET = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+		.withVertexShader(id("core/aurora/aurora"))
+		.withFragmentShader(id("core/aurora/aurora"))
+		.withBindGroupLayout(BindGroupLayout.builder().withUniform(AURORA_UNIFORM, UniformType.UNIFORM_BUFFER).build())
+		.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
+		.withPrimitiveTopology(PrimitiveTopology.QUADS)
+		.buildSnippet();
+
 	public final RenderPipeline POSITION_COLOR =RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/position_color"))
 		.withVertexShader("core/position_color")
@@ -189,16 +197,16 @@ public class Shaders {
 
 	public final OitPipelineSet OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR = buildWingOitPipelines("voidsky_wings_fast_zoom_very_far", 32.0F, 6F);
 
-	public final RenderPipeline THUNDER_AURORA = RenderPipeline.builder(RenderPipelines.MATRICES_FOG_SNIPPET, RenderPipelines.GLOBALS_SNIPPET)
+	public final RenderPipeline THUNDER_AURORA = RenderPipeline.builder(AURORA_SNIPPET)
 		.withLocation(id("pipeline/thunder_aurora"))
-		.withVertexShader(id("core/aurora/aurora"))
-		.withFragmentShader(id("core/aurora/aurora"))
-		.withBindGroupLayout(BindGroupLayout.builder().withUniform(AURORA_UNIFORM, UniformType.UNIFORM_BUFFER).build())
 		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
 		.build();
+
+	public final OitPipelineSet OIT_THUNDER_AURORA = OitPipelineSet.builder(
+		id("thunder_aurora"),
+		RenderPipeline.builder(AURORA_SNIPPET)
+	).build();
 
 	public final RenderPipeline SHROUD_RIFT = beginRiftPipeline()
 		.withLocation(id("pipeline/shroud_rift"))
@@ -232,6 +240,7 @@ public class Shaders {
 			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST);
 			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR);
 			event.registerPipeline(THUNDER_AURORA);
+			event.registerOitPipelineSet(OIT_THUNDER_AURORA);
 			event.registerPipeline(SHROUD_RIFT);
 			event.registerOitPipelineSet(OIT_SHROUD_RIFT);
 			event.registerPipeline(ENTROPIC_RIFT);

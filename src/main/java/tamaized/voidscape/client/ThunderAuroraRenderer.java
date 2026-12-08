@@ -3,7 +3,9 @@ package tamaized.voidscape.client;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
+import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
@@ -20,6 +22,7 @@ import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.client.shader.ShaderRenderer;
+import tamaized.voidscape.client.shader.Shaders;
 import tamaized.voidscape.registry.ModBiomes;
 import tamaized.voidscape.util.ByteBufferBuilderFactory;
 
@@ -34,6 +37,10 @@ public class ThunderAuroraRenderer {
 	@Autowired
 	@RequiresDist(Dist.CLIENT)
 	private ShaderRenderer shaderRenderer;
+
+	@Autowired
+	@RequiresDist(Dist.CLIENT)
+	private Shaders shaders;
 
 	@Autowired
 	@RequiresDist(Dist.CLIENT)
@@ -79,24 +86,35 @@ public class ThunderAuroraRenderer {
 				}
 			}
 		});
-		bus.addListener(RenderLevelStageEvent.AfterWeather.class, event -> {
-			Minecraft mc = Minecraft.getInstance();
-			if (mc.level == null)
-				return;
+		bus.addListener(RenderLevelStageEvent.AfterWeather.class, event -> drawAurora(
+			event.getLevelRenderState().cameraRenderState.pos,
+			event.getRenderPass(),
+			shaders.THUNDER_AURORA
+		));
+		bus.addListener(RenderLevelStageEvent.OitTranslucent.class, event -> drawAurora(
+			event.getLevelRenderState().cameraRenderState.pos,
+			event.getRenderPass(),
+			shaders.OIT_THUNDER_AURORA.getPipeline(event.getOitStage())
+		));
+	}
 
-			if (aurora > 0 || lastAurora > 0) {
-				Vec3 pos = event.getLevelRenderState().cameraRenderState.pos;
-				float alpha = Mth.lerp(mc.getDeltaTracker().getGameTimeDeltaTicks(), lastAurora, aurora) / 60F * 0.5F;
-				shaderRenderer.drawAurora(
-					event.getRenderPass(),
-					new Vector4f(1F, 1F, 1F, alpha),
-					Mth.abs((int) mc.level.getBiomeManager().biomeZoomSeed),
-					(float) pos.x(),
-					(float) pos.y(),
-					(float) pos.z()
-				);
-			}
-		});
+	private void drawAurora(Vec3 cameraPos, RenderPass pass, RenderPipeline pipeline) {
+		Minecraft mc = Minecraft.getInstance();
+		if (mc.level == null)
+			return;
+
+		if (aurora > 0 || lastAurora > 0) {
+			float alpha = Mth.lerp(mc.getDeltaTracker().getGameTimeDeltaTicks(), lastAurora, aurora) / 60F * 0.5F;
+			shaderRenderer.drawAurora(
+				pass,
+				pipeline,
+				new Vector4f(1F, 1F, 1F, alpha),
+				Mth.abs((int) mc.level.getBiomeManager().biomeZoomSeed),
+				(float) cameraPos.x(),
+				(float) cameraPos.y(),
+				(float) cameraPos.z()
+			);
+		}
 	}
 
 }

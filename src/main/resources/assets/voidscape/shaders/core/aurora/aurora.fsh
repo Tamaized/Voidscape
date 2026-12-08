@@ -4,6 +4,7 @@
 #include <minecraft:dynamictransforms.glsl>
 #include <minecraft:fog.glsl>
 #include <minecraft:globals.glsl>
+#include <minecraft:oit.glsl>
 #include <voidscape:open_simplex2.glsl>
 
 layout(std140) uniform VoidscapeAurora {
@@ -11,7 +12,9 @@ layout(std140) uniform VoidscapeAurora {
     vec3 PositionContext;
 };
 
+#ifndef OIT_ALPHA_ONLY
 layout(location = 0) out vec4 fragColor;
+#endif
 
 layout(location = 0) in vec4 pixelPos;
 layout(location = 1) in vec4 vertexColor;
@@ -68,7 +71,7 @@ void main() {
     vec4 color = vec4(0.45 + colorNoise * 0.6, 0.55 - colorNoise * 0.75, 1.0 - colorNoise * 0.25, noise);
     float fogFade = 1.0 - linear_fog_value(length(pixelPos.xz / 2.75), FogRenderDistanceStart, FogRenderDistanceEnd);
     float fogDistance = length(pixelPos.xz / 2.5);
-    fragColor = apply_fog(
+    vec4 foggedColor = apply_fog(
         vec4(vertexColor.rgb * ColorModulator.rgb * color.rgb, vertexColor.a * ColorModulator.a * color.a * fogFade),
         fogDistance,
         fogDistance,
@@ -78,4 +81,12 @@ void main() {
         FogRenderDistanceEnd,
         FogColor
     );
+
+    #ifdef OIT_ALPHA_ONLY
+    executeAlphaOnlyPhase(gl_FragCoord.z, foggedColor.a);
+    #elif defined(OIT_ACCUMULATE)
+    fragColor = sampleColorForAccumulation(foggedColor);
+    #else
+    fragColor = foggedColor;
+    #endif
 }

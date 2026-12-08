@@ -104,11 +104,11 @@ public class ShaderRenderer {
 		RenderSystem.getSequentialBuffer(auroraTopology).requestIndexCount(auroraIndexCount);
 	}
 
-	public void drawAurora(RenderPass pass, Vector4fc colorModulator, int seed, float x, float y, float z) {
+	public void drawAurora(RenderPass pass, RenderPipeline pipeline, Vector4fc colorModulator, int seed, float x, float y, float z) {
 		if (auroraVertexBuffer == null || auroraTopology == null)
 			return;
 		RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(auroraTopology);
-		pass.setPipeline(RenderSystem.getCompiledPipeline(shaders.THUNDER_AURORA));
+		pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
 		RenderSystem.bindDefaultUniforms(pass);
 		pass.setUniform("DynamicTransforms", writeTransform(colorModulator));
 		pass.setUniform(shaders.AURORA_UNIFORM, auroraStorage.get().writeData(new AuroraUniform(seed, x, y, z)));
