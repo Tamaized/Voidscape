@@ -24,7 +24,7 @@ public class CharredStructureSetBootstrap extends StructureSetBootstrapHolder {
 		return new StructureSet(
 			parent.get().orElseThrow(),
 			new RandomSpreadStructurePlacement(
-				5, 2, RandomSpreadType.LINEAR, 21916695
+				10, 4, RandomSpreadType.LINEAR, 21916695
 			)
 		);
     }

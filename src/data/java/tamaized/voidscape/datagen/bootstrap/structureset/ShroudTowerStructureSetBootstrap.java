@@ -24,7 +24,7 @@ public class ShroudTowerStructureSetBootstrap extends StructureSetBootstrapHolde
 		return new StructureSet(
 			parent.get().orElseThrow(),
 			new RandomSpreadStructurePlacement(
-				10, 4, RandomSpreadType.LINEAR, 21916696
+				20, 8, RandomSpreadType.LINEAR, 21916696
 			)
 		);
     }

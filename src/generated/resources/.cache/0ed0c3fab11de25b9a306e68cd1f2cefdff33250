@@ -1,4 +1,4 @@
-// 26.3	2026-12-07T11:59:54.5384461	Registries for World (voidscape[0]): [voidscape]
+// 26.3	2026-12-07T21:51:57.4850693	Registries for World (voidscape[0]): [voidscape]
 80751452a92a6050e2d65828904bdfb838e67434 data/voidscape/damage_type/voidic.json
 3f50af22cd67ab1c5b3bb388c509f77040a453c8 data/voidscape/dimension/void.json
 67308519c9eb92d8e1e563da69092f83592fd787 data/voidscape/dimension_type/void.json
@@ -88,5 +88,5 @@ e72cff30d35e44f9ed3b751c002ca0aa2e0f6c93 data/voidscape/worldgen/placed_feature/
 4825c28fefb4a8a0fec9c0e30fe288fd32ff020f data/voidscape/worldgen/placed_feature/water.json
 a80a9b98e58ab6871ba68ae4ee51aa753b38f5dc data/voidscape/worldgen/structure/charred.json
 327848c77fc628f07443cd16baf251ab3a9659bc data/voidscape/worldgen/structure/shroud_tower.json
-eb215db8f15fc8115433f3579aaa8068d861abe5 data/voidscape/worldgen/structure_set/charred.json
-c246dcc359671c64c7986ef1dfab0194cb4dd22c data/voidscape/worldgen/structure_set/shroud_tower.json
+b59188a2219bb139ab8803f0bc8a4366de277ccb data/voidscape/worldgen/structure_set/charred.json
+478735d37000efd14462a745038b4475c459e2fc data/voidscape/worldgen/structure_set/shroud_tower.json
