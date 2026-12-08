@@ -100,6 +100,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 	private float paranoia;
 	private float infusion;
 	public float decrementInfusion;
+	private float defuseRate;
 	private boolean aura;
 	private int leapParticles;
 
@@ -212,12 +213,16 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 			}
 			leapParticles--;
 		}
+		if (!parent.level().isClientSide() && defuseRate != decrementInfusion) {
+			defuseRate = decrementInfusion;
+			dirty = true;
+		}
 		if (levelUtil.isInVoidDimension(parent.level()) && !parent.isSpectator()) {
 			paranoia += calcParanoiaRate(parent) / 20F;
-			if (decrementInfusion <= 0)
+			if (defuseRate <= 0)
 				infusion += calcInfusionRate(parent) / 20F;
 			else
-				infusion -= decrementInfusion;
+				infusion -= defuseRate;
 		} else {
 			paranoia = 0;
 			infusion--;
@@ -476,6 +481,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 	public void write(FriendlyByteBuf buffer) {
 		buffer.writeFloat(paranoia);
 		buffer.writeFloat(infusion);
+		buffer.writeFloat(defuseRate);
 		buffer.writeInt(teleportTick);
 		buffer.writeBoolean(aura);
 		buffer.writeInt(leapParticles);
@@ -487,6 +493,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 	public void read(FriendlyByteBuf buffer) {
 		paranoia = buffer.readFloat();
 		infusion = buffer.readFloat();
+		defuseRate = buffer.readFloat();
 		teleportTick = buffer.readInt();
 		aura = buffer.readBoolean();
 		leapParticles = buffer.readInt();
