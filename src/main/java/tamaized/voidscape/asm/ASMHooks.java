@@ -49,6 +49,10 @@ public class ASMHooks {
 		return quiverHandler.useAmmo(result, bow, ammo, shooter);
 	}
 
+	/**
+	 * Injection Point:<br>
+	 * {@link net.minecraft.world.item.ProjectileWeaponItem#useAmmo(ItemStack, ItemStack, LivingEntity, boolean)} <br>
+	 */
 	public static int processAmmoUse(int ammoToUse, ItemStack weapon, LivingEntity holder) {
 		return axiomaticAmmoHandler.processAmmoUse(ammoToUse, weapon, holder);
 	}
