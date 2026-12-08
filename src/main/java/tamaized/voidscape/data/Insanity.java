@@ -292,7 +292,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 
 	private void calculateEffects(LivingEntity parent) {
 		float perc = infusion / MAX_INFUSION;
-		if (parent.tickCount % 20 == 0) {
+		if (!parent.level().isClientSide() && parent.tickCount % 20 == 0) {
 			AttributeInstance attributeMaxHealth = parent.getAttribute(Attributes.MAX_HEALTH);
 			AttributeInstance attributeVoidicAttackDamage = parent.getAttribute(attributes.VOIDIC_DMG);
 			AttributeInstance attributeVoidicResistance = parent.getAttribute(attributes.VOIDIC_RES);
