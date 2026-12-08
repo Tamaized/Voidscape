@@ -149,7 +149,6 @@ public class NullServantEntity extends Monster implements IEthereal {
 
 	@Override
 	protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance p_32136_) {
-		super.populateDefaultEquipmentSlots(random, p_32136_);
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(random.nextBoolean() ? corruptToolSet.CORRUPT_AXE.get() : corruptToolSet.CORRUPT_SWORD.get()));
 	}
 

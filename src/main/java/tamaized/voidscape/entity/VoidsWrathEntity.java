@@ -85,7 +85,6 @@ public class VoidsWrathEntity extends Monster implements IEthereal {
 
 	@Override
 	protected void populateDefaultEquipmentSlots(RandomSource random, DifficultyInstance p_32136_) {
-		super.populateDefaultEquipmentSlots(random, p_32136_);
 		this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(charredToolSet.CHARRED_WARHAMMER.get()));
 	}
 
