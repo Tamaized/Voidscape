@@ -3,6 +3,7 @@ package tamaized.voidscape.client.shader;
 import com.google.common.base.Suppliers;
 import com.mojang.blaze3d.buffers.Std140Builder;
 import com.mojang.blaze3d.buffers.Std140SizeCalculator;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.pipeline.RenderTarget;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.MeshData;
@@ -11,13 +12,14 @@ import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.device.GpuDevice;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+import com.mojang.renderpearl.api.pipeline.RenderPassLayout;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.DynamicGpuData;
 import net.minecraft.client.renderer.DynamicGpuDataStorage;
 import net.minecraft.client.renderer.DynamicGpuDataStorageMapped;
-import net.minecraft.client.renderer.texture.AbstractTexture;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.texture.TextureHandle;
 import net.minecraft.client.renderer.texture.TextureManager;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
@@ -108,7 +110,7 @@ public class ShaderRenderer {
 		if (auroraVertexBuffer == null || auroraTopology == null)
 			return;
 		RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(auroraTopology);
-		pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
+		pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()));
 		RenderSystem.bindDefaultUniforms(pass);
 		pass.setUniform("DynamicTransforms", writeTransform(colorModulator));
 		pass.setUniform(shaders.AURORA_UNIFORM, auroraStorage.get().writeData(new AuroraUniform(seed, x, y, z)));
@@ -127,20 +129,27 @@ public class ShaderRenderer {
 			GpuTextureView colorTextureView = mainRenderTarget.getColorTextureView();
 			if (colorTextureView == null)
 				return;
+			GpuTextureView depthTextureView = pipeline.wantsDepthTexture() ? mainRenderTarget.getDepthTextureView() : null;
+			RenderPassLayout layout = depthTextureView == null ? RenderPassLayouts.COLOR_ONLY : RenderPassLayout.simple(
+				"Voidscape Color + Depth",
+				colorTextureView.texture().getFormat(),
+				depthTextureView.texture().getFormat()
+			);
 			TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-			Map<String, AbstractTexture> resolvedTextures = new HashMap<>(textures.size());
+			Map<String, TextureHandle> resolvedTextures = new HashMap<>(textures.size());
 			textures.forEach((name, location) -> resolvedTextures.put(name, textureManager.getTexture(location)));
 			try (GpuBuffer ownedIndexBuffer = indices == null ? null : device.createBuffer(() -> "Voidscape shader indices", GpuBuffer.USAGE_INDEX, indices);
 				 GpuBuffer vertexBuffer = device.createBuffer(() -> "Voidscape shader vertices", GpuBuffer.USAGE_VERTEX, mesh.vertexBuffer());
 				 RenderPass pass = device.createCommandEncoder().createRenderPass(
 					 () -> pipeline.getLocation().toString(),
+					 layout,
 					 colorTextureView,
 					 Optional.empty(),
-					 pipeline.wantsDepthTexture() ? mainRenderTarget.getDepthTextureView() : null,
+					 depthTextureView,
 					 OptionalDouble.empty())
 			) {
-				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline));
-				resolvedTextures.forEach((name, texture) -> pass.setUniform(name, texture.getTextureView(), texture.getSampler()));
+				pass.setPipeline(RenderSystem.getCompiledPipeline(pipeline, pass.activeSubpass()));
+				resolvedTextures.forEach((name, texture) -> pass.setUniform(name, texture.textureView(), texture.sampler()));
 				RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("DynamicTransforms", transforms);
 				if (uniformName != null && uniform != null)
