@@ -60,7 +60,7 @@
   "entity.voidscape.corrupted_pawn": "腐化走卒",
   "entity.voidscape.corrupted_pawn_tentacle": "腐化走卒触手",
 
-  "fluid_type.voidscape.voidic": "虚空水晶液",
+  "fluid.voidscape.voidic": "虚空水晶液",
   "item.voidscape.voidic_bucket": "虚空水晶液桶",
 
   "block.voidscape.voidic_crystal_ore": "虚空水晶矿石",

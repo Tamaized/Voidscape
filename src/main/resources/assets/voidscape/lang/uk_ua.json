@@ -60,7 +60,7 @@
   "entity.voidscape.corrupted_pawn": "Зіпсований пішак",
   "entity.voidscape.corrupted_pawn_tentacle": "Мацак зіпсованого пішака",
 
-  "fluid_type.voidscape.voidic": "Рідинний порожнявий кристал",
+  "fluid.voidscape.voidic": "Рідинний порожнявий кристал",
   "item.voidscape.voidic_bucket": "Відро рідинного порожнявого кристала",
 
   "block.voidscape.voidic_crystal_ore": "Порожнява кристалічна руда",

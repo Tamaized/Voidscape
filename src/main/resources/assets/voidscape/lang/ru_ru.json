@@ -124,7 +124,7 @@
   "entity.voidscape.null_servant_augment_block": "Блок",
   "entity.voidscape.voidling": "Пустотник",
   "entity.voidscape.voids_wrath": "Гнев пустоты",
-  "fluid_type.voidscape.voidic": "Жидкий пустотный кристалл",
+  "fluid.voidscape.voidic": "Жидкий пустотный кристалл",
   "item.voidscape.astral_axe": "Астральный топор",
   "item.voidscape.astral_boots": "Астральные ботинки",
   "item.voidscape.astral_bow": "Астральный лук",

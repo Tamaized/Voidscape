@@ -121,7 +121,7 @@ public class VeryDrippyDripstoneBlockEntity extends BlockEntity {
 		double d1 = (double) pos.getX() + 0.5 + vec3.x;
 		double d2 = (double) ((float) (pos.getY() + 1) - 0.6875F) - 0.0625;
 		double d3 = (double) pos.getZ() + 0.5 + vec3.z;
-		ParticleOptions particleoptions = fluid.getFluidType().getDripInfo() != null ? fluid.getFluidType().getDripInfo().dripParticle() : ParticleTypes.DRIPPING_DRIPSTONE_WATER;
+		ParticleOptions particleoptions = fluid.getDripInfo() != null ? fluid.getDripInfo().dripParticle() : ParticleTypes.DRIPPING_DRIPSTONE_WATER;
 		if (particleoptions != null)
 			packet.queueParticle(particleoptions, d1, d2, d3, 0, 0, 0);
 		PacketDistributor.sendToPlayersTrackingChunk(level, ChunkPos.containing(pos), packet);

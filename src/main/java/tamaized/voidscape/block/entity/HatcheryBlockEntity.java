@@ -44,7 +44,7 @@ public class HatcheryBlockEntity extends TickableBlockEntity {
 		event.registerBlockEntity(Capabilities.Fluid.BLOCK, blockEntities.HATCHERY.get(), (object, _) -> object.fluids);
 	}
 
-	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 100000, (_, resource) -> resource.is(modFluids.VOIDIC_SOURCE.get()));
+	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 100000, (_, resource) -> resource.is(modFluids.VOIDIC.get()));
 
 	public HatcheryBlockEntity(ModBlockEntities blockEntities, BlockPos pPos, BlockState pBlockState) {
 		super(blockEntities.HATCHERY.get(), pPos, pBlockState);

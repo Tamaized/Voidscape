@@ -8,7 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+import net.neoforged.neoforge.client.extensions.common.IClientFluidExtensions;
 import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import org.joml.Vector4f;
 import tamaized.beanification.Autowired;
@@ -16,7 +16,6 @@ import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.Voidscape;
-import tamaized.voidscape.registry.fluid.ModFluidTypes;
 import tamaized.voidscape.registry.fluid.ModFluids;
 
 @Component
@@ -27,29 +26,24 @@ public class FluidClientExtensions {
 	@RequiresDist(Dist.CLIENT)
 	private ModFluids fluids;
 
-	@Autowired
-	@RequiresDist(Dist.CLIENT)
-	private ModFluidTypes fluidTypes;
-
 	@EventBusPostConstruct
 	private void setup(IEventBus bus) {
 		bus.addListener(RegisterFluidModelsEvent.class, event -> event.register(
+			fluids.VOIDIC,
 			new FluidModel.Unbaked(
 				new Material(Identifier.fromNamespaceAndPath(Voidscape.MODID, "block/fluid/voidic/still")),
 				new Material(Identifier.fromNamespaceAndPath(Voidscape.MODID, "block/fluid/voidic/flowing")),
 				null,
 				null
-			),
-			fluids.VOIDIC_SOURCE,
-			fluids.VOIDIC_FLOWING
+			)
 		));
 
-		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerFluidType(new IClientFluidTypeExtensions() {
+		bus.addListener(RegisterClientExtensionsEvent.class, event -> event.registerFluid(new IClientFluidExtensions() {
 			@Override
 			public void modifyFogColor(Camera camera, float partialTick, ClientLevel level, int renderDistance, float darkenWorldAmount, Vector4f fluidFogColor) {
 				fluidFogColor.set(0.5F, 0F, 1F, fluidFogColor.w);
 			}
-		}, fluidTypes.VOIDIC));
+		}, fluids.VOIDIC.get()));
 	}
 
 }

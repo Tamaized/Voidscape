@@ -7,20 +7,18 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 
-public abstract class VoidicFluid extends BaseFlowingFluid {
+public class VoidicFluid extends BaseFlowingFluid {
 
-    protected VoidicFluid(Properties properties) {
-        super(properties);
+    public VoidicFluid(Properties properties) {
+        super(properties, null);
     }
 
     @Override
-    protected boolean canBeReplacedWith(FluidState fluidstate, BlockGetter reader, BlockPos pos, Fluid fluid, Direction direction) {
-        return fluidstate.getHeight(reader, pos) >= 0.44444445F && fluid != this;
+    protected boolean canBeReplacedWith(FluidState fluidstate, BlockGetter reader, BlockPos pos, FluidState other, Direction direction) {
+        return fluidstate.getHeight(reader, pos) >= 0.44444445F && !other.is(this);
     }
 
     @Override
@@ -39,49 +37,6 @@ public abstract class VoidicFluid extends BaseFlowingFluid {
                 worldIn.playLocalSound(pos.getX(), pos.getY(), pos.getZ(), SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 0.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.15F, false);
             }
         }
-    }
-
-    public static class Flowing extends VoidicFluid {
-
-        public Flowing(Properties properties) {
-            super(properties);
-            registerDefaultState(getStateDefinition().any().setValue(LEVEL, 7));
-        }
-
-        @Override
-		protected void createFluidStateDefinition(StateDefinition.Builder<Fluid, FluidState> builder) {
-            super.createFluidStateDefinition(builder);
-            builder.add(LEVEL);
-        }
-
-        @Override
-		public int getAmount(FluidState state) {
-            return state.getValue(LEVEL);
-        }
-
-        @Override
-		public boolean isSource(FluidState state) {
-            return false;
-        }
-
-    }
-
-    public static class Source extends VoidicFluid {
-
-        public Source(Properties properties) {
-            super(properties);
-        }
-
-        @Override
-		public int getAmount(FluidState state) {
-            return 8;
-        }
-
-        @Override
-		public boolean isSource(FluidState state) {
-            return true;
-        }
-
     }
 
 }

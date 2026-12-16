@@ -51,7 +51,7 @@ public class CoopBlockEntity extends TickableBlockEntity {
 	}
 
 	public final ItemStacksResourceHandler items = new FilteredItemStacksResourceHandler(1, (_, resource) -> resource.is(Items.EGG));
-	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC_SOURCE.get()));
+	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC.get()));
 
 	private final BlockPosDirectionCapabilityCacher<ResourceHandler<ItemResource>> capabilityCache = new BlockPosDirectionCapabilityCacher<>();
 
@@ -90,7 +90,7 @@ public class CoopBlockEntity extends TickableBlockEntity {
 		if (level.hasNeighborSignal(blockPos))
 			return;
 		if (processTick <= 0 && singleResourceCapabilityUtil.amount(fluids) > 0) {
-			if (transactionUtil.executeNegation(transaction -> singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC_SOURCE.get()), 1, transaction), 0))
+			if (transactionUtil.executeNegation(transaction -> singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC.get()), 1, transaction), 0))
 				processTick = 60 + level.getRandom().nextInt(140);
 		} else if (processTick > 0) {
 			processTick--;

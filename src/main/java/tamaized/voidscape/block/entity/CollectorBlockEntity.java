@@ -56,7 +56,7 @@ public class CollectorBlockEntity extends TickableBlockEntity {
 		event.registerBlockEntity(Capabilities.Fluid.BLOCK, blockEntities.COLLECTOR.get(), (object, _) -> object.fluids);
 	}
 
-	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC_SOURCE.get()));
+	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC.get()));
 
 	private final BlockPosDirectionCapabilityCacher<ResourceHandler<ItemResource>> capabilityCache = new BlockPosDirectionCapabilityCacher<>();
 
@@ -85,7 +85,7 @@ public class CollectorBlockEntity extends TickableBlockEntity {
 		if (level.hasNeighborSignal(blockPos))
 			return;
 		if (processTick <= 0 && singleResourceCapabilityUtil.amount(fluids) > 0) {
-			transactionUtil.execute(transaction -> singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC_SOURCE.get()), 1, transaction));
+			transactionUtil.execute(transaction -> singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC.get()), 1, transaction));
 			processTick = 40;
 		} else if (processTick > 0) {
 			processTick--;

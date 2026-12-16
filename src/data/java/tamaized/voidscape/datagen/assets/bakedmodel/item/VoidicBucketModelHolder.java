@@ -44,7 +44,7 @@ public class VoidicBucketModelHolder extends ItemModelHolder {
 					Optional.of(new Material(Identifier.fromNamespaceAndPath("neoforge", "item/mask/bucket_fluid"))),
 					Optional.empty()
 				),
-				fluids.VOIDIC_SOURCE.get(),
+				fluids.VOIDIC.get(),
 				false,
 				true,
 				true

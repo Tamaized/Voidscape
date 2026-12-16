@@ -53,7 +53,7 @@ public class LiquifierBlockEntity extends TickableBlockEntity {
 	}
 
 	public final ItemStacksResourceHandler items = new FilteredItemStacksResourceHandler(1, (_, resource) -> resource.is(materialItems.VOIDIC_CRYSTAL));
-	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC_SOURCE.get()));
+	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC.get()));
 
 	private final BlockPosDirectionCapabilityCacher<ResourceHandler<FluidResource>> capabilityCache = new BlockPosDirectionCapabilityCacher<>();
 
@@ -93,14 +93,14 @@ public class LiquifierBlockEntity extends TickableBlockEntity {
 		if (level.hasNeighborSignal(blockPos))
 			return;
 		tick++;
-		if (singleResourceCapabilityUtil.amount(fluids) <= singleResourceCapabilityUtil.capacity(fluids, FluidResource.of(modFluids.VOIDIC_SOURCE.get())) - 250 &&
+		if (singleResourceCapabilityUtil.amount(fluids) <= singleResourceCapabilityUtil.capacity(fluids, FluidResource.of(modFluids.VOIDIC.get())) - 250 &&
 			singleResourceCapabilityUtil.amount(items) > 0
 		) {
 			processTick++;
 			if (processTick >= 80) {
 				processTick = 0;
 				transactionUtil.run(transaction -> {
-					singleResourceCapabilityUtil.insert(fluids, FluidResource.of(modFluids.VOIDIC_SOURCE.get()), 250, transaction);
+					singleResourceCapabilityUtil.insert(fluids, FluidResource.of(modFluids.VOIDIC.get()), 250, transaction);
 					singleResourceCapabilityUtil.extract(items, ItemResource.of(materialItems.VOIDIC_CRYSTAL.get()), 1, transaction);
 				});
 				level.getEntities(null, new AABB(blockPos).inflate(8D)).stream()
@@ -117,7 +117,7 @@ public class LiquifierBlockEntity extends TickableBlockEntity {
 				if (other != null) {
 					transactionUtil.run(transaction -> {
 						int amount = other.insert(fluids.getResource(0), Math.min(singleResourceCapabilityUtil.amount(fluids), 1000), transaction);
-						singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC_SOURCE.get()), amount, transaction);
+						singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC.get()), amount, transaction);
 					});
 				}
 				if (singleResourceCapabilityUtil.amount(fluids) <= 0)

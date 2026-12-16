@@ -83,7 +83,7 @@ public class LiquifierBlock extends Block implements EntityBlock, BucketPickup {
 	public ItemStack pickupBlock(@Nullable LivingEntity user, LevelAccessor level, BlockPos pos, BlockState state) {
 		BlockEntity be = level.getBlockEntity(pos);
 		if (be instanceof LiquifierBlockEntity entity && singleResourceCapabilityUtil.amount(entity.fluids) >= 1000) {
-			transactionUtil.execute(transaction -> singleResourceCapabilityUtil.extract(entity.fluids, FluidResource.of(fluids.VOIDIC_SOURCE.get()), 1000, transaction));
+			transactionUtil.execute(transaction -> singleResourceCapabilityUtil.extract(entity.fluids, FluidResource.of(fluids.VOIDIC.get()), 1000, transaction));
 			return new ItemStack(buckets.VOIDIC.get());
 		}
 		return ItemStack.EMPTY;
@@ -92,7 +92,7 @@ public class LiquifierBlock extends Block implements EntityBlock, BucketPickup {
 	@Override
 	@Deprecated
 	public Optional<SoundEvent> getPickupSound() {
-		return fluids.VOIDIC_SOURCE.get().getPickupSound();
+		return fluids.VOIDIC.get().getPickupSound();
 	}
 
 }

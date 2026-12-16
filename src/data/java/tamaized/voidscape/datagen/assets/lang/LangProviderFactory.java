@@ -11,7 +11,7 @@ import tamaized.datagenutil.assets.lang.LangProvider;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.registry.*;
 import tamaized.voidscape.registry.fluid.ModFluidBuckets;
-import tamaized.voidscape.registry.fluid.ModFluidTypes;
+import tamaized.voidscape.registry.fluid.ModFluids;
 
 import java.util.List;
 
@@ -28,7 +28,7 @@ public class LangProviderFactory {
 	private ModEntities entities;
 
 	@Autowired
-	private ModFluidTypes fluids;
+	private ModFluids fluids;
 
 	@Autowired
 	private ModFluidBuckets buckets;

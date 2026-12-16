@@ -66,7 +66,7 @@ public class GerminatorBlockEntity extends TickableBlockEntity {
 		event.registerBlockEntity(Capabilities.Fluid.BLOCK, blockEntities.GERMINATOR.get(), (object, _) -> object.fluids);
 	}
 
-	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC_SOURCE.get()));
+	public final FluidStacksResourceHandler fluids = new FilteredFluidStacksResourceHandler(1, 10000, (_, resource) -> resource.is(modFluids.VOIDIC.get()));
 
 	private int processTick;
 
@@ -93,7 +93,7 @@ public class GerminatorBlockEntity extends TickableBlockEntity {
 		if (level.hasNeighborSignal(blockPos))
 			return;
 		if (processTick <= 0 && singleResourceCapabilityUtil.amount(fluids) > 0) {
-			transactionUtil.execute(transaction -> singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC_SOURCE.get()), 1, transaction));
+			transactionUtil.execute(transaction -> singleResourceCapabilityUtil.extract(fluids, FluidResource.of(modFluids.VOIDIC.get()), 1, transaction));
 			processTick = 60;
 		} else if (processTick > 0) {
 			processTick--;
