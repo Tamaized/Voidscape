@@ -11,6 +11,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -110,8 +111,13 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 		super(id);
 	}
 
-	public enum WingType {
-		NORMAL, ARTI, TOXIC, EYES
+	public enum WingType implements StringRepresentable {
+		NORMAL, ARTI, TOXIC, EYES;
+
+		@Override
+		public String getSerializedName() {
+			return name();
+		}
 	}
 
 	public WingType getWingType() {

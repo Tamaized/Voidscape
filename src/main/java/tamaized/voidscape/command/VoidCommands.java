@@ -1,10 +1,10 @@
-package tamaized.voidscape;
+package tamaized.voidscape.command;
 
-import com.mojang.brigadier.arguments.IntegerArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -14,11 +14,11 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.neoforge.server.command.EnumArgument;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.item.PlayerInventoryWrapper;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import tamaized.beanification.Autowired;
+import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.data.Insanity;
 import tamaized.voidscape.registry.ModAttributes;
 import tamaized.voidscape.registry.ModDataAttachments;
@@ -39,6 +39,9 @@ public class VoidCommands {
 
 	@Autowired
 	private ModDataAttachments dataAttachments;
+
+	@Autowired
+	private WingTypeArgument wingTypeArgument;
 
 	private int getArgAsInt(CommandContext<CommandSourceStack> context, String id) {
 		return context.getArgument(id, Integer.class);
@@ -142,21 +145,21 @@ public class VoidCommands {
 						})))
 				.then(Commands.literal("set")
 					.then(Commands.literal("infusion")
-						.then(Commands.argument("amount", IntegerArgumentType.integer(0))
+						.then(Commands.argument("amount", IntegerArgument.integer(0))
 							.executes(context -> {
 								Player me = context.getSource().getPlayerOrException();
 								me.getData(dataAttachments.INSANITY).setInfusion(getArgAsInt(context, "amount"));
 								return 0;
 							})))
 					.then(Commands.literal("paranoia")
-						.then(Commands.argument("amount", IntegerArgumentType.integer(0))
+						.then(Commands.argument("amount", IntegerArgument.integer(0))
 							.executes(context -> {
 								Player me = context.getSource().getPlayerOrException();
 								me.getData(dataAttachments.INSANITY).setParanoia(getArgAsInt(context, "amount"));
 								return 0;
 							}))))
 				.then(Commands.literal("wing")
-					.then(Commands.argument("type", EnumArgument.enumArgument(Insanity.WingType.class))
+					.then(Commands.argument("type", wingTypeArgument.toBrigadier())
 						.executes(context -> {
 							Player me = context.getSource().getPlayerOrException();
 							me.getData(dataAttachments.INSANITY).setWingType(context.getArgument("type", Insanity.WingType.class));
