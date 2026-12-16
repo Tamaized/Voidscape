@@ -1,8 +1,9 @@
 package tamaized.voidscape.client.particle;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.client.renderer.RenderPipelines;
+import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
 import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -26,7 +27,11 @@ public class AxiomSparkRenderer {
 
 	private final RenderType renderType = RenderType.create(
 		Identifier.fromNamespaceAndPath(Voidscape.MODID, "axiom_spark").toString(),
-		RenderSetup.builder(RenderPipelines.LIGHTNING).setOitPipelines(RenderPipelines.OIT_LIGHTNING).sortOnUpload().createRenderSetup()
+		RenderSetup.builder(
+				stage -> RenderPipelines.additiveVisualEffect(new RenderPipelines.AdditiveVisualEffectParameters(PrimitiveTopology.QUADS, stage))
+			)
+			.sortOnUpload()
+			.createRenderSetup()
 	);
 	private final LightningBoltRenderer.Style style = new LightningBoltRenderer.Style.Builder(
 		ARGB.color(0.3F, 0x65B3C0)
