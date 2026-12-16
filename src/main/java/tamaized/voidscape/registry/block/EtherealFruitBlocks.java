@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -27,7 +27,7 @@ public class EtherealFruitBlocks {
 	public final DeferredHolder<Block, Block> VOID = RegUtil.register(Registries.BLOCK, "ethereal_fruit_void",
 		(id) -> new EtherealPlantBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.noCollision()
 			.instabreak()
@@ -45,7 +45,7 @@ public class EtherealFruitBlocks {
 	public final DeferredHolder<Block, Block> NULL = RegUtil.register(Registries.BLOCK, "ethereal_fruit_null",
 		(id) -> new EtherealPlantBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.mapColor(MapColor.COLOR_LIGHT_GRAY)
 			.noCollision()
 			.instabreak()
@@ -63,7 +63,7 @@ public class EtherealFruitBlocks {
 	public final DeferredHolder<Block, Block> OVERWORLD = RegUtil.register(Registries.BLOCK, "ethereal_fruit_overworld",
 		(id) -> new EtherealPlantBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.mapColor(MapColor.COLOR_CYAN)
 			.noCollision()
 			.instabreak()
@@ -81,7 +81,7 @@ public class EtherealFruitBlocks {
 	public final DeferredHolder<Block, Block> NETHER = RegUtil.register(Registries.BLOCK, "ethereal_fruit_nether",
 		(id) -> new EtherealPlantBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.mapColor(MapColor.COLOR_RED)
 			.noCollision()
 			.instabreak()
@@ -99,7 +99,7 @@ public class EtherealFruitBlocks {
 	public final DeferredHolder<Block, Block> END = RegUtil.register(Registries.BLOCK, "ethereal_fruit_end",
 		(id) -> new EtherealPlantBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.CROP)
+			.sound(BlockSoundSets.CROP)
 			.mapColor(MapColor.COLOR_PINK)
 			.noCollision()
 			.instabreak()

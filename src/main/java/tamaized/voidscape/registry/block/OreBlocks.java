@@ -6,7 +6,7 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -30,7 +30,7 @@ public class OreBlocks {
 			Blocks.BEDROCK::defaultBlockState,
 			Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-				.sound(SoundType.STONE)
+				.sound(BlockSoundSets.STONE)
 				.mapColor(MapColor.COLOR_BLACK)
 				.strength(3F, 3600000.0F)
 				.requiresCorrectToolForDrops()
@@ -46,7 +46,7 @@ public class OreBlocks {
 	public final DeferredHolder<Block, Block> TITANITE_ORE = RegUtil.register(Registries.BLOCK, "titanite_ore",
 		(id) -> new VerySlowIncorrectToolHarvestBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_GOLD_ORE)
+			.sound(BlockSoundSets.NETHER_GOLD_ORE)
 			.mapColor(MapColor.COLOR_LIGHT_GREEN)
 			.strength(4F, 1200.0F)
 			.requiresCorrectToolForDrops()
@@ -62,7 +62,7 @@ public class OreBlocks {
 	public final DeferredHolder<Block, Block> FLESH_ORE = RegUtil.register(Registries.BLOCK, "flesh_ore",
 		(id) -> new VerySlowIncorrectToolHarvestBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.HONEY_BLOCK)
+			.sound(BlockSoundSets.HONEY_BLOCK)
 			.mapColor(MapColor.COLOR_ORANGE)
 			.strength(4F, 1200.0F)
 			.requiresCorrectToolForDrops()
@@ -78,7 +78,7 @@ public class OreBlocks {
 	public final DeferredHolder<Block, Block> STRANGE_ORE = RegUtil.register(Registries.BLOCK, "strange_ore",
 		(id) -> new VerySlowIncorrectToolHarvestBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_PINK)
 			.strength(4F, 1200.0F)
 			.requiresCorrectToolForDrops()
@@ -94,7 +94,7 @@ public class OreBlocks {
 	public final DeferredHolder<Block, Block> CRACKED_ASTRALROCK = RegUtil.register(Registries.BLOCK, "cracked_astralrock",
 		(id) -> new VerySlowIncorrectToolHarvestBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_BLACK)
 			.strength(4F, 1200.0F)
 			.requiresCorrectToolForDrops()

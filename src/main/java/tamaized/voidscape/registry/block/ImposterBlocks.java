@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import tamaized.beanification.Autowired;
@@ -22,7 +22,7 @@ public class ImposterBlocks {
 	public final DeferredHolder<Block, Block> FRAGILE_VOIDIC_CRYSTAL_BLOCK = RegUtil.register(Registries.BLOCK, "fragile_voidic_crystal_block",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.strength(3F, 1200.0F)
 			.noLootTable()

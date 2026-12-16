@@ -6,7 +6,7 @@ import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import tamaized.beanification.Autowired;
@@ -34,7 +34,7 @@ public class SpireBlocks {
 		(id) -> new LightningAttractorBlock.Builder<>(() -> EntityTypes.LIGHTNING_BOLT).build(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
 			.randomTicks()
-			.sound(SoundType.STONE)
+			.sound(BlockSoundSets.STONE)
 			.mapColor(MapColor.COLOR_BLACK)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()
@@ -56,7 +56,7 @@ public class SpireBlocks {
 			.build(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
 				.randomTicks()
-				.sound(SoundType.STONE)
+				.sound(BlockSoundSets.STONE)
 				.mapColor(MapColor.COLOR_BLACK)
 				.strength(-1.0F, 3600000.0F)
 				.noLootTable()
@@ -78,7 +78,7 @@ public class SpireBlocks {
 			.build(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
 				.randomTicks()
-				.sound(SoundType.STONE)
+				.sound(BlockSoundSets.STONE)
 				.mapColor(MapColor.COLOR_BLACK)
 				.strength(-1.0F, 3600000.0F)
 				.noLootTable()

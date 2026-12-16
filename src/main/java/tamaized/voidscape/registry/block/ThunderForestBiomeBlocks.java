@@ -8,6 +8,7 @@ import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.BlockSetType;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
@@ -38,7 +39,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_NYLIUM = RegUtil.register(Registries.BLOCK, "thunder_nylium",
 		(id) -> new ThunderNyliumBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NYLIUM)
+			.sound(BlockSoundSets.NYLIUM)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()
@@ -56,7 +57,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_ROOTS = RegUtil.register(Registries.BLOCK, "thunder_roots",
 		(id) -> new NetherRootsBlock(TAG_THUNDER_ROOTS_SUPPORTS, BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.ROOTS)
+			.sound(BlockSoundSets.ROOTS)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.noCollision()
 			.instabreak()
@@ -91,7 +92,7 @@ public class ThunderForestBiomeBlocks {
 			TAG_THUNDER_FUNGUS_SUPPORTS,
 			BlockBehaviour.Properties.of()
 				.setId(ResourceKey.create(Registries.BLOCK, id))
-				.sound(SoundType.FUNGUS)
+				.sound(BlockSoundSets.FUNGUS)
 				.mapColor(MapColor.COLOR_PURPLE)
 				.noCollision()
 				.instabreak()
@@ -118,7 +119,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_WART = RegUtil.register(Registries.BLOCK, "thunder_wart",
 		(id) -> new Block(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.WART_BLOCK)
+			.sound(BlockSoundSets.WART_BLOCK)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.strength(1.0F)
 		)
@@ -130,7 +131,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, GrowingPlantHeadBlock> THUNDER_VINES = RegUtil.register(Registries.BLOCK, "thunder_vines",
 		(id) -> new WeepingVinesBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.WEEPING_VINES)
+			.sound(BlockSoundSets.WEEPING_VINES)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.randomTicks()
 			.noCollision()
@@ -146,7 +147,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_VINES_PLANT = RegUtil.register(Registries.BLOCK, "thunder_vines_plant",
 		(id) -> new WeepingVinesPlantBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.WEEPING_VINES)
+			.sound(BlockSoundSets.WEEPING_VINES)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.randomTicks()
 			.noCollision()
@@ -166,7 +167,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_STEM = RegUtil.register(Registries.BLOCK, "thunder_stem",
 		(id) -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.STEM)
+			.sound(BlockSoundSets.STEM)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F)
@@ -179,7 +180,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_STEM_STRIPPED = RegUtil.register(Registries.BLOCK, "thunder_stem_stripped",
 		(id) -> new RotatedPillarBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.STEM)
+			.sound(BlockSoundSets.STEM)
 			.mapColor(MapColor.COLOR_CYAN)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F)
@@ -192,7 +193,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_HYPHAE = RegUtil.register(Registries.BLOCK, "thunder_hyphae",
 		(id) -> new Block(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.STEM)
+			.sound(BlockSoundSets.STEM)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F)
@@ -205,7 +206,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_HYPHAE_STRIPPED = RegUtil.register(Registries.BLOCK, "thunder_hyphae_stripped",
 		(id) -> new Block(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.STEM)
+			.sound(BlockSoundSets.STEM)
 			.mapColor(MapColor.COLOR_CYAN)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F)
@@ -216,12 +217,11 @@ public class ThunderForestBiomeBlocks {
 	);
 
 	public final BlockSetType THUNDER_SET = new BlockSetType(
-		Identifier.fromNamespaceAndPath(Voidscape.MODID, "thunder").toString(),
 		true,
 		true,
 		true,
 		BlockSetType.PressurePlateSensitivity.EVERYTHING,
-		SoundType.NETHER_WOOD,
+		BlockSoundSets.NETHER_WOOD,
 		SoundEvents.NETHER_WOOD_DOOR_CLOSE,
 		SoundEvents.NETHER_WOOD_DOOR_OPEN,
 		SoundEvents.NETHER_WOOD_TRAPDOOR_CLOSE,
@@ -231,12 +231,12 @@ public class ThunderForestBiomeBlocks {
 		SoundEvents.NETHER_WOOD_BUTTON_CLICK_OFF,
 		SoundEvents.NETHER_WOOD_BUTTON_CLICK_ON
 	);
-	public final WoodType THUNDER_WOOD_TYPE = WoodType.register(new WoodType(THUNDER_SET.name(), THUNDER_SET));
+	public final WoodType THUNDER_WOOD_TYPE = new WoodType(Identifier.fromNamespaceAndPath(Voidscape.MODID, "thunder").toString(), THUNDER_SET);
 
 	public final DeferredHolder<Block, Block> THUNDER_PLANKS = RegUtil.register(Registries.BLOCK, "thunder_planks",
 		(id) -> new Block(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_WOOD)
+			.sound(BlockSoundSets.NETHER_WOOD)
 			.mapColor(MapColor.COLOR_CYAN)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F, 3.0F)
@@ -249,7 +249,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, StairBlock> THUNDER_STAIRS = RegUtil.register(Registries.BLOCK, "thunder_stairs",
 		(id) -> new StairBlock(THUNDER_PLANKS.get().defaultBlockState(), BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_WOOD)
+			.sound(BlockSoundSets.NETHER_WOOD)
 			.mapColor(MapColor.COLOR_CYAN)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F, 3.0F)
@@ -262,7 +262,7 @@ public class ThunderForestBiomeBlocks {
 	public final DeferredHolder<Block, Block> THUNDER_SLAB = RegUtil.register(Registries.BLOCK, "thunder_slab",
 		(id) -> new SlabBlock(BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_WOOD)
+			.sound(BlockSoundSets.NETHER_WOOD)
 			.mapColor(MapColor.COLOR_CYAN)
 			.instrument(NoteBlockInstrument.BASS)
 			.strength(2.0F, 3.0F)

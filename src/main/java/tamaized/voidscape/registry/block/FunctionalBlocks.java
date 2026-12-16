@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.minecraft.world.level.material.MapColor;
@@ -29,7 +29,7 @@ public class FunctionalBlocks {
 	public final Supplier<PortalBlock> PORTAL = RegUtil.register(Registries.BLOCK, "portal",
 		(id) -> new PortalBlock(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_BLACK)
 			.strength(-1.0F, 3600000.0F)
 			.noOcclusion()
@@ -45,7 +45,7 @@ public class FunctionalBlocks {
 			.forceSolidOn()
 			.instrument(NoteBlockInstrument.BASEDRUM)
 			.noOcclusion()
-			.sound(SoundType.POINTED_DRIPSTONE)
+			.sound(BlockSoundSets.POINTED_DRIPSTONE)
 			.randomTicks()
 			.strength(1.5F, 3.0F)
 			.dynamicShape()

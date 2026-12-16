@@ -5,7 +5,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import tamaized.beanification.Autowired;
@@ -24,7 +24,7 @@ public class NullBiomeBlocks {
 	public final DeferredHolder<Block, Block> NULL_BLACK = RegUtil.register(Registries.BLOCK, "null_black",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_BLACK)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()
@@ -41,7 +41,7 @@ public class NullBiomeBlocks {
 	public final DeferredHolder<Block, Block> NULL_WHITE = RegUtil.register(Registries.BLOCK, "null_white",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_BLACK)
 			.strength(-1.0F, 3600000.0F)
 			.noLootTable()

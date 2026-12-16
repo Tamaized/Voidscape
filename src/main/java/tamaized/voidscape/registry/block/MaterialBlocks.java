@@ -5,8 +5,8 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -26,7 +26,7 @@ public class MaterialBlocks {
 	public final DeferredHolder<Block, Block> VOIDIC_CRYSTAL_BLOCK = RegUtil.register(Registries.BLOCK, "voidic_crystal_block",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.AMETHYST)
+			.sound(BlockSoundSets.AMETHYST_BLOCK)
 			.mapColor(MapColor.COLOR_PURPLE)
 			.strength(3F, 1200.0F)
 			.requiresCorrectToolForDrops()
@@ -42,7 +42,7 @@ public class MaterialBlocks {
 	public final DeferredHolder<Block, Block> CHARRED_BRICK = RegUtil.register(Registries.BLOCK, "charred_brick",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_BRICKS)
+			.sound(BlockSoundSets.NETHER_BRICKS)
 			.mapColor(MapColor.COLOR_BLACK)
 			.strength(3F, 1200.0F)
 			.requiresCorrectToolForDrops()
@@ -58,7 +58,7 @@ public class MaterialBlocks {
 	public final DeferredHolder<Block, Block> FLESH_BLOCK = RegUtil.register(Registries.BLOCK, "flesh_block",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.HONEY_BLOCK)
+			.sound(BlockSoundSets.HONEY_BLOCK)
 			.mapColor(MapColor.COLOR_ORANGE)
 			.strength(2F, 6F)
 		)
@@ -73,7 +73,7 @@ public class MaterialBlocks {
 	public final DeferredHolder<Block, Block> SHROUD_BRICK = RegUtil.register(Registries.BLOCK, "shroud_brick",
 		(id) -> new Block(Block.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_BRICKS)
+			.sound(BlockSoundSets.NETHER_BRICKS)
 			.mapColor(MapColor.COLOR_PINK)
 			.strength(3F, 1200.0F)
 			.requiresCorrectToolForDrops()
@@ -89,7 +89,7 @@ public class MaterialBlocks {
 	public final DeferredHolder<Block, StairBlock> SHROUD_BRICK_STAIRS = RegUtil.register(Registries.BLOCK, SHROUD_BRICK.getId().getPath().concat("_stairs"),
 		(id) -> new StairBlock(SHROUD_BRICK.get().defaultBlockState(), BlockBehaviour.Properties.of()
 			.setId(ResourceKey.create(Registries.BLOCK, id))
-			.sound(SoundType.NETHER_BRICKS)
+			.sound(BlockSoundSets.NETHER_BRICKS)
 			.mapColor(MapColor.COLOR_PINK)
 			.strength(3F, 1200.0F)
 			.requiresCorrectToolForDrops()
