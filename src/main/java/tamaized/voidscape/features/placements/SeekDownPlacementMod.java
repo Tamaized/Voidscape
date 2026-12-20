@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.InclusiveRange;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.levelgen.placement.PlacementContext;
 import net.minecraft.world.level.levelgen.placement.PlacementModifier;
@@ -30,11 +31,16 @@ public record SeekDownPlacementMod(boolean check_below) implements PlacementModi
 		final int y = pos.getY();
 		BlockPos.MutableBlockPos seek = pos.mutable().move(Direction.UP, random.nextInt(15));
 		BlockPos.MutableBlockPos check = seek.mutable().move(Direction.DOWN, 1);
-		while ((check_below ? check : seek).getY() > y && seek.getY() > context.getLevel().getMinY() && context.getLevel().getBlockState(check_below ? check : seek).isAir()) {
+		while ((check_below ? check : seek).getY() > y && seek.getY() > context.level().getMinY() && context.level().getBlockState(check_below ? check : seek).isAir()) {
 			seek.move(Direction.DOWN, 1);
 			check.move(Direction.DOWN, 1);
 		}
 		output.accept(seek);
+	}
+
+	@Override
+	public InclusiveRange<Integer> modifyXzDomain(InclusiveRange<Integer> inputDomain) {
+		return inputDomain;
 	}
 
 }
