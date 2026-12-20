@@ -6,14 +6,10 @@ import net.minecraft.world.damagesource.DamageType;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.datagenutil.data.tag.ExposedTagProvider;
-import tamaized.voidscape.datagen.bootstrap.RegistryProvider;
 import tamaized.voidscape.registry.ModDamageSource;
 
 @Component
 public class NoKnockbackDamageTypeTagProviderFactory implements IDamageTypeTagProviderFactory {
-
-	@Autowired
-	private RegistryProvider registryProvider;
 
 	@Autowired
 	private ModDamageSource damageSource;
