@@ -2,17 +2,14 @@ package tamaized.voidscape.entity;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerBossEvent;
-import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.server.network.ServerPlayerConnection;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Mth;
@@ -381,11 +378,7 @@ public class NullServantEntity extends Monster implements IEthereal {
 
 	@Override
 	protected void playStepSound(BlockPos p_32159_, BlockState p_32160_) {
-		this.playSound(this.getStepSound(), 0.15F, 1.0F);
-	}
-
-	protected SoundEvent getStepSound() {
-		return SoundEvents.AMETHYST_BLOCK_STEP;
+		SoundEvents.AMETHYST_BLOCK.stepSound().ifPresent(sound -> playSound(sound, 0.15F, 1.0F));
 	}
 
 	@Override
