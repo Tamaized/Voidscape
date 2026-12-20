@@ -11,7 +11,7 @@ import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
@@ -66,14 +66,15 @@ public class TurmoilOverlay {
 		}
 	}
 
-	private void renderOverlay(RegisterGuiLayersEvent event) {
-		event.registerAboveAll(Identifier.fromNamespaceAndPath(Voidscape.MODID, "turmoil"), (graphics, delta) -> {
+	private void renderOverlay(RegisterHudLayersEvent event) {
+		event.registerAboveAll(Identifier.fromNamespaceAndPath(Voidscape.MODID, "turmoil"), graphics -> {
 			Level world = Minecraft.getInstance().level;
 			if (world != null && Minecraft.getInstance().player != null) {
 				Insanity data = Minecraft.getInstance().player.getData(dataAttachments.INSANITY);
 				renderParanoia(graphics, data);
 				renderInfusion(graphics, data);
-				float perc = Mth.clamp(Mth.lerp(delta.getGameTimeDeltaPartialTick(false), lastDeltaTick, deltaTick) / 200F, 0F, 1F);
+				float partialTick = Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaPartialTick(false);
+				float perc = Math.clamp(Mth.lerp(partialTick, lastDeltaTick, deltaTick) / 200F, 0F, 1F);
 				if (perc > 0)
 					blitFullscreen(graphics, shaders.OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR, TEXTURE_MASK, ARGB.colorFromFloat(perc, 0F, 0F, 0F));
 			}
@@ -84,10 +85,10 @@ public class TurmoilOverlay {
 		if (insanity.getParanoia() < 500F)
 			return;
 		float perc = (insanity.getParanoia() - 500F) / 90F;
-		perc = Mth.clamp(perc, 0, 1);
+		perc = Math.clamp(perc, 0F, 1F);
 		perc *= 0.25F;
 		float endPerc = (insanity.getParanoia() - 590F) / 10F;
-		endPerc = Mth.clamp(endPerc, 0, 1);
+		endPerc = Math.clamp(endPerc, 0F, 1F);
 		endPerc *= 0.15F;
 		perc += endPerc;
 		blitFullscreen(graphics, shaders.POSITION_TEX_COLOR, TEXTURE_WATCHING_YOU,ARGB.colorFromFloat(perc, 1F, 1F, 1F));
@@ -97,7 +98,7 @@ public class TurmoilOverlay {
 		if (insanity.getInfusion() <= 0)
 			return;
 		float perc = insanity.getInfusion() / 600F;
-		perc = Mth.clamp(perc, 0, 1);
+		perc = Math.clamp(perc, 0F, 1F);
 		blitFullscreen(graphics, shaders.POSITION_TEX_COLOR, TEXTURE_VOIDIC_INFUSION,ARGB.colorFromFloat(perc, 0.4F, 0F, 1F));
 	}
 
