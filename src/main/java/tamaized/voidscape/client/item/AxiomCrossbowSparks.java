@@ -2,8 +2,6 @@ package tamaized.voidscape.client.item;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
-import net.minecraft.client.particle.ParticleRenderType;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ParticleStatus;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
@@ -15,8 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterParticleGroupsEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.client.event.RenderHandEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import org.joml.Vector3f;
@@ -25,10 +21,7 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
-import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.client.particle.AxiomSparkRenderer;
-import tamaized.voidscape.client.particle.ParticleAxiomSpark;
-import tamaized.voidscape.client.particle.ParticleGroupAxiomSpark;
 import tamaized.voidscape.data.AxiomBurst;
 import tamaized.voidscape.registry.ModItemComponents;
 import tamaized.voidscape.registry.ModParticles;
@@ -62,24 +55,12 @@ public class AxiomCrossbowSparks {
 	@RequiresDist(Dist.CLIENT)
 	private AxiomSparkRenderer sparkRenderer;
 
-	private final ParticleRenderType renderType = new ParticleRenderType(Identifier.fromNamespaceAndPath(Voidscape.MODID, "axiom_spark").toString(), "AS");
-
 	private final List<ViewSpark> viewSparks = new ArrayList<>();
 
-	@EventBusPostConstruct
-	private void setup(IEventBus modBus, IEventBus gameBus) {
-		modBus.addListener(this::registerParticleProviders);
-		modBus.addListener(this::registerParticleGroups);
-		gameBus.addListener(this::tick);
-		gameBus.addListener(this::renderHand);
-	}
-
-	private void registerParticleProviders(RegisterParticleProvidersEvent event) {
-		event.registerSpecial(particles.AXIOM_SPARK.get(), new ParticleAxiomSpark.Provider(renderType));
-	}
-
-	private void registerParticleGroups(RegisterParticleGroupsEvent event) {
-		event.register(renderType, ParticleGroupAxiomSpark::new);
+	@EventBusPostConstruct(EventBusPostConstruct.Bus.GAME)
+	private void setup(IEventBus bus) {
+		bus.addListener(this::tick);
+		bus.addListener(this::renderHand);
 	}
 
 	private void tick(PlayerTickEvent.Post event) {
