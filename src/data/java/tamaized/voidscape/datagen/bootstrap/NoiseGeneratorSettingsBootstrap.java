@@ -92,6 +92,7 @@ public class NoiseGeneratorSettingsBootstrap implements IBootstrap {
 						SurfaceRules.state(AetherBlocks.HOLYSTONE.get().defaultBlockState())
 					)
 				));*/
+			surfaceRules.add(MaterialRules.state(Blocks.BEDROCK.defaultBlockState()));
 			VOID = context.register(
 				ResourceKey.create(Registries.NOISE_SETTINGS, dimensions.VOID.identifier()),
 				new NoiseGeneratorSettings(
@@ -99,7 +100,6 @@ public class NoiseGeneratorSettingsBootstrap implements IBootstrap {
 						0,
 						256
 					),
-					Blocks.BEDROCK.defaultBlockState(),
 					Blocks.AIR.defaultBlockState(),
 					new NoiseRouter(
 						DensityFunctions.zero(),
@@ -111,7 +111,7 @@ public class NoiseGeneratorSettingsBootstrap implements IBootstrap {
 						DensityFunctions.zero(),
 						DensityFunctions.mul(
 							DensityFunctions.constant(0.64F),
-							DensityFunctions.interpolated(
+							DensityFunctions.linearUpscale(
 								DensityFunctions.blendDensity(
 									DensityFunctions.lerp(
 										DensityFunctions.yClampedGradient(
