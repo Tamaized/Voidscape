@@ -10,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Entity;
@@ -90,7 +89,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 		Holder.direct(SoundEvents.ZOMBIFIED_PIGLIN_AMBIENT),
 		Holder.direct(SoundEvents.ZOMBIFIED_PIGLIN_ANGRY),
 		Holder.direct(SoundEvents.ZOMBIFIED_PIGLIN_HURT),
-		SoundEvents.CAT_HISS_BABY
+		SoundEvents.BABY_CAT_SOUND_SET.hissSound().orElseThrow()
 	);
 
 	private boolean inPortal;
@@ -164,7 +163,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 				if (teleportTick % 20 == 0) {
 					dirty = true;
 				}
-				teleportTick = Mth.clamp(teleportTick, 0, 200);
+				teleportTick = Math.clamp(teleportTick, 0, 200);
 				if (!pleaseLeavePortal && teleportTick >= 200) {
 					levelUtil.getDimensionForTeleport(parent.level()).flatMap(destLevel -> voidPortalTeleporter.make(parent, destLevel)).ifPresent(parent::teleport);
 				}
@@ -202,7 +201,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 						}
 					}
 				}
-				teleportTick = Mth.clamp(teleportTick, 0, 200);
+				teleportTick = Math.clamp(teleportTick, 0, 200);
 				if (!inVoid && teleportTick >= 200) {
 					levelUtil.getVoidDimension(parent.level()).map(destLevel -> directTeleporter.make(parent, destLevel)).ifPresent(parent::teleport);
 					return;
@@ -241,8 +240,8 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 			infusion--;
 		}
 		decrementInfusion = 0;
-		paranoia = Mth.clamp(paranoia, 0, MAX_PARANOIA);
-		infusion = Mth.clamp(infusion, 0, MAX_INFUSION);
+		paranoia = Math.clamp(paranoia, 0, MAX_PARANOIA);
+		infusion = Math.clamp(infusion, 0, MAX_INFUSION);
 		boolean infusionImmune = parent instanceof ArmorStand || (parent instanceof IEthereal ethereal && ethereal.insanityImmunity());
 		if (infusionImmune) {
 			paranoia = 0;
@@ -441,7 +440,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 
 	public void setInfusion(float amount) {
 		float prev = infusion;
-		infusion = Mth.clamp(amount, 0, MAX_INFUSION);
+		infusion = Math.clamp(amount, 0, MAX_INFUSION);
 		dirty = prev != infusion;
 	}
 
@@ -451,7 +450,7 @@ public class Insanity extends NetworkedDataAttachment implements ValueIOSerializ
 
 	public void setParanoia(float amount) {
 		float prev = paranoia;
-		paranoia = Mth.clamp(amount, 0, MAX_PARANOIA);
+		paranoia = Math.clamp(amount, 0, MAX_PARANOIA);
 		dirty = prev != paranoia;
 	}
 
