@@ -1,5 +1,4 @@
 {
-  "default_block": "minecraft:bedrock",
   "default_fluid": "minecraft:air",
   "disable_mob_generation": false,
   "legacy_random_source": true,
@@ -144,6 +143,10 @@
             }
           ]
         }
+      },
+      {
+        "type": "minecraft:block",
+        "result_state": "minecraft:bedrock"
       }
     ]
   },
@@ -162,9 +165,7 @@
         "type": "minecraft:mul",
         "left": 0.64,
         "right": {
-          "type": "minecraft:interpolated",
-          "cell_size_xz": 2,
-          "cell_size_y": 8,
+          "type": "minecraft:upscale",
           "input": {
             "type": "minecraft:blend_density",
             "input": {
@@ -213,6 +214,18 @@
                 }
               }
             }
+          },
+          "x": {
+            "cell_size": 2,
+            "mode": "interpolate_linear"
+          },
+          "y": {
+            "cell_size": 8,
+            "mode": "interpolate_linear"
+          },
+          "z": {
+            "cell_size": 2,
+            "mode": "interpolate_linear"
           }
         }
       }

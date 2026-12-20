@@ -1,4 +1,4 @@
-// 26.3	2026-12-07T11:59:54.542969	Model Definitions - voidscape
+// 26.4	2026-12-20T13:00:28.4973533	voidscape-global/Model Definitions
 107298a0c124c020254dd11e6fbd39291b041ed3 assets/voidscape/blockstates/antirock.json
 6a4544c91a8c760cb0208cd2305cd961f65eba53 assets/voidscape/blockstates/astralrock.json
 8493c191bde93dc50fd15effdb52911815234118 assets/voidscape/blockstates/charred_brick.json
@@ -170,7 +170,7 @@ dc3f91715537475b80d85bd09a5b31563fd2b052 assets/voidscape/items/titanite_shard.j
 93d57ec4b293da8fcfa877a04cc9b06ce0bfc876 assets/voidscape/items/titanite_tome.json
 eb095d47ca8dae6d9d36a6f9e7b2783a0701f5e9 assets/voidscape/items/titanite_xbow.json
 2b0d85db114861d6ea7d07be309bdce1a8d7c921 assets/voidscape/items/very_drippy_dripstone.json
-44d79e695c9a72f0f1bf1e3e12cd57b76230f4c3 assets/voidscape/items/voidic_bucket.json
+ae69fe7c68dbc4af0c0320539b2e00c4a4d43183 assets/voidscape/items/voidic_bucket.json
 be709ccfb560eff7e7ea63342fb437d5c2d73e96 assets/voidscape/items/voidic_crystal.json
 eed79a9db0393ced5d9f366b7a2b049cfd17f8a2 assets/voidscape/items/voidic_crystal_axe.json
 ab0e34d1599fa3f532dc656a7caed2e7634fdd34 assets/voidscape/items/voidic_crystal_block.json

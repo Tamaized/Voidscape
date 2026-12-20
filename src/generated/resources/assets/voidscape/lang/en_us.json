@@ -141,7 +141,7 @@
   "entity.voidscape.shroud_rift": "Shroud Rift",
   "entity.voidscape.voidling": "Voidling",
   "entity.voidscape.voids_wrath": "Void's Wrath",
-  "fluid_type.voidscape.voidic": "Liquid Voidic Crystal",
+  "fluid.voidscape.voidic": "Liquid Voidic Crystal",
   "item.voidscape.astral_axe": "Astral Axe",
   "item.voidscape.astral_boots": "Astral Boots",
   "item.voidscape.astral_bow": "Astral Bow",

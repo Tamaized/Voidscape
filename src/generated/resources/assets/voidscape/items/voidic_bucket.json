@@ -1,7 +1,7 @@
 {
   "model": {
     "type": "neoforge:fluid_container",
-    "fluid": "voidscape:voidic_source",
+    "fluid": "voidscape:voidic",
     "textures": {
       "base": "minecraft:item/bucket",
       "fluid": "neoforge:item/mask/bucket_fluid"

@@ -1,4 +1,4 @@
-// 26.3	2026-12-07T21:51:57.4850693	Registries for World (voidscape[0]): [voidscape]
+// 26.4	2026-12-20T13:00:28.4933538	voidscape-global/Registries for World (voidscape[0]): [voidscape]
 80751452a92a6050e2d65828904bdfb838e67434 data/voidscape/damage_type/voidic.json
 3f50af22cd67ab1c5b3bb388c509f77040a453c8 data/voidscape/dimension/void.json
 67308519c9eb92d8e1e563da69092f83592fd787 data/voidscape/dimension_type/void.json
@@ -29,7 +29,7 @@ a8335c7cd720f023768dae655dc993c30dc41a1c data/voidscape/worldgen/feature/flesh.j
 452ce7516a5236445445bee2a886fc88171a8660 data/voidscape/worldgen/feature/grass_patch.json
 25bd29d03f2a185680f941c8ba65928b236bc9b0 data/voidscape/worldgen/feature/iron.json
 3b86f6e914dfb8021cb4a3d686edf93d9c8f0bed data/voidscape/worldgen/feature/lapis.json
-09e85c188b42c3fe80b23a80ce2247dea97bfa24 data/voidscape/worldgen/feature/lava.json
+056b37825c072a44ea91a80be9738b44ffaa5d36 data/voidscape/worldgen/feature/lava.json
 d3f6dbb437e93d331c7df3daeb4fa870389cfc78 data/voidscape/worldgen/feature/nether_gold.json
 5787fa4fbf60d1ec4806d26872b78c6048699c9d data/voidscape/worldgen/feature/null_tree.json
 f79a37b0e4a6071d3d3d85d92db4538d61d6e8ea data/voidscape/worldgen/feature/oak_tree.json
@@ -45,8 +45,8 @@ c93c4401cb7a3a8d6c232ed2e7051345df3b5b0e data/voidscape/worldgen/feature/strange
 7228198cb1e3c56780304a590dda3e23ad090f39 data/voidscape/worldgen/feature/thunder_roots.json
 b6f0cb36643147626b17660e16efca274b32db2f data/voidscape/worldgen/feature/thunder_vines.json
 b28023d051038d50debdf612a09f5b1ec23af8c9 data/voidscape/worldgen/feature/titanite.json
-eee3a5596e3ee5d1abbf0a760fcf1ccdde0fba55 data/voidscape/worldgen/feature/water.json
-6c9ffd0591c8a57cb02f2765e927033599306795 data/voidscape/worldgen/noise_settings/void.json
+354f8fbc1408b216a4f681cf119a358cc610471c data/voidscape/worldgen/feature/water.json
+640553a3abb0f2f8fd3c427398db5fc7c0ce5e17 data/voidscape/worldgen/noise_settings/void.json
 26b42bd67eda5942a647a08dc370d7fc8bd3be0e data/voidscape/worldgen/placed_feature/amethyst.json
 3e680d768d7b7931389696dd06d6202d3bcb9386 data/voidscape/worldgen/placed_feature/antispire.json
 09507134b581a47353be3cac4111821766010679 data/voidscape/worldgen/placed_feature/cherry.json
