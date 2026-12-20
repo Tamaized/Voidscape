@@ -2,7 +2,6 @@ package tamaized.voidscape.client.entity.render.layer;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
@@ -58,7 +57,6 @@ public class ShroudWingLayer<T extends HumanoidRenderState, M extends EntityMode
 				ARGB.colorFromFloat(0.25F, 0F, 0F, 0F)
 			);
 
-			boolean improvedTransparency = Minecraft.getInstance().gameRenderer.useImprovedTransparency();
 			Insanity.WingType wingType = state.getRenderData(shroudWingLayerRenderStateExtension.wingType);
 			int defaultColor = 0xFFA4EA;
 			if (wingType == null) {
@@ -79,7 +77,7 @@ public class ShroudWingLayer<T extends HumanoidRenderState, M extends EntityMode
 				poseStack,
 				submitNodeCollector,
 				6,
-				(improvedTransparency ? shroudWingLayerRenderTypes.WINGS_OIT : shroudWingLayerRenderTypes.WINGS).apply(switch (wingType) {
+				shroudWingLayerRenderTypes.WINGS.apply(switch (wingType) {
 					case NORMAL -> ShroudWingLayerRenderTypes.WingVisualType.SKY;
 					case ARTI -> ShroudWingLayerRenderTypes.WingVisualType.ARTI;
 					case TOXIC -> ShroudWingLayerRenderTypes.WingVisualType.TOXIC;
