@@ -29,7 +29,7 @@ public class ModelNullServant<S extends HumanoidRenderState> extends HumanoidMod
 
 	private static final Supplier<RenderType> RENDER_TYPE = Suppliers.memoize(() -> RenderType.create(
 		"entity_solid_voidskyshader",
-		RenderSetup.builder(shaders.VOIDSKY_ENTITY)
+		RenderSetup.nonOitBuilder(shaders.VOIDSKY_ENTITY)
 			.withTexture("Sampler1", AbstractEndPortalRenderer.END_PORTAL_LOCATION)
 			.setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
 			.createRenderSetup()
