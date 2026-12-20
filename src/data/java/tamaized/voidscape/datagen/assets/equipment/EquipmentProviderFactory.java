@@ -2,11 +2,11 @@ package tamaized.voidscape.datagen.assets.equipment;
 
 import net.minecraft.client.data.models.EquipmentAssetProvider;
 import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.data.PackOutput;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.EquipmentAssets;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.Voidscape;
@@ -21,8 +21,8 @@ public class EquipmentProviderFactory {
 	@Autowired
 	private ModArmorMaterials armorMaterials;
 
-	public EquipmentAssetProvider make(GatherDataEvent event) {
-		return new EquipmentAssetProvider(event.getGenerator().getPackOutput()) {
+	public EquipmentAssetProvider make(PackOutput output) {
+		return new EquipmentAssetProvider(output) {
 
 			@Override
 			protected void registerModels(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> output) {

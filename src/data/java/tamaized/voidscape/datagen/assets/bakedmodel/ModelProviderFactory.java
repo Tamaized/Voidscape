@@ -3,12 +3,11 @@ package tamaized.voidscape.datagen.assets.bakedmodel;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.ModelProvider;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.minecraft.data.PackOutput;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.datagenutil.assets.bakedmodel.block.BlockModelProviderFactory;
 import tamaized.datagenutil.assets.bakedmodel.item.ItemModelProviderFactory;
-import tamaized.voidscape.Voidscape;
 
 @Component
 public class ModelProviderFactory {
@@ -19,11 +18,8 @@ public class ModelProviderFactory {
 	@Autowired
 	private ItemModelProviderFactory itemModelProviderFactory;
 
-	public ModelProvider make(GatherDataEvent event) {
-		return new ModelProvider(
-			event.getGenerator().getPackOutput(),
-			Voidscape.MODID
-		) {
+	public ModelProvider make(PackOutput output) {
+		return new ModelProvider(output) {
 			@Override
 			protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
 				blockModelProviderFactory.make(blockModels);

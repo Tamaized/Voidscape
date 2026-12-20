@@ -24,10 +24,10 @@ public class AssetsGenerator {
 	private EquipmentProviderFactory equipmentProviderFactory;
 
 	public void generate(GatherDataEvent.Client event) {
-		event.getGenerator().addProvider(true, modelProviderFactory.make(event));
-		event.getGenerator().addProvider(true, langProviderFactory.make(event));
-		event.getGenerator().addProvider(true, particleProviderFactory.make(event));
-		event.getGenerator().addProvider(true, equipmentProviderFactory.make(event));
+		event.addProvider(modelProviderFactory::make);
+		event.addProvider(langProviderFactory::make);
+		event.addProvider(particleProviderFactory::make);
+		event.addProvider(equipmentProviderFactory::make);
 	}
 
 }

@@ -1,14 +1,13 @@
 package tamaized.voidscape.datagen.assets.lang;
 
+import net.minecraft.data.PackOutput;
 import net.minecraft.locale.Language;
 import net.neoforged.neoforge.common.data.LanguageProvider;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.Directory;
 import tamaized.datagenutil.assets.lang.ExtendedLangProvider;
 import tamaized.datagenutil.assets.lang.LangProvider;
-import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.registry.*;
 import tamaized.voidscape.registry.fluid.ModFluidBuckets;
 import tamaized.voidscape.registry.fluid.ModFluids;
@@ -48,13 +47,8 @@ public class LangProviderFactory {
 	@Directory(LangProvider.class)
 	private List<LangProvider> langProviders;
 
-	public LanguageProvider make(GatherDataEvent event) {
-		return new ExtendedLangProvider(
-			event.getGenerator().getPackOutput(),
-			Voidscape.MODID,
-			Language.DEFAULT,
-			langProviders
-		) {
+	public LanguageProvider make(PackOutput output) {
+		return new ExtendedLangProvider(output, Language.DEFAULT, langProviders) {
 			@Override
 			protected void addAdditionalTranslations() {
 				addCreativeTab("Voidscape");
