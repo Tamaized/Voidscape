@@ -27,7 +27,7 @@ public class ModEntities {
 			makeCastedBuilder(VoidlingEntity.class, VoidlingEntity::new, MobCategory.MONSTER)
 				.notInPeaceful()
 				.sized(0.7F, 0.5F)
-				.setTrackingRange(256)
+				.clientTrackingRange(256)
 				.fireImmune()
 		)
 	);
@@ -39,7 +39,7 @@ public class ModEntities {
 			ResourceKey.create(Registries.ENTITY_TYPE, key),
 			makeCastedBuilder(CorruptedPawnEntity.class, CorruptedPawnEntity::new, MobCategory.MONSTER)
 				.sized(2.5F, 2.5F)
-				.setTrackingRange(256)
+				.clientTrackingRange(256)
 				.fireImmune()
 		)
 	);
@@ -85,7 +85,7 @@ public class ModEntities {
 			makeCastedBuilder(NullServantEntity.class, NullServantEntity::new, MobCategory.MONSTER)
 				.notInPeaceful()
 				.sized(0.6F, 1.95F)
-				.setTrackingRange(256)
+				.clientTrackingRange(256)
 				.fireImmune()
 		)
 	);
@@ -120,7 +120,7 @@ public class ModEntities {
 			makeCastedBuilder(VoidsWrathEntity.class, VoidsWrathEntity::new, MobCategory.MONSTER)
 				.notInPeaceful()
 				.sized(0.9F, 2.0F)
-				.setTrackingRange(256)
+				.clientTrackingRange(256)
 				.fireImmune()
 		)
 	);
@@ -188,9 +188,8 @@ public class ModEntities {
 	private <E extends Entity> EntityType.Builder<E> makeBuilder(EntityType.EntityFactory<E> factory, MobCategory classification) {
 		return EntityType.Builder.of(factory, classification)
 			.sized(0.6F, 1.8F)
-			.setTrackingRange(80)
-			.setUpdateInterval(3)
-			.setShouldReceiveVelocityUpdates(true);
+			.clientTrackingRange(80)
+			.updateInterval(3);
 	}
 
 	@EventBusPostConstruct
