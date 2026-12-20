@@ -6,7 +6,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.util.ARGB;
-import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.connector.fml.RequiresDist;
@@ -29,7 +28,7 @@ public class ClientASMHooks {
 		Float value = state.getRenderData(entityLayerRendererRegistration.CONTEXT_KEY_INFUSION);
 		if (value == null || value <= 0F)
 			return color;
-		int alpha = (int) (Math.min(Mth.clamp(1F - value / 600F, 0F, 1F) * 255F, ARGB.alpha(color)));
+		int alpha = (int) (Math.min(Math.clamp(1F - value / 600F, 0F, 1F) * 255F, ARGB.alpha(color)));
 		return ARGB.color(alpha, color);
 	}
 

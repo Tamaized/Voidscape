@@ -151,7 +151,7 @@ public class ModelVoidsWrath<S extends HumanoidRenderState> extends EntityModel<
 			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.rightArm, this.leftArm, state.maxCrossbowChargeDuration, state.ticksUsingItem, true);
 			case CROSSBOW_HOLD -> AnimationUtils.animateCrossbowHold(this.rightArm, this.leftArm, this.head, true);
 			case SPYGLASS -> {
-				this.rightArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (state.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+				rightArm.xRot = Math.clamp(head.xRot - 1.9198622F - (state.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
 				this.rightArm.yRot = this.head.yRot - 0.2617994F;
 			}
 			default -> {
@@ -183,7 +183,7 @@ public class ModelVoidsWrath<S extends HumanoidRenderState> extends EntityModel<
 			case CROSSBOW_CHARGE -> AnimationUtils.animateCrossbowCharge(this.rightArm, this.leftArm, state.maxCrossbowChargeDuration, state.ticksUsingItem, false);
 			case CROSSBOW_HOLD -> AnimationUtils.animateCrossbowHold(this.rightArm, this.leftArm, this.head, false);
 			case SPYGLASS -> {
-				this.leftArm.xRot = Mth.clamp(this.head.xRot - 1.9198622F - (state.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
+				leftArm.xRot = Math.clamp(head.xRot - 1.9198622F - (state.isCrouching ? 0.2617994F : 0.0F), -2.4F, 3.3F);
 				this.leftArm.yRot = this.head.yRot + 0.2617994F;
 			}
 			default -> {

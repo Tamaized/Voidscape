@@ -73,7 +73,7 @@ public class ParticleSpellCloud extends SingleQuadParticle {
 
 	@Override
 	public void extract(QuadParticleRenderState particleTypeRenderState, Camera camera, float partialTickTime) {
-		alpha = Math.min(Mth.clamp(age, 0, 20) / 20F, Mth.clamp(lifetime - age, 0, 20) / 20F);
+		alpha = Math.min(Math.clamp(age, 0, 20) / 20F, Math.clamp(lifetime - age, 0, 20) / 20F);
 		Quaternionf rotation = new Quaternionf(camera.rotation());
 		if (this.roll != 0.0F) {
 			rotation.rotateZ(Mth.lerp(partialTickTime, this.oRoll, this.roll));

@@ -1,7 +1,6 @@
 package tamaized.voidscape.client.event;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.util.Mth;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.ViewportEvent;
@@ -32,7 +31,7 @@ public class FogColorHandler {
 				event.setGreen(0.03F);
 				event.setBlue(0.05F);
 				if (Minecraft.getInstance().player != null)
-					event.setRed(Mth.clamp(Minecraft.getInstance().player.getData(dataAttachments.INSANITY).getParanoia() / 1200F, 0.04F, 1F));
+					event.setRed(Math.clamp(Minecraft.getInstance().player.getData(dataAttachments.INSANITY).getParanoia() / 1200F, 0.04F, 1F));
 			}
 		});
 	}
