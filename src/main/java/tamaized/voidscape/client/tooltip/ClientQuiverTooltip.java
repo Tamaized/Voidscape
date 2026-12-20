@@ -2,8 +2,8 @@ package tamaized.voidscape.client.tooltip;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import tamaized.voidscape.data.QuiverContents;
@@ -47,12 +47,7 @@ public class ClientQuiverTooltip implements ClientTooltipComponent {
 
 	private void extractSlot(int x, int y, int slotIndex, Font font, GuiGraphicsExtractor graphics) {
 		boolean hasHighlight = slotIndex == 0 && !this.contents.isEmpty();
-		graphics.blitSprite(
-			RenderPipelines.GUI_TEXTURED,
-			hasHighlight ? SLOT_HIGHLIGHT_BACK_SPRITE : SLOT_BACKGROUND_SPRITE,
-			x, y,
-			SLOT_SIZE, SLOT_SIZE
-		);
+		graphics.blitSprite(GuiPipeline.TEXTURED, hasHighlight ? SLOT_HIGHLIGHT_BACK_SPRITE : SLOT_BACKGROUND_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
 
 		if (slotIndex < this.contents.view().size()) {
 			ItemStack stack = this.contents.view().get(slotIndex);
@@ -61,7 +56,7 @@ public class ClientQuiverTooltip implements ClientTooltipComponent {
 		}
 
 		if (hasHighlight) {
-			graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
+			graphics.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_FRONT_SPRITE, x, y, SLOT_SIZE, SLOT_SIZE);
 		}
 	}
 
