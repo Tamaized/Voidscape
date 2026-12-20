@@ -33,7 +33,7 @@ public class QuiverScrollHandler {
 		bus.addListener(ScreenEvent.MouseScrolled.Pre.class, event -> {
 			if (!(event.getScreen() instanceof AbstractContainerScreen<?> screen))
 				return;
-			Slot slot = screen.getHoveredSlot();
+			Slot slot = screen.getRawHoveredSlot();
 			if (slot == null)
 				return;
 			ItemStack stack = slot.getItem();
