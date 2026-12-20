@@ -2,13 +2,13 @@ package tamaized.voidscape.command;
 
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandPermissionLevels;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.IntegerArgument;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.permissions.Permissions;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
@@ -79,7 +79,7 @@ public class VoidCommands {
 	public LiteralArgumentBuilder<CommandSourceStack> factory() {
 		return LiteralArgumentBuilder.<CommandSourceStack>literal("voidscape")
 			.then(Commands.literal("debug")
-				.requires(cs -> cs.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
+				.requires(Commands.hasPermission(CommandPermissionLevels.LEVEL_GAMEMASTERS))
 				.then(Commands.literal("dev-clear-inventory-and-effects")
 					.executes(context -> {
 						Player me = context.getSource().getPlayerOrException();
