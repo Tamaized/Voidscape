@@ -1,11 +1,11 @@
 package tamaized.voidscape.client;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.BufferBuilder;
 import com.mojang.blaze3d.vertex.ByteBufferBuilder;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.renderpearl.api.commands.RenderPass;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Mth;
@@ -63,7 +63,7 @@ public class ThunderAuroraRenderer {
 					aurora++;
 				else
 					aurora--;
-				aurora = Mth.clamp(aurora, 0, 60);
+				aurora = Math.clamp(aurora, 0, 60);
 			} else {
 				aurora = 0;
 			}
@@ -89,27 +89,23 @@ public class ThunderAuroraRenderer {
 		bus.addListener(RenderLevelStageEvent.AfterWeather.class, event -> drawAurora(
 			event.getLevelRenderState().cameraRenderState.pos,
 			event.getRenderPass(),
-			shaders.THUNDER_AURORA
+			shaders.thunderAurora(null)
 		));
 		bus.addListener(RenderLevelStageEvent.OitTranslucent.class, event -> drawAurora(
 			event.getLevelRenderState().cameraRenderState.pos,
 			event.getRenderPass(),
-			shaders.OIT_THUNDER_AURORA.getPipeline(event.getOitStage())
+			shaders.thunderAurora(event.getOitStage())
 		));
 	}
 
 	private void drawAurora(Vec3 cameraPos, RenderPass pass, RenderPipeline pipeline) {
-		Minecraft mc = Minecraft.getInstance();
-		if (mc.level == null)
-			return;
-
 		if (aurora > 0 || lastAurora > 0) {
-			float alpha = Mth.lerp(mc.getDeltaTracker().getGameTimeDeltaTicks(), lastAurora, aurora) / 60F * 0.5F;
+			float alpha = Mth.lerp(Minecraft.getInstance().getDeltaTracker().getGameTimeDeltaTicks(), lastAurora, aurora) / 60F * 0.5F;
 			shaderRenderer.drawAurora(
 				pass,
 				pipeline,
 				new Vector4f(1F, 1F, 1F, alpha),
-				Mth.abs((int) mc.level.getBiomeManager().biomeZoomSeed),
+				0,
 				(float) cameraPos.x(),
 				(float) cameraPos.y(),
 				(float) cameraPos.z()
