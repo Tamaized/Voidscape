@@ -17,9 +17,9 @@ import net.minecraft.world.level.LevelHeightAccessor;
 import net.minecraft.world.level.StructureManager;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.FeatureSorter;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.ChunkGenerator;
 import net.minecraft.world.level.levelgen.GenerationStep;
@@ -85,7 +85,7 @@ public class VoidChunkGenerator extends NoiseBasedChunkGenerator {
 			int j = list.size();
 			Registry<PlacedFeature> featureRegistry = level.registryAccess().lookupOrThrow(Registries.PLACED_FEATURE);
 			FeaturePlacer placer = new FeaturePlacer(level, this);
-			BiomeResolver biomeResolver = biomeSource.createCachingResolver(level.getLevel().getChunkSource().randomState());
+			NoiseBiomeResolver biomeResolver = biomeSource.createCachingResolver(level.getLevel().getChunkSource().randomState());
 			int k = Math.max(GenerationStep.Decoration.values().length, j);
 
 			for (int l = 0; l < k; ++l) {
