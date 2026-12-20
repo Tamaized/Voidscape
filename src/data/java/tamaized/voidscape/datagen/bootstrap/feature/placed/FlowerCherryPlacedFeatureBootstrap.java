@@ -11,7 +11,7 @@ import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.voidscape.datagen.util.PlacementModUtil;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
-import tamaized.voidscape.features.placements.UnderBlockPlacementMod;
+import tamaized.voidscape.features.placements.UnderBlockPlacementFilter;
 
 import java.util.List;
 
@@ -35,7 +35,7 @@ public class FlowerCherryPlacedFeatureBootstrap extends PlacedFeatureBootstrapHo
 			List.of(
 				CountPlacement.of(12),
 				new SeekDownPlacementMod(true),
-				new UnderBlockPlacementMod(Blocks.CHERRY_LEAVES.defaultBlockState()),
+				new UnderBlockPlacementFilter(Blocks.CHERRY_LEAVES.defaultBlockState()),
 				BiomeFilter.biome()
 			)
 		);

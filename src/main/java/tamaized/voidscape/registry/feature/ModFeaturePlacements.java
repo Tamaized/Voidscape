@@ -6,7 +6,7 @@ import tamaized.beanification.Component;
 import tamaized.regutil.RegUtil;
 import tamaized.voidscape.features.placements.RandomYPlacementMod;
 import tamaized.voidscape.features.placements.SeekDownPlacementMod;
-import tamaized.voidscape.features.placements.UnderBlockPlacementMod;
+import tamaized.voidscape.features.placements.UnderBlockPlacementFilter;
 
 import java.util.function.Supplier;
 
@@ -17,6 +17,6 @@ public class ModFeaturePlacements {
 
 	public final Supplier<MapCodec<SeekDownPlacementMod>> SEEK_DOWN = RegUtil.register(Registries.PLACEMENT_MODIFIER_TYPE, "seek", () -> SeekDownPlacementMod.CODEC);
 
-	public final Supplier<MapCodec<UnderBlockPlacementMod>> UNDER_BLOCK = RegUtil.register(Registries.PLACEMENT_MODIFIER_TYPE, "under_block", () -> UnderBlockPlacementMod.CODEC);
+	public final Supplier<MapCodec<UnderBlockPlacementFilter>> UNDER_BLOCK = RegUtil.register(Registries.PLACEMENT_MODIFIER_TYPE, "under_block", () -> UnderBlockPlacementFilter.CODEC);
 
 }
