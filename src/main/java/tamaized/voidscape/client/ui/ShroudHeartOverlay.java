@@ -2,8 +2,8 @@ package tamaized.voidscape.client.ui;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Hud;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -12,8 +12,8 @@ import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
-import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
+import net.neoforged.neoforge.client.event.RegisterHudLayersEvent;
+import net.neoforged.neoforge.client.gui.VanillaHudLayers;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
@@ -41,13 +41,13 @@ public class ShroudHeartOverlay {
 		modBus.addListener(this::registerLayer);
 	}
 
-	private void registerLayer(RegisterGuiLayersEvent event) {
+	private void registerLayer(RegisterHudLayersEvent event) {
 		event.registerBelow(
-			VanillaGuiLayers.PLAYER_HEALTH,
+			VanillaHudLayers.PLAYER_HEALTH,
 			Identifier.fromNamespaceAndPath(Voidscape.MODID, "shroud_hearts_anchor"),
-			(graphics, _) -> heartsLineBase = graphics.guiHeight() - Minecraft.getInstance().gui.hud.leftHeight
+			graphics -> heartsLineBase = graphics.guiHeight() - Minecraft.getInstance().gui.hud.leftHeight
 		);
-		event.registerAbove(VanillaGuiLayers.PLAYER_HEALTH, Identifier.fromNamespaceAndPath(Voidscape.MODID, "shroud_hearts"), (graphics, _) -> {
+		event.registerAbove(VanillaHudLayers.PLAYER_HEALTH, Identifier.fromNamespaceAndPath(Voidscape.MODID, "shroud_hearts"), graphics -> {
 			Minecraft minecraft = Minecraft.getInstance();
 			Player player = minecraft.player;
 			if (minecraft.level == null || player == null || minecraft.gameMode == null || !minecraft.gameMode.canHurtPlayer() || minecraft.gui.hud.isHidden())
@@ -82,7 +82,7 @@ public class ShroudHeartOverlay {
 			if (containerIndex < healthContainerCount && containerIndex == heartOffsetIndex)
 				yo -= 2;
 			if (containerIndex < shroudHearts)
-				graphics.blitSprite(RenderPipelines.GUI_TEXTURED, SPRITE_SHROUD_HEART, xo - 4, yo - 3, 16, 16);
+				graphics.blitSprite(GuiPipeline.TEXTURED, SPRITE_SHROUD_HEART, xo - 4, yo - 3, 16, 16);
 		}
 	}
 
