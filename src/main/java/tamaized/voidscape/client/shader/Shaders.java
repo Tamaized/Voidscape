@@ -1,40 +1,37 @@
 package tamaized.voidscape.client.shader;
 
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
-import com.mojang.renderpearl.api.GpuFormat;
 import com.mojang.renderpearl.api.pipeline.BindGroupLayout;
 import com.mojang.renderpearl.api.pipeline.BlendFunction;
 import com.mojang.renderpearl.api.pipeline.ColorTargetState;
 import com.mojang.renderpearl.api.pipeline.CompareOp;
 import com.mojang.renderpearl.api.pipeline.DepthStencilState;
 import com.mojang.renderpearl.api.pipeline.PrimitiveTopology;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import com.mojang.renderpearl.api.pipeline.UniformType;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.BindGroupLayouts;
-import net.minecraft.client.renderer.RenderPipelines;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
+import net.minecraft.client.renderer.RenderPassLayouts;
+import net.minecraft.client.renderer.oit.OitStage;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.RegisterRenderPipelinesEvent;
-import net.neoforged.neoforge.client.stencil.StencilOperation;
-import net.neoforged.neoforge.client.stencil.StencilPerFaceTest;
-import net.neoforged.neoforge.client.stencil.StencilTest;
+import org.jspecify.annotations.Nullable;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
 import tamaized.beanification.connector.fml.RequiresDist;
 import tamaized.voidscape.Voidscape;
 
-import java.util.Optional;
+import java.util.function.Function;
+import java.util.function.Supplier;
 
 @Component
 @RequiresDist(Dist.CLIENT)
 public class Shaders {
 
-	public final String ALPHA_UNIFORM = "VoidscapeAlpha";
 	public final String AURORA_UNIFORM = "VoidscapeAurora";
-
-	private final int STENCIL_INDEX = 10;
 
 	private final RenderPipeline.Snippet MATRICES_PROJECTION_SNIPPET = RenderPipeline.builder(RenderPipelines.GLOBALS_SNIPPET)
 		.withBindGroupLayout(BindGroupLayouts.PROJECTION)
@@ -74,16 +71,7 @@ public class Shaders {
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
 		.buildSnippet();
 
-	public final RenderPipeline POSITION_COLOR =RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
-		.withLocation(id("pipeline/position_color"))
-		.withVertexShader("core/position_color")
-		.withFragmentShader("core/position_color")
-		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.build();
-
-	public final RenderPipeline POSITION_TEX_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+	public final GuiPipeline POSITION_TEX_COLOR = GuiPipeline.of(() -> RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/position_tex_color"))
 		.withVertexShader("core/position_tex_color")
 		.withFragmentShader("core/position_tex_color")
@@ -92,61 +80,17 @@ public class Shaders {
 		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
 		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(DepthStencilState.DEFAULT)
-		.build();
+		.build());
 
-	public final RenderPipeline POSITION_TEX_COLOR_NO_DEPTH_WRITE = RenderPipeline.builder(POSITION_TEX_COLOR_SNIPPET)
-		.withLocation(id("pipeline/position_tex_color_no_depth_write"))
-		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-		.build();
-
-	public final OitPipelineSet OIT_POSITION_TEX_COLOR_NO_DEPTH_WRITE = OitPipelineSet.builder(
-		id("position_tex_color_no_depth_write"),
-		RenderPipeline.builder(POSITION_TEX_COLOR_SNIPPET)
-	).build();
-
-	public final RenderPipeline STENCIL_ZERO_POS_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
-		.withLocation(id("pipeline/stencil_zero_pos_color"))
-		.withVertexShader("core/position_color")
-		.withFragmentShader("core/position_color")
-		.withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_NONE))
-		.withVertexBinding(0, DefaultVertexFormat.POSITION_COLOR)
-		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false, 0F, 0F, new StencilTest(
-			new StencilPerFaceTest(StencilOperation.REPLACE, StencilOperation.REPLACE, StencilOperation.REPLACE, CompareOp.ALWAYS_PASS),
-			0xFF,
-			0xFF,
-			0
-		)))
-		.build();
-
-	public final RenderPipeline OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
+	public final GuiPipeline OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR = GuiPipeline.of(() -> RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/optimal_alpha_lessthan_pos_tex_color"))
 		.withVertexShader(id("core/optimal_alpha/pos_tex_color"))
 		.withFragmentShader(id("core/optimal_alpha/pos_tex_color"))
 		.withBindGroupLayout(BindGroupLayouts.SAMPLER0)
-		.withBindGroupLayout(BindGroupLayout.builder().withUniform(ALPHA_UNIFORM, UniformType.UNIFORM_BUFFER).build())
-		.withColorTargetState(new ColorTargetState(Optional.empty(), GpuFormat.RGBA8_UNORM, ColorTargetState.WRITE_NONE))
+		.withColorTargetState(ColorTargetState.DEFAULT)
 		.withVertexBinding(0, DefaultVertexFormat.POSITION_TEX_COLOR)
 		.withPrimitiveTopology(PrimitiveTopology.QUADS)
-		.withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false, 0F, 0F, new StencilTest(
-			new StencilPerFaceTest(StencilOperation.KEEP, StencilOperation.KEEP, StencilOperation.REPLACE, CompareOp.ALWAYS_PASS),
-			0xFF,
-			0xFF,
-			STENCIL_INDEX
-		)))
-		.build();
-
-	public final RenderPipeline STENCIL_MASKED_GUI = RenderPipeline.builder(RenderPipelines.GUI_SNIPPET)
-		.withLocation(id("pipeline/stencil_masked_gui"))
-		.withDepthStencilState(new DepthStencilState(CompareOp.ALWAYS_PASS, false, 0F, 0F, new StencilTest(
-			new StencilPerFaceTest(StencilOperation.KEEP, StencilOperation.KEEP, StencilOperation.KEEP, CompareOp.EQUAL),
-			0xFF,
-			0x00,
-			STENCIL_INDEX
-		)))
-		.build();
+		.build());
 
 	public final RenderPipeline VOIDSKY = RenderPipeline.builder(MATRICES_PROJECTION_SNIPPET)
 		.withLocation(id("pipeline/voidsky"))
@@ -169,113 +113,91 @@ public class Shaders {
 		.withDepthStencilState(DepthStencilState.DEFAULT)
 		.build();
 
-	public final RenderPipeline VOIDSKY_WINGS = beginWingPipeline()
-		.withShaderDefine("WingSpeed", 1.5F)
-		.withShaderDefine("WingEffectScale", 1F)
-		.build();
-
-	public final OitPipelineSet OIT_VOIDSKY_WINGS = buildWingOitPipelines("voidsky_wings", 1.5F, 1F);
-
-	public final RenderPipeline VOIDSKY_WINGS_ZOOM_FAR = beginWingPipeline()
-		.withShaderDefine("WingSpeed", 1.5F)
-		.withShaderDefine("WingEffectScale", 1.5F)
-		.build();
-
-	public final OitPipelineSet OIT_VOIDSKY_WINGS_ZOOM_FAR = buildWingOitPipelines("voidsky_wings_zoom_far", 1.5F, 1.5F);
-
-	public final RenderPipeline VOIDSKY_WINGS_FAST = beginWingPipeline()
-		.withShaderDefine("WingSpeed", 32.0F)
-		.withShaderDefine("WingEffectScale", 1F)
-		.build();
-
-	public final OitPipelineSet OIT_VOIDSKY_WINGS_FAST = buildWingOitPipelines("voidsky_wings_fast", 32.0F, 1F);
-
-	public final RenderPipeline VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR = beginWingPipeline()
-		.withShaderDefine("WingSpeed", 32.0F)
-		.withShaderDefine("WingEffectScale", 6F)
-		.build();
-
-	public final OitPipelineSet OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR = buildWingOitPipelines("voidsky_wings_fast_zoom_very_far", 32.0F, 6F);
-
-	public final RenderPipeline THUNDER_AURORA = RenderPipeline.builder(AURORA_SNIPPET)
-		.withLocation(id("pipeline/thunder_aurora"))
-		.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-		.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false))
-		.build();
-
-	public final OitPipelineSet OIT_THUNDER_AURORA = OitPipelineSet.builder(
-		id("thunder_aurora"),
-		RenderPipeline.builder(AURORA_SNIPPET)
-	).build();
-
-	public final RenderPipeline SHROUD_RIFT = beginRiftPipeline()
-		.withLocation(id("pipeline/shroud_rift"))
-		.withFragmentShader(id("core/shroud_rift/rift"))
-		.build();
-
-	public final OitPipelineSet OIT_SHROUD_RIFT = buildRiftOitPipelines("shroud_rift", "core/shroud_rift/rift");
-
-	public final RenderPipeline ENTROPIC_RIFT = beginRiftPipeline()
-		.withLocation(id("pipeline/entropic_rift"))
-		.withFragmentShader(id("core/shroud_rift/rift_red"))
-		.build();
-
-	public final OitPipelineSet OIT_ENTROPIC_RIFT = buildRiftOitPipelines("entropic_rift", "core/shroud_rift/rift_red");
-
 	@EventBusPostConstruct
 	private void init(IEventBus bus) {
 		bus.addListener(RegisterRenderPipelinesEvent.class, event -> {
-			event.registerPipeline(POSITION_COLOR);
-			event.registerPipeline(POSITION_TEX_COLOR);
-			event.registerPipeline(POSITION_TEX_COLOR_NO_DEPTH_WRITE);
-			event.registerOitPipelineSet(OIT_POSITION_TEX_COLOR_NO_DEPTH_WRITE);
-			event.registerPipeline(STENCIL_ZERO_POS_COLOR);
-			event.registerPipeline(OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR);
-			event.registerPipeline(STENCIL_MASKED_GUI);
-			event.registerPipeline(VOIDSKY);
-			event.registerPipeline(VOIDSKY_ENTITY);
-			event.registerPipeline(VOIDSKY_WINGS);
-			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS);
-			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_ZOOM_FAR);
-			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST);
-			event.registerOitPipelineSet(OIT_VOIDSKY_WINGS_FAST_ZOOM_VERY_FAR);
-			event.registerPipeline(THUNDER_AURORA);
-			event.registerOitPipelineSet(OIT_THUNDER_AURORA);
-			event.registerPipeline(SHROUD_RIFT);
-			event.registerOitPipelineSet(OIT_SHROUD_RIFT);
-			event.registerPipeline(ENTROPIC_RIFT);
-			event.registerOitPipelineSet(OIT_ENTROPIC_RIFT);
+			event.registerStaticPipeline(POSITION_TEX_COLOR.pipeline(), RenderPassLayouts.COLOR_ONLY);
+			event.registerStaticPipeline(OPTIMAL_ALPHA_LESSTHAN_POS_TEX_COLOR.pipeline(), RenderPassLayouts.COLOR_ONLY);
+			event.registerStaticPipeline(VOIDSKY, RenderPassLayouts.COLOR_ONLY);
+			event.registerStaticPipeline(VOIDSKY_ENTITY, RenderPassLayouts.COLOR_DEPTH);
+			event.registerDynamicPipelines((registrar, _) -> {
+				registerOitPipeline(registrar, this::positionTexColorNoDepthWrite);
+				registerOitPipeline(registrar, this::voidskyWings);
+				registerOitPipeline(registrar, this::voidskyWingsZoomFar);
+				registerOitPipeline(registrar, this::voidskyWingsFast);
+				registerOitPipeline(registrar, this::voidskyWingsFastZoomVeryFar);
+				registerOitPipeline(registrar, this::thunderAurora);
+				registerOitPipeline(registrar, this::shroudRift);
+				registerOitPipeline(registrar, this::entropicRift);
+			});
 		});
 	}
 
-	private RenderPipeline.Builder beginWingPipeline() {
-		return RenderPipeline.builder(WING_SNIPPET)
-			.withLocation(id("pipeline/voidsky_wings"))
-			.withColorTargetState(new ColorTargetState(BlendFunction.ADDITIVE))
-			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
+	private void registerOitPipeline(RegisterRenderPipelinesEvent.DynamicPipelineRegistrar registrar, Function<@Nullable OitStage, RenderPipeline> pipeline) {
+		registrar.register(pipeline.apply(null), RenderPassLayouts.COLOR_DEPTH);
+		registrar.registerOit(pipeline);
 	}
 
-	private OitPipelineSet buildWingOitPipelines(String name, float speed, float effectScale) {
-		return OitPipelineSet.builder(
-			id(name),
-			RenderPipeline.builder(WING_SNIPPET)
-				.withShaderDefine("OIT_ADDITIVE")
-				.withShaderDefine("WingSpeed", speed)
-				.withShaderDefine("WingEffectScale", effectScale)
-		).build();
+	public RenderPipeline positionTexColorNoDepthWrite(@Nullable OitStage stage) {
+		return oitPipeline("position_tex_color_no_depth_write", stage, false, () -> RenderPipeline.builder(POSITION_TEX_COLOR_SNIPPET));
 	}
 
-	private RenderPipeline.Builder beginRiftPipeline() {
-		return RenderPipeline.builder(RIFT_SNIPPET)
-			.withColorTargetState(new ColorTargetState(BlendFunction.TRANSLUCENT))
-			.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false));
+	public RenderPipeline voidskyWings(@Nullable OitStage stage) {
+		return wingPipeline("voidsky_wings", stage, 1.5F, 1F);
 	}
 
-	private OitPipelineSet buildRiftOitPipelines(String name, String fragmentShader) {
-		return OitPipelineSet.builder(
-			id(name),
-			RenderPipeline.builder(RIFT_SNIPPET).withFragmentShader(id(fragmentShader))
-		).build();
+	public RenderPipeline voidskyWingsZoomFar(@Nullable OitStage stage) {
+		return wingPipeline("voidsky_wings_zoom_far", stage, 1.5F, 1.5F);
+	}
+
+	public RenderPipeline voidskyWingsFast(@Nullable OitStage stage) {
+		return wingPipeline("voidsky_wings_fast", stage, 32F, 1F);
+	}
+
+	public RenderPipeline voidskyWingsFastZoomVeryFar(@Nullable OitStage stage) {
+		return wingPipeline("voidsky_wings_fast_zoom_very_far", stage, 32F, 6F);
+	}
+
+	public RenderPipeline thunderAurora(@Nullable OitStage stage) {
+		return oitPipeline("thunder_aurora", stage, false, () -> RenderPipeline.builder(AURORA_SNIPPET));
+	}
+
+	public RenderPipeline shroudRift(@Nullable OitStage stage) {
+		return riftPipeline("shroud_rift", stage, "core/shroud_rift/rift");
+	}
+
+	public RenderPipeline entropicRift(@Nullable OitStage stage) {
+		return riftPipeline("entropic_rift", stage, "core/shroud_rift/rift_red");
+	}
+
+	private RenderPipeline wingPipeline(String name, @Nullable OitStage stage, float speed, float effectScale) {
+		return oitPipeline(name, stage, true, () -> RenderPipeline.builder(WING_SNIPPET)
+			.withShaderDefine("WingSpeed", speed)
+			.withShaderDefine("WingEffectScale", effectScale)
+		);
+	}
+
+	private RenderPipeline riftPipeline(String name, @Nullable OitStage stage, String fragmentShader) {
+		return oitPipeline(name, stage, false, () -> RenderPipeline.builder(RIFT_SNIPPET).withFragmentShader(id(fragmentShader)));
+	}
+
+	private RenderPipeline oitPipeline(String name, @Nullable OitStage oitStage, boolean additive, Supplier<RenderPipeline.Builder> builder) {
+		Identifier id = id(name);
+		return RenderPipelines.dynamicPipeline(oitStage, id, stage -> RenderPipelines.finishDynamicPipeline(
+			builder.get(),
+			id,
+			true,
+			stage,
+			nonOitBuilder -> nonOitBuilder
+				.withColorTargetState(new ColorTargetState(additive ? BlendFunction.ADDITIVE : BlendFunction.TRANSLUCENT))
+				.withDepthStencilState(new DepthStencilState(CompareOp.GREATER_THAN_OR_EQUAL, false)),
+			oitBuilder -> {
+				if (additive)
+					oitBuilder.withShaderDefine("OIT_ADDITIVE");
+			},
+			null,
+			null
+		));
 	}
 
 	private Identifier id(String path) {

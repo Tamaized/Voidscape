@@ -3,10 +3,6 @@
 
 #include <minecraft:dynamictransforms.glsl>
 
-layout(std140) uniform VoidscapeAlpha {
-    float Alpha;
-};
-
 uniform sampler2D Sampler0;
 
 layout(location = 0) in vec2 texCoord0;
@@ -15,9 +11,8 @@ layout(location = 1) in vec4 vertexColor;
 layout(location = 0) out vec4 fragColor;
 
 void main() {
-    vec4 color = texture(Sampler0, texCoord0) * vertexColor;
-    if (color.a >= Alpha) {
+    if (texture(Sampler0, texCoord0).a >= vertexColor.a) {
         discard;
     }
-    fragColor = color * ColorModulator;
+    fragColor = vec4(vertexColor.rgb, 1.0) * ColorModulator;
 }

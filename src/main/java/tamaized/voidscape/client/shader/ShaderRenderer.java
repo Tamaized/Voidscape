@@ -52,9 +52,6 @@ public class ShaderRenderer {
 
 	private final Vector4fc noColorModulation = new Vector4f(1F, 1F, 1F, 1F);
 
-	private final Supplier<DynamicGpuDataStorage<AlphaUniform>> alphaStorage = Suppliers.memoize(() ->
-		new DynamicGpuDataStorageMapped<>("Voidscape Alpha UBO", AlphaUniform.SIZE, GpuBuffer.USAGE_UNIFORM, 2));
-
 	private final Supplier<DynamicGpuDataStorage<AuroraUniform>> auroraStorage = Suppliers.memoize(() ->
 		new DynamicGpuDataStorageMapped<>("Voidscape Aurora UBO", AuroraUniform.SIZE, GpuBuffer.USAGE_UNIFORM, 2));
 
@@ -68,26 +65,15 @@ public class ShaderRenderer {
 
 	@EventBusPostConstruct(EventBusPostConstruct.Bus.GAME)
 	private void init(IEventBus gameBus) {
-		gameBus.addListener(RenderFrameEvent.Post.class, _ -> {
-			alphaStorage.get().endFrame();
-			auroraStorage.get().endFrame();
-		});
-	}
-
-	public void draw(RenderPipeline pipeline, MeshData mesh) {
-		draw(pipeline, mesh, noColorModulation, Map.of(), null, null);
+		gameBus.addListener(RenderFrameEvent.Post.class, _ -> auroraStorage.get().endFrame());
 	}
 
 	public void draw(RenderPipeline pipeline, MeshData mesh, Map<String, Identifier> textures) {
-		draw(pipeline, mesh, noColorModulation, textures, null, null);
+		draw(pipeline, mesh, noColorModulation, textures);
 	}
 
 	public void draw(RenderPipeline pipeline, MeshData mesh, Vector4fc colorModulator) {
-		draw(pipeline, mesh, colorModulator, Map.of(), null, null);
-	}
-
-	public void drawOptimalAlpha(RenderPipeline pipeline, MeshData mesh, Vector4fc colorModulator, Map<String, Identifier> textures, float alpha) {
-		draw(pipeline, mesh, colorModulator, textures, shaders.ALPHA_UNIFORM, alphaStorage.get().writeData(new AlphaUniform(alpha)));
+		draw(pipeline, mesh, colorModulator, Map.of());
 	}
 
 	public void prepareAurora(MeshData mesh) {
@@ -119,7 +105,7 @@ public class ShaderRenderer {
 		pass.drawIndexed(auroraIndexCount, 1, 0, 0, 0);
 	}
 
-	private void draw(RenderPipeline pipeline, MeshData mesh, Vector4fc colorModulator, Map<String, Identifier> textures, @Nullable String uniformName, @Nullable GpuBufferSlice uniform) {
+	private void draw(RenderPipeline pipeline, MeshData mesh, Vector4fc colorModulator, Map<String, Identifier> textures) {
 		GpuDevice device = RenderSystem.getDevice();
 		GpuBufferSlice transforms = writeTransform(colorModulator);
 		try (mesh) {
@@ -152,8 +138,6 @@ public class ShaderRenderer {
 				resolvedTextures.forEach((name, texture) -> pass.setUniform(name, texture.textureView(), texture.sampler()));
 				RenderSystem.bindDefaultUniforms(pass);
 				pass.setUniform("DynamicTransforms", transforms);
-				if (uniformName != null && uniform != null)
-					pass.setUniform(uniformName, uniform);
 				pass.setVertexBuffer(0, vertexBuffer.slice());
 				if (ownedIndexBuffer == null) {
 					RenderSystem.AutoStorageIndexBuffer sequential = RenderSystem.getSequentialBuffer(drawState.primitiveTopology());
@@ -173,17 +157,6 @@ public class ShaderRenderer {
 			new Vector3f(),
 			new Matrix4f()
 		));
-	}
-
-	private record AlphaUniform(float alpha) implements DynamicGpuDataStorage.DynamicGpuData {
-
-		private static final int SIZE = new Std140SizeCalculator().putFloat().get();
-
-		@Override
-		public void write(ByteBuffer buffer) {
-			Std140Builder.intoBuffer(buffer).putFloat(alpha);
-		}
-
 	}
 
 	private record AuroraUniform(int seed, float x, float y, float z) implements DynamicGpuDataStorage.DynamicGpuData {
