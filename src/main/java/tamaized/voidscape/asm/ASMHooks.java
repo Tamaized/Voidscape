@@ -27,7 +27,7 @@ public class ASMHooks {
 	 * {@link tamaized.voidscape.coremod.transformers.biome.BiomeSnowAndFreezeTransformer}<p>
 	 *
 	 * Injection Point:<br>
-	 * {@link Biome#shouldSnow(LevelReader, BlockPos)} and {@link Biome#shouldFreeze(LevelReader, BlockPos, boolean)}<br>
+	 * {@link Biome#shouldFreeze(LevelReader, BlockPos, boolean)}<br>
 	 */
 	public static boolean shouldBiomeHaveSnowfallAndLiquidFreeze(boolean o, Biome biome, LevelReader level) {
 		if (!o) // Short-circuit

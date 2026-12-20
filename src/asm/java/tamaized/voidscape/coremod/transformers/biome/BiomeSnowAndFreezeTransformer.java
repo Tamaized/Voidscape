@@ -34,10 +34,6 @@ public class BiomeSnowAndFreezeTransformer extends SimpleMethodProcessor {
 	public Set<Target> targets() {
 		return Set.of(new Target(
 			"net.minecraft.world.level.biome.Biome",
-			"shouldSnow",
-			"(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;)Z"
-		), new Target(
-			"net.minecraft.world.level.biome.Biome",
 			"shouldFreeze",
 			"(Lnet/minecraft/world/level/LevelReader;Lnet/minecraft/core/BlockPos;Z)Z"
 		));
