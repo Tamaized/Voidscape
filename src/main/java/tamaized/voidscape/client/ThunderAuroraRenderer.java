@@ -74,7 +74,7 @@ public class ThunderAuroraRenderer {
 				try (ByteBufferBuilder byteBufferBuilder = byteBufferBuilderFactory.quad(DefaultVertexFormat.POSITION_COLOR, 1)) {
 					BufferBuilder buffer = new BufferBuilder(byteBufferBuilder, PrimitiveTopology.QUADS, DefaultVertexFormat.POSITION_COLOR);
 
-					final float scale = 2048F * (mc.options.getEffectiveRenderDistance() * 16F / 32F);
+					final float scale = mc.options.getEffectiveRenderDistance() * 16F * 3F;
 					Vec3 pos = event.getLevelRenderState().cameraRenderState.pos;
 					float y = (float) (256F - pos.y());
 					buffer.addVertex(-scale, y, scale).setColor(1F, 1F, 1F, 1F);
