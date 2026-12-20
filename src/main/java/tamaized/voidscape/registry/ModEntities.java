@@ -19,7 +19,7 @@ import java.util.function.Supplier;
 @Component
 public class ModEntities {
 
-	public final Supplier<EntityType<VoidlingEntity>> VOIDLING = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<VoidlingEntity>> VOIDLING = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"voidling",
 		(key) -> build(
@@ -32,7 +32,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<CorruptedPawnEntity>> CORRUPTED_PAWN = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<CorruptedPawnEntity>> CORRUPTED_PAWN = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"corrupted_pawn",
 		(key) -> build(
@@ -44,7 +44,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<AntiBoltEntity>> ANTI_BOLT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<AntiBoltEntity>> ANTI_BOLT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"anti_bolt",
 		(key) -> make(
@@ -55,7 +55,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<IchorBoltEntity>> ICHOR_BOLT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<IchorBoltEntity>> ICHOR_BOLT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"ichor_bolt",
 		(key) -> make(
@@ -66,7 +66,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<NullServantIchorBoltEntity>> NULL_SERVANT_ICHOR_BOLT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<NullServantIchorBoltEntity>> NULL_SERVANT_ICHOR_BOLT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"null_servant_ichor_bolt",
 		(key) -> make(
@@ -77,7 +77,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<NullServantEntity>> NULL_SERVANT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<NullServantEntity>> NULL_SERVANT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"null_servant",
 		(key) -> build(
@@ -90,7 +90,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<NullServantAugmentBlockEntity>> NULL_SERVANT_AUGMENT_BLOCK = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<NullServantAugmentBlockEntity>> NULL_SERVANT_AUGMENT_BLOCK = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"null_servant_augment_block",
 		(key) -> make(
@@ -100,7 +100,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<PhantomNullServantEntity>> NULL_SERVANT_PHANTOM = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<PhantomNullServantEntity>> NULL_SERVANT_PHANTOM = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"null_servant_phantom",
 		(key) -> build(
@@ -112,7 +112,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<VoidsWrathEntity>> VOIDS_WRATH = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<VoidsWrathEntity>> VOIDS_WRATH = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"voids_wrath",
 		(key) -> build(
@@ -136,7 +136,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<ShroudRiftEntity>> SHROUD_RIFT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<ShroudRiftEntity>> SHROUD_RIFT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"shroud_rift",
 		(key) -> make(
@@ -147,7 +147,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<ShroudBoltEntity>> SHROUD_BOLT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<ShroudBoltEntity>> SHROUD_BOLT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"shroud_bolt",
 		(key) -> build(
@@ -158,7 +158,7 @@ public class ModEntities {
 		)
 	);
 
-	public final Supplier<EntityType<EntropicRiftEntity>> ENTROPIC_RIFT = RegUtil.register(
+	public final DeferredHolder<EntityType<?>, EntityType<EntropicRiftEntity>> ENTROPIC_RIFT = RegUtil.register(
 		Registries.ENTITY_TYPE,
 		"entropic_rift",
 		(key) -> make(

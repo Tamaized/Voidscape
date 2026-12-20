@@ -1,34 +1,36 @@
 package tamaized.voidscape.client.entity.render;
 
 import com.google.common.base.Suppliers;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
-import net.minecraft.client.renderer.oit.OitPipelineSet;
+import net.minecraft.client.renderer.oit.OitStage;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import org.joml.Matrix4f;
+import org.jspecify.annotations.Nullable;
 import tamaized.voidscape.Voidscape;
 import tamaized.voidscape.client.entity.render.state.RiftEntityRenderState;
 import tamaized.voidscape.entity.AbstractRiftEntity;
 
+import java.util.function.Function;
 import java.util.function.Supplier;
 
 public class RenderRiftEntity extends EntityRenderer<AbstractRiftEntity, RiftEntityRenderState> {
 
 	private final Supplier<RenderType> renderType;
 
-	public RenderRiftEntity(EntityRendererProvider.Context context, RenderPipeline pipeline, OitPipelineSet oitPipelines) {
+	public RenderRiftEntity(EntityRendererProvider.Context context, Function<@Nullable OitStage, RenderPipeline> pipeline) {
 		super(context);
 		renderType = Suppliers.memoize(() -> RenderType.create(
 			Voidscape.MODID + "_shroud_rift",
-			RenderSetup.builder(pipeline).sortOnUpload().setOitPipelines(oitPipelines).createRenderSetup()
+			RenderSetup.builder(pipeline).sortOnUpload().createRenderSetup()
 		));
 	}
 

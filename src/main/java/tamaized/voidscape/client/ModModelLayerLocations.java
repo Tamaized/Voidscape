@@ -8,6 +8,7 @@ import net.minecraft.resources.Identifier;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.client.registries.DependentDeferredRegister;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
 import tamaized.beanification.connector.fml.EventBusPostConstruct;
@@ -54,7 +55,21 @@ public class ModModelLayerLocations {
 	@EventBusPostConstruct
 	private void setup(IEventBus bus) {
 		bus.addListener(this::registerLayerDefinitions);
-		bus.addListener(this::registerEntityRenderers);
+		DependentDeferredRegister.EntityRenderers renderers = DependentDeferredRegister.createEntityRenderers(Voidscape.MODID);
+		renderers.registerRenderer(entities.VOIDLING, RenderVoidling::new);
+		renderers.registerRenderer(entities.CORRUPTED_PAWN, RenderCorruptedPawn::new);
+		renderers.registerRenderer(entities.VOIDS_WRATH, RenderVoidsWrath::new);
+		renderers.registerRenderer(entities.NULL_SERVANT, RenderNullServant::new);
+		renderers.registerRenderer(entities.NULL_SERVANT_AUGMENT_BLOCK, RenderNullServantAugmentBlock::new);
+		renderers.registerRenderer(entities.NULL_SERVANT_PHANTOM, RenderNullServant::new);
+		renderers.registerRenderer(entities.ANTI_BOLT, RenderAntiBolt::new);
+		renderers.registerRenderer(entities.ICHOR_BOLT, context -> new RenderSpellBolt<>(context, 0xFF7700));
+		renderers.registerRenderer(entities.NULL_SERVANT_ICHOR_BOLT, context -> new RenderSpellBolt<>(context, 0xFF0000));
+		renderers.registerRenderer(entities.STRANGE_PEARL, context -> new ThrownItemRenderer<>(context, 1F, true));
+		renderers.registerRenderer(entities.SHROUD_RIFT, context -> new RenderRiftEntity(context, shaders::shroudRift));
+		renderers.registerRenderer(entities.SHROUD_BOLT, RenderShroudBolt::new);
+		renderers.registerRenderer(entities.ENTROPIC_RIFT, context -> new RenderRiftEntity(context, shaders::entropicRift));
+		renderers.register(bus);
 	}
 
 	private void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
@@ -73,22 +88,6 @@ public class ModModelLayerLocations {
 		event.registerLayerDefinition(MODEL_ARMOR_ENTROPIC, () -> ModelArmorCrystalline.makeMesh(CubeDeformation.NONE, 0F));
 		event.registerLayerDefinition(MODEL_ARMOR_AXIOM, () -> ModelArmorCrystalline.makeMesh(CubeDeformation.NONE, 0F));
 
-	}
-
-	private void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-		event.registerEntityRenderer(entities.VOIDLING.get(), RenderVoidling::new);
-		event.registerEntityRenderer(entities.CORRUPTED_PAWN.get(), RenderCorruptedPawn::new);
-		event.registerEntityRenderer(entities.VOIDS_WRATH.get(), RenderVoidsWrath::new);
-		event.registerEntityRenderer(entities.NULL_SERVANT.get(), RenderNullServant::new);
-		event.registerEntityRenderer(entities.NULL_SERVANT_AUGMENT_BLOCK.get(), RenderNullServantAugmentBlock::new);
-		event.registerEntityRenderer(entities.NULL_SERVANT_PHANTOM.get(), RenderNullServant::new);
-		event.registerEntityRenderer(entities.ANTI_BOLT.get(), RenderAntiBolt::new);
-		event.registerEntityRenderer(entities.ICHOR_BOLT.get(), context -> new RenderSpellBolt<>(context, 0xFF7700));
-		event.registerEntityRenderer(entities.NULL_SERVANT_ICHOR_BOLT.get(), context -> new RenderSpellBolt<>(context, 0xFF0000));
-		event.registerEntityRenderer(entities.STRANGE_PEARL.get(), context -> new ThrownItemRenderer<>(context, 1F, true));
-		event.registerEntityRenderer(entities.SHROUD_RIFT.get(), context -> new RenderRiftEntity(context, shaders.SHROUD_RIFT, shaders.OIT_SHROUD_RIFT));
-		event.registerEntityRenderer(entities.SHROUD_BOLT.get(), RenderShroudBolt::new);
-		event.registerEntityRenderer(entities.ENTROPIC_RIFT.get(), context -> new RenderRiftEntity(context, shaders.ENTROPIC_RIFT, shaders.OIT_ENTROPIC_RIFT));
 	}
 
 }
