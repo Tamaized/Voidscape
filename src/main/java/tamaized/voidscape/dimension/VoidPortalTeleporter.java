@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.level.TicketType;
 import net.minecraft.util.BlockUtil;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.ai.village.poi.PoiManager;
 import net.minecraft.world.entity.ai.village.poi.PoiRecord;
@@ -46,13 +45,8 @@ public final class VoidPortalTeleporter {
 	private FunctionalBlocks functionalBlocks;
 
 	public Optional<TeleportTransition> make(Entity entity, ServerLevel destination) {
-		WorldBorder border = destination.getWorldBorder();
-		double minX = Math.max(-2.9999872E7D, border.getMinX() + 16.0D);
-		double minZ = Math.max(-2.9999872E7D, border.getMinZ() + 16.0D);
-		double maxX = Math.min(2.9999872E7D, border.getMaxX() - 16.0D);
-		double maxZ = Math.min(2.9999872E7D, border.getMaxZ() - 16.0D);
 		double offset = DimensionType.getTeleportationScale(entity.level().dimensionType(), destination.dimensionType());
-		BlockPos blockpos = BlockPos.containing(Mth.clamp(entity.getX() * offset, minX, maxX), entity.getY(), Mth.clamp(entity.getZ() * offset, minZ, maxZ));
+		BlockPos blockpos = destination.getWorldBorder().clampToBounds(entity.getX() * offset, entity.getY(), entity.getZ() * offset);
 
 		Optional<BlockUtil.FoundRectangle> destPortal = this.getExistingPortal(destination, blockpos);
 		if (destPortal.isEmpty() && entity instanceof ServerPlayer) {
@@ -143,7 +137,12 @@ public final class VoidPortalTeleporter {
 		}
 
 		if (d0 == -1.0D) {
-			blockpos = (new BlockPos(pos.getX(), Mth.clamp(pos.getY(), 70, level.getHeight() - 10), pos.getZ())).immutable();
+			int maxStartY = height - 9;
+			if (maxStartY < 70) {
+				return Optional.empty();
+			}
+
+			blockpos = (new BlockPos(pos.getX(), Math.clamp(pos.getY(), 70, maxStartY), pos.getZ())).immutable();
 			Direction drotated = direction.getClockWise();
 			if (!border.isWithinBounds(blockpos)) {
 				return Optional.empty();
