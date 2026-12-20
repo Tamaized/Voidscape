@@ -133,7 +133,7 @@ public class StrangePearlEntity extends AbstractHurtingProjectile implements Ite
 		if (!this.level().isClientSide()) {
 			this.level().broadcastEntityEvent(this, (byte)3);
 			this.discard();
-			playSound(SoundEvents.AMETHYST_CLUSTER_BREAK);
+			SoundEvents.AMETHYST_CLUSTER.breakSound().ifPresent(this::playSound);
 		}
 	}
 }

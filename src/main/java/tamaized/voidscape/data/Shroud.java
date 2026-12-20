@@ -74,14 +74,14 @@ public class Shroud extends NetworkedDataAttachment implements ValueIOSerializab
 			float blocked = Math.min(shields, amount);
 			shields -= blocked;
 			resetTimer();
-			parent.level().playSound(
+			SoundEvents.AMETHYST_CLUSTER.breakSound().ifPresent(sound -> parent.level().playSound(
 				null,
 				parent,
-				SoundEvents.AMETHYST_CLUSTER_BREAK,
+				sound,
 				SoundSource.PLAYERS,
 				0.5F,
 				0.5F + parent.getRandom().nextFloat() * 1.5F
-			);
+			));
 			clientRefresh = true;
 			return amount - blocked;
 		}
