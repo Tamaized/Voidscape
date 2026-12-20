@@ -29,7 +29,10 @@ public class EntityLootTableSubProvider extends EntityLootSubProvider {
 
 	@Override
 	public void generate() {
-		getKnownEntityTypes().filter(e -> e.getDefaultLootTable().isPresent()).forEach(e -> add(e, LootTable.lootTable()));
+		getKnownEntityTypes()
+			.map(Holder.Reference::value)
+			.filter(e -> e.getDefaultLootTable().isPresent())
+			.forEach(e -> add(e, LootTable.lootTable()));
 		lootTables.forEach(table -> table.add(this, this::add));
 	}
 
@@ -38,9 +41,8 @@ public class EntityLootTableSubProvider extends EntityLootSubProvider {
 	}
 
 	@Override
-	protected Stream<EntityType<?>> getKnownEntityTypes() {
+	protected Stream<Holder.Reference<EntityType<?>>> getKnownEntityTypes() {
 		return BuiltInRegistries.ENTITY_TYPE.listElements()
-			.filter(r -> r.key().identifier().getNamespace().equals(Voidscape.MODID))
-			.map(Holder.Reference::value);
+			.filter(r -> r.key().identifier().getNamespace().equals(Voidscape.MODID));
 	}
 }
