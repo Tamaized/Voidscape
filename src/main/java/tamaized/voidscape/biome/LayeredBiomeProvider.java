@@ -12,9 +12,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.RegistryOps;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.biome.Biome;
-import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.NoiseBiomeResolver;
 import net.neoforged.fml.ModList;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Configurable;
@@ -30,7 +30,7 @@ import java.util.function.Supplier;
 import java.util.stream.Stream;
 
 @Configurable
-public class LayeredBiomeProvider extends BiomeSource implements BiomeResolver {
+public class LayeredBiomeProvider extends BiomeSource implements NoiseBiomeResolver {
 
 	public static final MapCodec<LayeredBiomeProvider> CODEC = RecordCodecBuilder.mapCodec((instance) -> instance.group(
 			RegistryOps.retrieveGetter(Registries.BIOME),
@@ -181,7 +181,7 @@ public class LayeredBiomeProvider extends BiomeSource implements BiomeResolver {
 	}
 
 	@Override
-	public BiomeResolver createResolver(Climate.Sampler sampler) {
+	public NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
 		return this;
 	}
 
