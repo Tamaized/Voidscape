@@ -11,7 +11,7 @@ public class DatamapProviderFactory {
 	private TransformablesDatamapProviderFactory transformablesDatamapProviderFactory;
 
 	public void generate(GatherDataEvent event) {
-		event.getGenerator().addProvider(true, transformablesDatamapProviderFactory.make(event));
+		event.addProvider(transformablesDatamapProviderFactory::make);
 	}
 
 }

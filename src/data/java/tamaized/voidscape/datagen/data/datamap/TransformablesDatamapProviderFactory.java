@@ -1,30 +1,25 @@
 package tamaized.voidscape.datagen.data.datamap;
 
 import net.minecraft.core.HolderLookup;
+import net.minecraft.data.PackOutput;
 import net.neoforged.neoforge.common.data.DataMapProvider;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.registries.datamaps.builtin.NeoForgeDataMaps;
 import net.neoforged.neoforge.registries.datamaps.builtin.Transformable;
 import tamaized.beanification.Autowired;
 import tamaized.beanification.Component;
-import tamaized.voidscape.datagen.bootstrap.RegistryProvider;
 import tamaized.voidscape.registry.ModBlockComponentDirectory;
 import tamaized.voidscape.registry.block.ThunderForestBiomeBlocks;
+
+import java.util.concurrent.CompletableFuture;
 
 @Component
 public class TransformablesDatamapProviderFactory {
 
 	@Autowired
-	private RegistryProvider registryProvider;
-
-	@Autowired
 	private ModBlockComponentDirectory blocks;
 
-	public DataMapProvider make(GatherDataEvent event) {
-		return new DataMapProvider(
-			event.getGenerator().getPackOutput(),
-			registryProvider.retrieve(event)
-		) {
+	public DataMapProvider make(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+		return new DataMapProvider(output, registries) {
 			@Override
 			protected void gather(HolderLookup.Provider provider) {
 				ThunderForestBiomeBlocks thunder = blocks.thunderForestBiomeBlocks();
